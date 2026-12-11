@@ -1,0 +1,351 @@
+/* DressUp Design System — 60-30-10 Editorial Lookbook Palette */
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+
+:root {
+  /* Layer 1: Primitives & Layer 2: Semantic Tokens (DOCX Brand Spec) */
+  --du-canvas: #FAF8F5;
+  --du-card: #FFFFFF;
+  --du-navy: #1E293B;
+  --du-navy-muted: #475569;
+  --du-navy-subtle: #64748B;
+  --du-coral: #FF6B5B;
+  --du-coral-hover: #EE5646;
+  --du-coral-soft: rgba(255, 107, 91, 0.10);
+  --du-mint: #10B981;
+  --du-mint-soft: rgba(16, 185, 129, 0.12);
+  --du-border: #E2E8F0;
+  --du-shadow: 0 4px 12px rgba(30, 41, 59, 0.06);
+  --du-shadow-hover: 0 10px 24px rgba(30, 41, 59, 0.10);
+  --du-radius-sm: 12px;
+  --du-radius-md: 16px;
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+}
+
+html {
+  font-family: var(--font-body);
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--du-canvas);
+  color: var(--du-navy);
+  margin: 0;
+  padding: 0;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-display, .btn-display {
+  font-family: var(--font-display);
+}
+
+::selection {
+  background-color: var(--du-coral);
+  color: #FFFFFF;
+}
+
+:focus-visible {
+  outline: 2px solid var(--du-coral);
+  outline-offset: 2px;
+}
+
+/* Soft Editorial Cards & Buttons */
+.du-card {
+  background-color: var(--du-card);
+  border: 1px solid var(--du-border);
+  border-radius: var(--du-radius-md);
+  box-shadow: var(--du-shadow);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 180ms ease;
+}
+
+.du-card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--du-shadow-hover);
+  border-color: #CBD5E1;
+}
+
+.du-btn-primary {
+  background-color: var(--du-coral);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  border-radius: var(--du-radius-sm);
+  box-shadow: 0 4px 12px rgba(255, 107, 91, 0.24);
+  transition: background-color 150ms ease, transform 120ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 150ms ease;
+}
+.du-btn-primary:hover {
+  background-color: var(--du-coral-hover);
+  box-shadow: 0 6px 16px rgba(255, 107, 91, 0.32);
+}
+.du-btn-primary:active {
+  transform: scale(0.97);
+}
+
+.du-btn-secondary {
+  background-color: var(--du-card);
+  color: var(--du-navy);
+  border: 1px solid var(--du-border);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  border-radius: var(--du-radius-sm);
+  transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+}
+.du-btn-secondary:hover {
+  background-color: #F8FAFC;
+  border-color: #CBD5E1;
+}
+.du-btn-secondary:active {
+  transform: scale(0.97);
+}
+
+/* =================================================== */
+/* ANATOMICAL 500x1000 MANNEQUIN LAYER STAGE (DOCX 1.2)*/
+/* =================================================== */
+.mannequin-stage {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 1 / 2;
+  margin-left: auto;
+  margin-right: auto;
+  background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #FAF8F5 68%, #F1EDE6 100%);
+  border: 1px solid var(--du-border);
+  border-radius: 20px;
+  overflow: hidden;
+  user-select: none;
+}
+
+.mannequin-stage.mannequin-hero-mini {
+  max-width: 280px;
+}
+
+/* Base Layer 1 (Boutique Tailor Dress Form Stand SVG) */
+.layer-mannequin {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+
+.mannequin-stage.is-flatlay .layer-mannequin {
+  opacity: 0;
+}
+
+.garment-layer {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  object-fit: contain;
+  transition: opacity 220ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 6px 14px rgba(30, 41, 59, 0.14));
+}
+
+/* Layer 2 (z-55 above hem base, cleanly resting on pedestal beside pole) */
+.layer-shoes {
+  z-index: 35;
+  top: 84.5%;
+  height: 13%;
+  width: 44%;
+}
+.mannequin-stage.is-flatlay .layer-shoes {
+  left: 24%;
+  top: 76%;
+  height: 18%;
+  width: 34%;
+}
+.layer-boots {
+  z-index: 35;
+  top: 66%;
+  height: 31%;
+  width: 34%;
+}
+.mannequin-stage.is-flatlay .layer-boots {
+  left: 22%;
+  top: 64%;
+  height: 32%;
+  width: 32%;
+}
+.layer-shoe-left {
+  z-index: 35;
+  top: 85.5%;
+  left: 41%;
+  height: 11%;
+  width: 18%;
+  transform: translateX(-50%) scaleX(-1);
+}
+.layer-shoe-right {
+  z-index: 35;
+  top: 85.5%;
+  left: 59%;
+  height: 11%;
+  width: 18%;
+  transform: translateX(-50%);
+}
+.mannequin-stage.is-flatlay .layer-shoe-left {
+  left: 19%;
+  top: 79%;
+  width: 17%;
+}
+.mannequin-stage.is-flatlay .layer-shoe-right {
+  left: 34%;
+  top: 79%;
+  width: 17%;
+}
+
+/* Layer 3 (z-30): Pants / Skirts hanging cleanly below the bust waist */
+.layer-long-pants {
+  z-index: 30;
+  top: 40.5%;
+  height: 49%;
+  width: 48%;
+}
+.layer-capri-pants {
+  z-index: 30;
+  top: 40.5%;
+  height: 36%;
+  width: 46%;
+}
+.layer-short-pants {
+  z-index: 30;
+  top: 40.5%;
+  height: 23%;
+  width: 44%;
+}
+.layer-short-skirt {
+  z-index: 30;
+  top: 40.5%;
+  height: 24%;
+  width: 46%;
+}
+.layer-long-skirt {
+  z-index: 30;
+  top: 40.5%;
+  height: 44%;
+  width: 52%;
+}
+
+/* Layer 4 (z-40): Top AO_ & Full Dress VA_(dress) draped directly on the Dress Form */
+.layer-top {
+  z-index: 40;
+  top: 17.6%;
+  height: 26.2%;
+  width: 48%;
+}
+.layer-dress {
+  z-index: 40;
+  top: 17.8%;
+  height: 55%;
+  width: 52%;
+}
+
+/* Layer 5 (z-50): Outerwear AK_ draped cleanly over bust & top */
+.layer-outer {
+  z-index: 50;
+  top: 16.0%;
+  height: 32.5%;
+  width: 65%;
+}
+
+/* Layer 6 (z-60): Companion Style Accessories PK_ arranged cleanly around the stand */
+.layer-acc-hat {
+  z-index: 60;
+  left: 20%;
+  top: 8%;
+  height: 11%;
+  width: 24%;
+}
+.layer-acc-glasses {
+  z-index: 60;
+  left: 80%;
+  top: 11%;
+  height: 7%;
+  width: 22%;
+}
+.layer-acc-necklace {
+  z-index: 60;
+  top: 16.8%;
+  height: 8.5%;
+  width: 17%;
+}
+.layer-acc-belt {
+  z-index: 60;
+  left: 79%;
+  top: 41%;
+  height: 11%;
+  width: 20%;
+}
+.layer-acc-bag {
+  z-index: 60;
+  left: 79%;
+  top: 48%;
+  height: 20%;
+  width: 25%;
+}
+.layer-acc-backpack {
+  z-index: 60;
+  left: 80%;
+  top: 24%;
+  height: 23%;
+  width: 25%;
+}
+
+/* Garment card image container */
+.wardrobe-thumb-box {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAF8F5 100%);
+  border-bottom: 1px solid #F1F5F9;
+}
+
+/* Custom Sleek Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F1EDE6;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Toast Notification Stack */
+.du-toast-enter {
+  animation: toastSlideUp 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes toastSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Mobile slide-up drawer state */
+@media (max-width: 1023px) {
+  .mobile-tray-collapsed {
+    max-height: 86px;
+    overflow: hidden;
+  }
+  .mobile-tray-expanded {
+    max-height: 460px;
+    overflow-y: auto;
+  }
+}
