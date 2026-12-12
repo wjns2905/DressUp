@@ -1,21 +1,26 @@
-/* DressUp Design System — 60-30-10 Editorial Lookbook Palette */
+/* DressUp Design System — Soft Pastel Editorial Lookbook Palette (CNTT&TT Spec) */
 @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
 
 :root {
-  /* Layer 1: Primitives & Layer 2: Semantic Tokens (DOCX Brand Spec) */
-  --du-canvas: #FAF8F5;
-  --du-card: #FFFFFF;
-  --du-navy: #1E293B;
-  --du-navy-muted: #475569;
-  --du-navy-subtle: #64748B;
-  --du-coral: #FF6B5B;
-  --du-coral-hover: #EE5646;
-  --du-coral-soft: rgba(255, 107, 91, 0.10);
-  --du-mint: #10B981;
-  --du-mint-soft: rgba(16, 185, 129, 0.12);
-  --du-border: #E2E8F0;
-  --du-shadow: 0 4px 12px rgba(30, 41, 59, 0.06);
-  --du-shadow-hover: 0 10px 24px rgba(30, 41, 59, 0.10);
+  /* Layer 1: Primitives & Layer 2: Semantic Tokens (Updated DOCX Brand Palette) */
+  --du-canvas: #FFF9F5;        /* Trắng kem Warm Cream */
+  --du-card: #FFFFFF;          /* Trắng Pure White */
+  --du-plum: #514B5C;          /* Xám tím đậm Muted Plum (Màu chữ chính) */
+  --du-plum-deep: #3E3847;     /* High-contrast Plum ink on pastel fills */
+  --du-plum-muted: #686175;    /* Secondary Plum gray */
+  --du-pink: #EFA8B8;          /* Hồng pastel Soft Pink (Màu chủ đạo 1) */
+  --du-pink-hover: #E693A7;
+  --du-pink-soft: rgba(239, 168, 184, 0.24);
+  --du-pink-text: #9E435E;     /* Readable rose-plum accent on light surface */
+  --du-lavender: #C7B8E5;      /* Tím lavender Pastel Lavender (Màu chủ đạo 2) */
+  --du-lavender-soft: rgba(199, 184, 229, 0.26);
+  --du-lavender-text: #6D5698; /* Readable lavender-plum on light surface */
+  --du-mint: #B9DDCE;          /* Xanh bạc hà Pastel Mint (Màu điểm nhấn phụ) */
+  --du-mint-soft: rgba(185, 221, 206, 0.35);
+  --du-mint-text: #2C5E4F;     /* Readable mint-forest on Mint/Cream surfaces */
+  --du-border: #E9E4EE;        /* Xám lavender nhạt Soft Gray */
+  --du-shadow: 0 2px 10px -2px rgba(81, 75, 92, 0.06);
+  --du-shadow-hover: 0 12px 26px -6px rgba(81, 75, 92, 0.12);
   --du-radius-sm: 12px;
   --du-radius-md: 16px;
   --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
@@ -25,6 +30,7 @@
 html {
   font-family: var(--font-body);
   scroll-behavior: smooth;
+  scroll-padding-top: 84px;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
@@ -32,11 +38,26 @@ html {
 body {
   font-family: var(--font-body);
   background-color: var(--du-canvas);
-  color: var(--du-navy);
+  color: var(--du-plum);
   margin: 0;
   padding: 0;
   line-height: 1.5;
-  overflow-x: hidden;
+  overflow-x: clip;
+  caret-color: var(--du-pink-text);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.du-nav-link {
+  border: 1px solid transparent;
+}
+.du-nav-link.is-active {
+  background-color: var(--du-card);
+  border-color: var(--du-border);
+  color: var(--du-pink-text);
+  box-shadow: 0 2px 6px rgba(81, 75, 92, 0.05);
 }
 
 h1, h2, h3, h4, .font-display, .btn-display {
@@ -44,12 +65,12 @@ h1, h2, h3, h4, .font-display, .btn-display {
 }
 
 ::selection {
-  background-color: var(--du-coral);
-  color: #FFFFFF;
+  background-color: var(--du-lavender);
+  color: var(--du-plum-deep);
 }
 
 :focus-visible {
-  outline: 2px solid var(--du-coral);
+  outline: 2px solid var(--du-plum);
   outline-offset: 2px;
 }
 
@@ -67,22 +88,24 @@ h1, h2, h3, h4, .font-display, .btn-display {
 .du-card-interactive:hover {
   transform: translateY(-2px);
   box-shadow: var(--du-shadow-hover);
-  border-color: #CBD5E1;
+  border-color: var(--du-lavender);
 }
 
+/* Primary CTA: Soft Pink (#EFA8B8) fill + Muted Plum ink (#3E3847) for WCAG AA readability */
 .du-btn-primary {
-  background-color: var(--du-coral);
-  color: #FFFFFF;
+  background-color: var(--du-pink);
+  color: var(--du-plum-deep);
+  border: 1px solid #E596A8;
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 14px;
   border-radius: var(--du-radius-sm);
-  box-shadow: 0 4px 12px rgba(255, 107, 91, 0.24);
+  box-shadow: 0 4px 12px rgba(239, 168, 184, 0.34);
   transition: background-color 150ms ease, transform 120ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 150ms ease;
 }
 .du-btn-primary:hover {
-  background-color: var(--du-coral-hover);
-  box-shadow: 0 6px 16px rgba(255, 107, 91, 0.32);
+  background-color: var(--du-pink-hover);
+  box-shadow: 0 6px 16px rgba(239, 168, 184, 0.44);
 }
 .du-btn-primary:active {
   transform: scale(0.97);
@@ -90,7 +113,7 @@ h1, h2, h3, h4, .font-display, .btn-display {
 
 .du-btn-secondary {
   background-color: var(--du-card);
-  color: var(--du-navy);
+  color: var(--du-plum);
   border: 1px solid var(--du-border);
   font-family: var(--font-display);
   font-weight: 600;
@@ -99,8 +122,8 @@ h1, h2, h3, h4, .font-display, .btn-display {
   transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
 }
 .du-btn-secondary:hover {
-  background-color: #F8FAFC;
-  border-color: #CBD5E1;
+  background-color: #FAF6FB;
+  border-color: var(--du-lavender);
 }
 .du-btn-secondary:active {
   transform: scale(0.97);
@@ -116,7 +139,7 @@ h1, h2, h3, h4, .font-display, .btn-display {
   aspect-ratio: 1 / 2;
   margin-left: auto;
   margin-right: auto;
-  background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #FAF8F5 68%, #F1EDE6 100%);
+  background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #FFF9F5 70%, #F4EFF6 100%);
   border: 1px solid var(--du-border);
   border-radius: 20px;
   overflow: hidden;
@@ -124,7 +147,16 @@ h1, h2, h3, h4, .font-display, .btn-display {
 }
 
 .mannequin-stage.mannequin-hero-mini {
-  max-width: 280px;
+  max-width: 320px;
+}
+
+/* Frameless transparent Hero stage blending directly into Warm Cream canvas */
+.mannequin-stage.is-hero-frameless {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
 }
 
 /* Base Layer 1 (Boutique Tailor Dress Form Stand SVG) */
@@ -148,163 +180,170 @@ h1, h2, h3, h4, .font-display, .btn-display {
   transform: translateX(-50%);
   pointer-events: none;
   object-fit: contain;
+  object-position: center top;
   transition: opacity 220ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
-  filter: drop-shadow(0 6px 14px rgba(30, 41, 59, 0.14));
+  filter: drop-shadow(0 6px 14px rgba(81, 75, 92, 0.14));
 }
 
-/* Layer 2 (z-55 above hem base, cleanly resting on pedestal beside pole) */
+/* Layer 2 (z-20 resting cleanly on floor pedestal behind pants/skirts z-30 per DOCX 1.2) */
+.layer-shoes,
+.layer-boots,
+.layer-shoe-left,
+.layer-shoe-right {
+  object-position: center bottom;
+}
 .layer-shoes {
-  z-index: 35;
+  z-index: 20;
   top: 84.5%;
-  height: 13%;
-  width: 44%;
+  height: 11.2%;
+  width: 38%;
 }
 .mannequin-stage.is-flatlay .layer-shoes {
   left: 24%;
   top: 76%;
-  height: 18%;
-  width: 34%;
+  height: 17%;
+  width: 32%;
 }
 .layer-boots {
-  z-index: 35;
+  z-index: 20;
   top: 66%;
-  height: 31%;
-  width: 34%;
+  height: 29.5%;
+  width: 32%;
 }
 .mannequin-stage.is-flatlay .layer-boots {
   left: 22%;
   top: 64%;
-  height: 32%;
-  width: 32%;
+  height: 31%;
+  width: 30%;
 }
 .layer-shoe-left {
-  z-index: 35;
-  top: 85.5%;
-  left: 41%;
-  height: 11%;
-  width: 18%;
+  z-index: 20;
+  top: 85.2%;
+  left: 41.5%;
+  height: 10.5%;
+  width: 16%;
   transform: translateX(-50%) scaleX(-1);
 }
 .layer-shoe-right {
-  z-index: 35;
-  top: 85.5%;
-  left: 59%;
-  height: 11%;
-  width: 18%;
+  z-index: 20;
+  top: 85.2%;
+  left: 58.5%;
+  height: 10.5%;
+  width: 16%;
   transform: translateX(-50%);
 }
 .mannequin-stage.is-flatlay .layer-shoe-left {
   left: 19%;
   top: 79%;
-  width: 17%;
+  width: 16%;
 }
 .mannequin-stage.is-flatlay .layer-shoe-right {
   left: 34%;
   top: 79%;
-  width: 17%;
+  width: 16%;
 }
 
-/* Layer 3 (z-30): Pants / Skirts hanging cleanly below the bust waist */
+/* Layer 3 (z-30): Pants / Skirts anchored cleanly at natural Dress Form waist */
 .layer-long-pants {
   z-index: 30;
-  top: 40.5%;
-  height: 49%;
-  width: 48%;
+  top: 34.4%;
+  height: 52.5%;
+  width: 40%;
 }
 .layer-capri-pants {
   z-index: 30;
-  top: 40.5%;
-  height: 36%;
-  width: 46%;
+  top: 34.4%;
+  height: 32%;
+  width: 38%;
 }
 .layer-short-pants {
   z-index: 30;
-  top: 40.5%;
-  height: 23%;
-  width: 44%;
+  top: 34.4%;
+  height: 18%;
+  width: 35%;
 }
 .layer-short-skirt {
   z-index: 30;
-  top: 40.5%;
-  height: 24%;
-  width: 46%;
+  top: 33.8%;
+  height: 20%;
+  width: 35%;
 }
 .layer-long-skirt {
   z-index: 30;
-  top: 40.5%;
+  top: 33.8%;
   height: 44%;
-  width: 52%;
+  width: 44%;
 }
 
-/* Layer 4 (z-40): Top AO_ & Full Dress VA_(dress) draped directly on the Dress Form */
+/* Layer 4 (z-40): Tops AO_ (including Croptops / Tanks) & Dresses VA_ */
 .layer-top {
   z-index: 40;
-  top: 17.6%;
-  height: 26.2%;
+  top: 16.0%;
+  height: 26%;
   width: 48%;
 }
 .layer-dress {
   z-index: 40;
-  top: 17.8%;
-  height: 55%;
-  width: 52%;
+  top: 15.8%;
+  height: 52%;
+  width: 44%;
 }
 
-/* Layer 5 (z-50): Outerwear AK_ draped cleanly over bust & top */
+/* Layer 5 (z-50): Outerwear AK_ draped cleanly over shoulders & inner top */
 .layer-outer {
   z-index: 50;
-  top: 16.0%;
-  height: 32.5%;
-  width: 65%;
+  top: 14.8%;
+  height: 30%;
+  width: 56%;
 }
 
-/* Layer 6 (z-60): Companion Style Accessories PK_ arranged cleanly around the stand */
+/* Layer 6 (z-60): Companion Style Accessories PK_ arranged cleanly around stand */
 .layer-acc-hat {
   z-index: 60;
-  left: 20%;
+  left: 21%;
   top: 8%;
-  height: 11%;
-  width: 24%;
+  height: 10.5%;
+  width: 23%;
 }
 .layer-acc-glasses {
   z-index: 60;
-  left: 80%;
+  left: 79%;
   top: 11%;
   height: 7%;
-  width: 22%;
+  width: 21%;
 }
 .layer-acc-necklace {
   z-index: 60;
-  top: 16.8%;
-  height: 8.5%;
-  width: 17%;
+  top: 15.4%;
+  height: 7%;
+  width: 11%;
 }
 .layer-acc-belt {
   z-index: 60;
   left: 79%;
-  top: 41%;
-  height: 11%;
-  width: 20%;
+  top: 39%;
+  height: 10%;
+  width: 18%;
 }
 .layer-acc-bag {
   z-index: 60;
   left: 79%;
-  top: 48%;
-  height: 20%;
-  width: 25%;
+  top: 46%;
+  height: 19%;
+  width: 24%;
 }
 .layer-acc-backpack {
   z-index: 60;
   left: 80%;
-  top: 24%;
-  height: 23%;
-  width: 25%;
+  top: 23%;
+  height: 22%;
+  width: 24%;
 }
 
 /* Garment card image container */
 .wardrobe-thumb-box {
-  background: linear-gradient(180deg, #FFFFFF 0%, #FAF8F5 100%);
-  border-bottom: 1px solid #F1F5F9;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFF9F5 100%);
+  border-bottom: 1px solid var(--du-border);
 }
 
 /* Custom Sleek Scrollbar */
@@ -313,14 +352,14 @@ h1, h2, h3, h4, .font-display, .btn-display {
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #F1EDE6;
+  background: #F4EFF6;
 }
 ::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
+  background: #D6CFE0;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94A3B8;
+  background: #B7AEC4;
 }
 
 /* Toast Notification Stack */
@@ -338,7 +377,7 @@ h1, h2, h3, h4, .font-display, .btn-display {
   }
 }
 
-/* Mobile slide-up drawer state */
+/* Mobile slide-up drawer state & touch-target floor */
 @media (max-width: 1023px) {
   .mobile-tray-collapsed {
     max-height: 86px;
@@ -347,5 +386,52 @@ h1, h2, h3, h4, .font-display, .btn-display {
   .mobile-tray-expanded {
     max-height: 460px;
     overflow-y: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .du-touch-control,
+  footer a,
+  footer button {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #tab-btn-items,
+  #tab-btn-outfits,
+  #tab-btn-shop {
+    min-height: 42px;
+  }
+  #mannequin-builder-panel [id^="mq-"] {
+    min-height: 40px;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  #wardrobe-category-pills > button,
+  #sug-gender-tags > button,
+  #sug-weather-tags > button,
+  #sug-occasion-tags > button,
+  #sug-style-tags > button {
+    min-height: 42px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .du-toast-enter {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .du-card,
+  .du-btn-primary,
+  .du-btn-secondary,
+  .garment-layer {
+    transition-duration: 0.01ms !important;
   }
 }

@@ -28,10 +28,12 @@ window.DressUpApp = (function () {
   const state = {
     activeTab: "items", // items | outfits | shop
     wardrobeCategory: "ALL",
+    mobileWardrobeExpanded: false,
     mannequin: {
       gender: "Nữ",
-      skinTone: "#1E293B", // Velvet Black / Navy Tailor Form default
-      displayMode: "stand" // 'stand' (Khung ma-nơ-canh) | 'flatlay' (Chỉ xếp đồ)
+      skinTone: "#514B5C", // Muted Plum Velvet Tailor Form default
+      displayMode: "stand", // 'stand' (Khung ma-nơ-canh) | 'flatlay' (Chỉ xếp đồ)
+      tuckMode: "tucked" // 'tucked' (Sơ vin) | 'untucked' (Thả áo đồng bộ eo)
     },
     builder: {
       top: null,
@@ -100,10 +102,10 @@ window.DressUpApp = (function () {
     const toast = document.createElement("div");
     const isErr = type === "error";
     toast.className = `du-toast-enter pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl shadow-lg border text-xs sm:text-sm font-semibold ${
-      isErr ? "bg-red-50 border-red-200 text-red-900" : "bg-white border-[#10B981]/40 text-[#1E293B]"
+      isErr ? "bg-red-50 border-red-200 text-red-900" : "bg-white border-[#B9DDCE] text-[#514B5C]"
     }`;
     toast.innerHTML = `
-      <span class="w-2.5 h-2.5 rounded-full shrink-0 ${isErr ? "bg-red-500" : "bg-[#10B981]"}"></span>
+      <span class="w-2.5 h-2.5 rounded-full shrink-0 ${isErr ? "bg-red-500" : "bg-[#B9DDCE] ring-2 ring-[#2C5E4F]/30"}"></span>
       <span>${message}</span>
     `;
     container.appendChild(toast);
@@ -131,17 +133,17 @@ window.DressUpApp = (function () {
   // Boutique Tailor's Dress Form Stand SVG (No uncanny face/arms/toes, modeled after studio dress form)
   function buildMannequinSVG(gender, bustColor) {
     const isMale = gender === "Nam";
-    const fillMain = bustColor || "#1E293B";
-    const isLight = fillMain === "#EFE8DC" || fillMain === "#FAF8F5";
-    const seamStroke = isLight ? "rgba(30,41,59,0.16)" : "rgba(255,255,255,0.14)";
+    const fillMain = bustColor || "#514B5C";
+    const isLight = fillMain === "#EFE8DC" || fillMain === "#FFF9F5";
+    const seamStroke = isLight ? "rgba(81,75,92,0.16)" : "rgba(255,255,255,0.16)";
     const highlight = isLight ? "rgba(255,255,255,0.55)" : "rgba(255,255,255,0.10)";
     const poleFill = "url(#duBrassPole)";
     const baseFill = "url(#duBrassBase)";
 
-    // Tailor bust torso curves matched strictly inside garment bounds (never pokes out!)
+    // Tailor bust torso curves matched smoothly inside garment shoulders & high waist
     const bustPath = isMale
-      ? "M228 156 L228 175 C210 183 188 190 182 204 C178 214 186 248 192 278 C196 310 198 358 194 404 C192 418 206 426 250 426 C294 426 308 418 306 404 C302 358 304 310 308 278 C314 248 322 214 318 204 C312 190 290 183 272 175 L272 156 Z"
-      : "M232 156 L232 175 C215 182 194 189 190 202 C187 215 198 250 206 278 C214 306 218 322 213 348 C206 382 196 402 198 414 C200 424 218 428 250 428 C282 428 300 424 302 414 C304 402 294 382 287 348 C282 322 286 306 294 278 C302 250 313 215 310 202 C306 189 285 182 268 175 L268 156 Z";
+      ? "M231 156 L231 171 C215 180 196 190 192 203 C188 215 194 246 199 276 C203 308 205 350 201 398 C199 410 214 416 250 416 C286 416 301 410 299 398 C295 350 297 308 301 276 C306 246 312 215 308 203 C304 190 285 180 269 171 L269 156 Z"
+      : "M235 156 L235 171 C223 180 209 191 206 203 C203 215 208 247 213 275 C218 303 219 318 216 338 C210 368 202 394 203 406 C205 414 219 418 250 418 C281 418 295 414 297 406 C298 394 290 368 284 338 C281 318 282 303 287 275 C292 247 297 215 294 203 C291 191 277 180 265 171 L265 156 Z";
 
     return `
       <svg class="layer-mannequin" viewBox="0 0 500 1000" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -158,38 +160,174 @@ window.DressUpApp = (function () {
           </linearGradient>
           <linearGradient id="duBustGrad" x1="15%" y1="0%" x2="85%" y2="100%">
             <stop offset="0%" stop-color="${fillMain}"/>
-            <stop offset="100%" stop-color="#0F172A" stop-opacity="${isLight ? '0.08' : '0.45'}"/>
+            <stop offset="100%" stop-color="#332E3C" stop-opacity="${isLight ? '0.08' : '0.45'}"/>
           </linearGradient>
         </defs>
 
         <!-- Studio Pedestal Shadow -->
-        <ellipse cx="250" cy="962" rx="108" ry="16" fill="rgba(30,41,59,0.09)"/>
+        <ellipse cx="250" cy="954" rx="108" ry="15" fill="rgba(81,75,92,0.09)"/>
 
         <!-- Turned Wood / Brushed Brass Stand Pole & Floor Base -->
-        <ellipse cx="250" cy="954" rx="84" ry="18" fill="${baseFill}"/>
-        <ellipse cx="250" cy="950" rx="76" ry="13" fill="rgba(255,255,255,0.22)"/>
-        <rect x="244" y="424" width="12" height="528" rx="4" fill="${poleFill}"/>
+        <ellipse cx="250" cy="946" rx="82" ry="17" fill="${baseFill}"/>
+        <ellipse cx="250" cy="942" rx="74" ry="12" fill="rgba(255,255,255,0.22)"/>
+        <rect x="244" y="414" width="12" height="530" rx="4" fill="${poleFill}"/>
 
         <!-- Tailor's Torso Dress Form -->
         <path d="${bustPath}" fill="${fillMain}"/>
         <path d="${bustPath}" fill="url(#duBustGrad)"/>
 
         <!-- Subtle Couture Center & Princess Seam Lines -->
-        <line x1="250" y1="168" x2="250" y2="424" stroke="${seamStroke}" stroke-width="1.5"/>
-        <path d="M225 182 Q232 280 218 422" stroke="${seamStroke}" stroke-width="1.2" stroke-dasharray="4 4"/>
-        <path d="M275 182 Q268 280 282 422" stroke="${seamStroke}" stroke-width="1.2" stroke-dasharray="4 4"/>
-        <path d="M206 322 Q250 330 294 322" stroke="${seamStroke}" stroke-width="1.2"/>
+        <line x1="250" y1="164" x2="250" y2="414" stroke="${seamStroke}" stroke-width="1.5"/>
+        <path d="M225 178 Q232 276 218 412" stroke="${seamStroke}" stroke-width="1.2" stroke-dasharray="4 4"/>
+        <path d="M275 178 Q268 276 282 412" stroke="${seamStroke}" stroke-width="1.2" stroke-dasharray="4 4"/>
+        <path d="M210 322 Q250 329 290 322" stroke="${seamStroke}" stroke-width="1.2"/>
 
         <!-- Sculpted Satin Highlight on Chest -->
-        <ellipse cx="232" cy="246" rx="16" ry="38" fill="${highlight}" opacity="0.5"/>
+        <ellipse cx="232" cy="240" rx="15" ry="36" fill="${highlight}" opacity="0.5"/>
 
         <!-- Top Brass Collar Ring & Finial Knob -->
-        <rect x="229" y="148" width="42" height="10" rx="5" fill="${baseFill}"/>
-        <rect x="246" y="130" width="8" height="20" fill="${poleFill}"/>
-        <circle cx="250" cy="122" r="10" fill="${baseFill}"/>
+        <rect x="230" y="147" width="40" height="10" rx="5" fill="${baseFill}"/>
+        <rect x="246" y="130" width="8" height="19" fill="${poleFill}"/>
+        <circle cx="250" cy="122" r="9.5" fill="${baseFill}"/>
         <circle cx="247" cy="119" r="3" fill="rgba(255,255,255,0.45)"/>
       </svg>
     `;
+  }
+
+  // Per-item anthropometric anchor calibration (measured from cutout PNG ratios, collar seams & waistlines)
+  const GARMENT_FIT_MAP = {
+    // Tops: slim croptops & tanks hug upper torso; shirts & hoodies align by collar/hood height
+    AO_001: { top: "16.0%", width: "49%", height: "25.8%" },
+    AO_002: { top: "16.0%", width: "47%", height: "25.5%" },
+    AO_003: { top: "14.8%", width: "45.5%", height: "26.2%" },
+    AO_004: { top: "14.8%", width: "44.5%", height: "25.5%" },
+    AO_005: { top: "14.8%", width: "46.5%", height: "26.0%" },
+    AO_006: { top: "14.8%", width: "45%", height: "25.8%" },
+    AO_007: { top: "14.8%", width: "40%", height: "25.5%" },
+    AO_008: { top: "15.5%", width: "26.5%", height: "24.8%" },
+    AO_009: { top: "14.8%", width: "25%", height: "19.0%" },
+    AO_010: { top: "16.0%", width: "45.5%", height: "27.8%" },
+    AO_011: { top: "15.4%", width: "41.5%", height: "18.2%" },
+    AO_012: { top: "15.5%", width: "48%", height: "26.2%" },
+    AO_013: { top: "15.0%", width: "47%", height: "26.5%" },
+    AO_014: { top: "13.6%", width: "49%", height: "27.5%" },
+    AO_015: { top: "13.6%", width: "48%", height: "27.8%" },
+    // Outerwear
+    AK_001: { top: "14.2%", width: "53.5%", height: "25.2%" },
+    AK_002: { top: "14.4%", width: "53%", height: "27.5%" },
+    AK_003: { top: "14.2%", width: "55%", height: "29.5%" },
+    AK_004: { top: "14.6%", width: "54%", height: "27.0%" },
+    AK_005: { top: "14.6%", width: "52.5%", height: "25.2%" },
+    AK_006: { top: "13.2%", width: "57%", height: "32.5%" },
+    AK_007: { top: "14.6%", width: "53%", height: "26.5%" },
+    AK_008: { top: "14.4%", width: "53%", height: "28.5%" },
+    AK_009: { top: "15.0%", width: "51%", height: "27.0%" },
+    AK_010: { top: "14.6%", width: "55.5%", height: "24.5%" },
+    // Bottoms: anchored at natural Dress Form waist & reaching ankle/shoe collar
+    QU_001: { top: "33.5%", width: "49.5%", height: "54.0%" },
+    QU_002: { top: "33.5%", width: "44.5%", height: "54.0%" },
+    QU_003: { top: "33.5%", width: "42.5%", height: "54.0%" },
+    QU_004: { top: "33.6%", width: "35.5%", height: "54.0%" },
+    QU_005: { top: "33.8%", width: "38.0%", height: "53.5%" },
+    QU_006: { top: "32.8%", width: "35%", height: "17.5%" },
+    QU_007: { top: "33.8%", width: "41%", height: "28.5%" },
+    QU_008: { top: "33.8%", width: "36%", height: "17.8%" },
+    QU_009: { top: "33.6%", width: "36%", height: "16.8%" },
+    QU_0010: { top: "33.5%", width: "47.5%", height: "54.0%" },
+    VA_001: { top: "32.8%", width: "35%", height: "16.5%" },
+    VA_002: { top: "33.0%", width: "45%", height: "44.0%" },
+    VA_007: { top: "32.8%", width: "35%", height: "16.8%" },
+    VA_008: { top: "33.0%", width: "48%", height: "43.0%" },
+    // Dresses: top-anchored at shoulders/collar with proportional bodice coverage
+    VA_003: { top: "15.5%", width: "42%", height: "50.0%" },
+    VA_004: { top: "15.5%", width: "46%", height: "47.0%" },
+    VA_005: { top: "14.6%", width: "46.5%", height: "46.5%" },
+    VA_006: { top: "14.6%", width: "44%", height: "50.0%" },
+    VA_009: { top: "15.5%", width: "46%", height: "46.0%" },
+    VA_0010: { top: "16.0%", width: "40%", height: "54.0%" },
+    // Necklaces aligned to collar ring
+    PK_008: { top: "15.3%", width: "10.5%", height: "6.5%" }
+  };
+
+  // Measured garment torso-waist / bottom-waistband stage width (%) for automatic waistline sync
+  const WAIST_WIDTH_PCT = {
+    AO_001: 24.5, AO_002: 22.8, AO_003: 25.0, AO_004: 24.8, AO_005: 25.0,
+    AO_006: 25.0, AO_007: 24.0, AO_008: 24.3, AO_009: 21.7, AO_010: 22.8,
+    AO_011: 21.9, AO_012: 26.5, AO_013: 27.0, AO_014: 27.8, AO_015: 27.5,
+    QU_001: 26.2, QU_002: 24.1, QU_003: 25.1, QU_004: 24.3, QU_005: 23.8,
+    QU_006: 21.6, QU_007: 20.2, QU_008: 19.7, QU_009: 19.0, QU_0010: 22.8,
+    VA_001: 20.5, VA_002: 19.8, VA_007: 19.3, VA_008: 18.1
+  };
+  const UN_TUCKABLE_TOP_IDS = ["AO_009", "AO_010", "AO_011", "AO_012", "AO_013", "AO_014", "AO_015"];
+  const LONG_SLEEVE_TUCK_IDS = ["AO_001", "AO_003", "AO_004", "AO_005"];
+
+  function canTopBeTucked(topItem, outfit) {
+    if (!topItem || !outfit || !outfit.bottom || outfit.dress) return false;
+    if (outfit.outer) return false;
+    if (UN_TUCKABLE_TOP_IDS.includes(topItem.id.toUpperCase())) return false;
+    return state.mannequin.tuckMode === "tucked";
+  }
+
+  function getLayerStyleAttr(item, outfit) {
+    if (!item || !item.id) return "";
+    // Flatlay uses responsive CSS coordinates for shoes; otherwise apply exact calibrated fit
+    if (state.mannequin.displayMode === "flatlay" && item.slot === "shoes") return "";
+    const iid = item.id.toUpperCase();
+    const bottomItem = outfit ? outfit.bottom : null;
+
+    // Tall boots worn under long/flare trousers: hide upper calf shaft inside pant legs even if shoe uses CSS class defaults
+    if (iid === "GI_008" && bottomItem && bottomItem.fitPose === "long-pants" && !outfit.dress) {
+      return `style="clip-path:inset(64% 0 0 0);"`;
+    }
+
+    const fit = GARMENT_FIT_MAP[iid];
+    if (!fit) return "";
+    let topVal = fit.top;
+    const styles = [];
+    const outerItem = outfit ? outfit.outer : null;
+    const topItem = outfit ? outfit.top : null;
+    const tucked = canTopBeTucked(topItem, outfit);
+
+    // 1. Inner top inside outerwear
+    if (outerItem && item.slot === "top") {
+      const isShortSleeveBlazer = outerItem.id === "AK_001";
+      const isCardiganOrDenim = ["AK_004", "AK_005", "AK_009"].includes(outerItem.id);
+      const isHoodedCoat = ["AK_006", "AK_007"].includes(outerItem.id);
+      const sx = isShortSleeveBlazer ? 0.78 : isCardiganOrDenim ? 0.72 : isHoodedCoat ? 0.44 : 0.56;
+      const sy = isShortSleeveBlazer ? 0.92 : isCardiganOrDenim ? 0.92 : isHoodedCoat ? 0.66 : 0.72;
+      if (!isShortSleeveBlazer && !isCardiganOrDenim) {
+        topVal = (parseFloat(fit.top) + (isHoodedCoat ? 4.8 : 2.8)).toFixed(1) + "%";
+      }
+      // Trim flaring inner side-sleeves cleanly behind long-sleeve coats so cuffs never stick out between arms & hips
+      const sleeveClip = isShortSleeveBlazer ? "" : "clip-path:inset(0 21% 0 21%);";
+      styles.push(`transform:translateX(-50%) scale(${sx},${sy});transform-origin:center top;${sleeveClip}`);
+    } else if (tucked && item.slot === "top") {
+      // 2. Sơ vin: place tucked shirt neatly inside bottom waistband (z-26 < bottom z-30)
+      styles.push("z-index:26;");
+      const bw = WAIST_WIDTH_PCT[bottomItem.id.toUpperCase()] || 23.0;
+      const tw = WAIST_WIDTH_PCT[iid] || 24.0;
+      if (!LONG_SLEEVE_TUCK_IDS.includes(iid)) {
+        const sx = tw > bw * 0.95 ? Math.max(0.84, (bw * 0.92) / tw).toFixed(3) : "0.96";
+        styles.push(`transform:translateX(-50%) scaleX(${sx});transform-origin:center top;clip-path:inset(0 0 14% 0);`);
+      } else {
+        // Keep long sleeves full length down the sides while tucking only the center shirttail cleanly into waistband
+        styles.push("clip-path:polygon(0 0,100% 0,100% 100%,80% 100%,76% 82%,24% 82%,20% 100%,0 100%);");
+      }
+    } else if (item.slot === "bottom" && topItem && !tucked) {
+      // 3. Untucked waist sync: ensure bottom waistband never pokes out wider than top's waist
+      const isShortCrop = ["AO_009", "AO_010", "AO_011"].includes(topItem.id.toUpperCase());
+      if (!isShortCrop) {
+        topVal = (parseFloat(fit.top) + 1.3).toFixed(1) + "%";
+        const tw = WAIST_WIDTH_PCT[topItem.id.toUpperCase()] || 24.0;
+        const bw = WAIST_WIDTH_PCT[iid] || 24.0;
+        if (bw > tw * 0.90) {
+          const sx = Math.max(0.76, (tw * 0.88) / bw).toFixed(3);
+          styles.push(`transform:translateX(-50%) scaleX(${sx});transform-origin:center top;`);
+        }
+      }
+    }
+
+    return `style="top:${topVal};width:${fit.width};height:${fit.height};${styles.join("")}"`;
   }
 
   function getLayerClassForItem(item) {
@@ -251,7 +389,8 @@ window.DressUpApp = (function () {
         `;
       }
       const cls = getLayerClassForItem(item);
-      return `<img src="${src}" alt="${item.name}" class="garment-layer ${cls}" title="${item.name}" />`;
+      const styleAttr = getLayerStyleAttr(item, outfit);
+      return `<img src="${src}" alt="${item.name}" class="garment-layer ${cls}" ${styleAttr} title="${item.name}" />`;
     }).join("");
 
     el.innerHTML = svg + imgsHtml;
@@ -287,7 +426,11 @@ window.DressUpApp = (function () {
     document.getElementById("hero-lookbook-title").textContent = `${lb.gender} • ${lb.occasion} • ${lb.weather} • ${lb.style}`;
     const names = [resolved.top, resolved.dress, resolved.outer, resolved.bottom, resolved.shoes]
       .filter(Boolean).map(i => i.name).slice(0, 3).join(" + ");
-    document.getElementById("hero-lookbook-items").textContent = names;
+    const heroItemsEl = document.getElementById("hero-lookbook-items");
+    if (heroItemsEl) {
+      heroItemsEl.textContent = names;
+      heroItemsEl.title = names;
+    }
   }
 
   function cycleHeroLookbook() {
@@ -313,9 +456,9 @@ window.DressUpApp = (function () {
       if (panelEl) panelEl.classList.toggle("hidden", p !== tab);
       if (btnEl) {
         if (p === tab) {
-          btnEl.className = "px-5 py-2 rounded-xl text-sm font-display font-bold transition bg-[#1E293B] text-white";
+          btnEl.className = "min-h-[42px] md:min-h-[40px] px-4 py-2 rounded-xl text-xs sm:text-sm font-display font-bold transition bg-[#514B5C] text-[#FFF9F5]";
         } else {
-          btnEl.className = "px-5 py-2 rounded-xl text-sm font-display font-bold transition text-[#475569] hover:text-[#1E293B]";
+          btnEl.className = "min-h-[42px] md:min-h-[40px] px-4 py-2 rounded-xl text-xs sm:text-sm font-display font-bold transition text-[#686175] hover:text-[#514B5C]";
         }
       }
     });
@@ -342,10 +485,10 @@ window.DressUpApp = (function () {
     el.innerHTML = CATEGORIES.map(cat => {
       const active = state.wardrobeCategory === cat.key;
       return `
-        <button onclick="DressUpApp.setWardrobeCategory('${cat.key}')" class="shrink-0 px-3.5 py-2 rounded-xl border text-xs font-display font-bold inline-flex items-center gap-1.5 transition ${
+        <button onclick="DressUpApp.setWardrobeCategory('${cat.key}')" class="shrink-0 px-2.5 lg:px-3 py-1.5 rounded-xl border text-xs font-display font-bold inline-flex items-center gap-1.5 transition ${
           active
-            ? "bg-[#FF6B5B] text-white border-[#FF6B5B] shadow-2xs"
-            : "bg-white text-[#475569] border-[#E2E8F0] hover:border-[#FF6B5B]/50 hover:text-[#1E293B]"
+            ? "bg-[#EFA8B8] text-[#3E3847] border-[#E596A8] shadow-sm"
+            : "bg-white text-[#686175] border-[#E9E4EE] hover:border-[#C7B8E5] hover:text-[#514B5C]"
         }">
           <i data-lucide="${cat.icon}" class="w-3.5 h-3.5"></i>
           <span>${cat.full}</span>
@@ -396,40 +539,60 @@ window.DressUpApp = (function () {
     const statCount = document.getElementById("stat-wardrobe-count");
     if (statCount) statCount.textContent = String(allItems.length);
 
+    const loadMoreWrap = document.getElementById("wardrobe-load-more-wrap");
     if (allItems.length === 0) {
-      grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-[#E2E8F0] p-8 text-center text-sm text-[#64748B]">${D.copy.empty.wardrobe}</div>`;
+      grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-[#E9E4EE] p-8 text-center text-sm text-[#686175]">${D.copy.empty.wardrobe}</div>`;
+      if (loadMoreWrap) loadMoreWrap.innerHTML = "";
       return;
     }
     if (filtered.length === 0) {
-      grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-[#E2E8F0] p-8 text-center text-sm text-[#64748B]">Không tìm thấy món đồ phù hợp với bộ lọc hiện tại.</div>`;
+      grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-[#E9E4EE] p-8 text-center text-sm text-[#686175]">Không tìm thấy món đồ phù hợp với bộ lọc hiện tại.</div>`;
+      if (loadMoreWrap) loadMoreWrap.innerHTML = "";
       return;
     }
 
-    grid.innerHTML = filtered.map(item => {
+    const isCompactMobile = window.innerWidth < 768 && state.wardrobeCategory === "ALL" && gFilter === "Tất cả" && !q;
+    const MOBILE_COLLAPSE_LIMIT = 12;
+    const visibleItems = (isCompactMobile && !state.mobileWardrobeExpanded && filtered.length > MOBILE_COLLAPSE_LIMIT)
+      ? filtered.slice(0, MOBILE_COLLAPSE_LIMIT)
+      : filtered;
+
+    if (loadMoreWrap) {
+      if (isCompactMobile && filtered.length > MOBILE_COLLAPSE_LIMIT) {
+        const remaining = filtered.length - MOBILE_COLLAPSE_LIMIT;
+        loadMoreWrap.innerHTML = state.mobileWardrobeExpanded
+          ? `<button onclick="DressUpApp.toggleMobileWardrobe(false)" class="du-btn-secondary w-full min-h-[44px] py-2.5 text-xs inline-flex items-center justify-center gap-1.5"><i data-lucide="chevron-up" class="w-4 h-4"></i> Thu gọn danh sách</button>`
+          : `<button onclick="DressUpApp.toggleMobileWardrobe(true)" class="du-btn-secondary w-full min-h-[44px] py-2.5 text-xs inline-flex items-center justify-center gap-1.5 tabular-nums"><i data-lucide="chevron-down" class="w-4 h-4 text-[#9E435E]"></i> Xem thêm ${remaining} món đồ trong tủ (${filtered.length} món)</button>`;
+      } else {
+        loadMoreWrap.innerHTML = "";
+      }
+    }
+
+    grid.innerHTML = visibleItems.map(item => {
       const worn = isItemWorn(item);
       const isCustom = item.id.startsWith("USR_");
       return `
-        <div class="du-card du-card-interactive overflow-hidden flex flex-col justify-between ${worn ? "ring-2 ring-[#FF6B5B] border-[#FF6B5B]" : ""}">
+        <div class="du-card du-card-interactive overflow-hidden flex flex-col justify-between ${worn ? "ring-2 ring-[#EFA8B8] border-[#EFA8B8]" : ""}">
           <div class="wardrobe-thumb-box h-36 sm:h-40 p-3 flex items-center justify-center relative cursor-pointer" onclick="DressUpApp.toggleWearItem('${item.id}')">
             <img src="${item.cutoutImage || item.image}" alt="${item.name}" loading="lazy" class="max-h-full max-w-full object-contain transition-transform duration-200 hover:scale-105" />
-            <span class="absolute top-2 left-2 text-[10px] font-display font-bold px-2 py-0.5 rounded-md bg-[#FAF8F5] border border-[#E2E8F0] text-[#475569]">${item.category}</span>
-            ${worn ? `<span class="absolute top-2 right-2 text-[10px] font-display font-bold px-2 py-0.5 rounded-md bg-[#FF6B5B] text-white">Đang mặc</span>` : ""}
+            <span class="absolute top-2 left-2 text-[10px] font-display font-bold px-2 py-0.5 rounded-md bg-[#FFF9F5] border border-[#E9E4EE] text-[#514B5C]">${item.category}</span>
+            ${worn ? `<span class="absolute top-2 right-2 text-[10px] font-display font-bold px-2 py-0.5 rounded-md bg-[#EFA8B8] text-[#3E3847]">Đang mặc</span>` : ""}
           </div>
           <div class="p-3 space-y-2 flex-1 flex flex-col justify-between">
             <div>
-              <h4 class="font-display text-xs sm:text-sm font-bold text-[#1E293B] line-clamp-1" title="${item.name}">${item.name}</h4>
-              <div class="flex flex-wrap items-center gap-1 mt-1 text-[11px] text-[#64748B]">
-                <span>${item.gender}</span> • <span>${item.color}</span> • <span class="text-[#10B981] font-semibold">${item.style}</span>
+              <h4 class="font-display text-xs sm:text-sm font-bold text-[#514B5C] line-clamp-1" title="${item.name}">${item.name}</h4>
+              <div class="flex flex-wrap items-center gap-1 mt-1 text-[11px] text-[#686175]">
+                <span>${item.gender}</span> • <span>${item.color}</span> • <span class="text-[#6D5698] font-semibold">${item.style}</span>
               </div>
             </div>
-            <div class="flex items-center justify-between gap-1.5 pt-2 border-t border-[#F1F5F9]">
-              <button onclick="DressUpApp.toggleWearItem('${item.id}')" class="flex-1 py-1.5 rounded-lg text-xs font-display font-bold transition ${
-                worn ? "bg-[#1E293B] text-white" : "bg-[#FAF8F5] hover:bg-[#FF6B5B] hover:text-white text-[#1E293B]"
+            <div class="flex items-center justify-between gap-1.5 pt-2 border-t border-[#E9E4EE]">
+              <button onclick="DressUpApp.toggleWearItem('${item.id}')" class="flex-1 min-h-[38px] sm:min-h-[34px] py-1.5 rounded-lg text-xs font-display font-bold transition ${
+                worn ? "bg-[#514B5C] text-[#FFF9F5]" : "bg-[#FFF9F5] border border-[#E9E4EE] hover:bg-[#EFA8B8] hover:text-[#3E3847] text-[#514B5C]"
               }">
                 ${worn ? "Bỏ chọn" : "Mặc thử"}
               </button>
               ${isCustom ? `
-                <button onclick="DressUpApp.deleteCustomItem('${item.id}')" title="Xóa món đồ" class="p-1.5 rounded-lg border border-[#E2E8F0] text-[#64748B] hover:text-red-600">
+                <button onclick="DressUpApp.deleteCustomItem('${item.id}')" title="Xóa món đồ" aria-label="Xóa ${item.name}" class="min-w-[38px] min-h-[38px] sm:min-w-[34px] sm:min-h-[34px] inline-flex items-center justify-center rounded-lg border border-[#E9E4EE] text-[#686175] hover:text-red-600">
                   <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                 </button>
               ` : ""}
@@ -439,6 +602,11 @@ window.DressUpApp = (function () {
       `;
     }).join("");
     if (window.lucide) window.lucide.createIcons();
+  }
+
+  function toggleMobileWardrobe(expanded) {
+    state.mobileWardrobeExpanded = typeof expanded === "boolean" ? expanded : !state.mobileWardrobeExpanded;
+    renderWardrobeGrid();
   }
 
   // =========================================================
@@ -525,15 +693,15 @@ window.DressUpApp = (function () {
     const valBox = document.getElementById("builder-validation-box");
     if (valBox) {
       if (v.itemCount === 0) {
-        valBox.innerHTML = `<div class="text-[#64748B]">${D.copy.empty.builder}</div>`;
+        valBox.innerHTML = `<div class="text-[#686175]">${D.copy.empty.builder}</div>`;
       } else {
         const missingHtml = v.missing.length
-          ? `<div class="text-amber-700 font-semibold flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Còn thiếu bắt buộc: ${v.missing.join(", ")}</div>`
-          : `<div class="text-[#10B981] font-bold flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>Đủ khung trang phục chuẩn!</div>`;
+          ? `<div class="text-amber-800 font-semibold flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Còn thiếu bắt buộc: ${v.missing.join(", ")}</div>`
+          : `<div class="text-[#2C5E4F] font-bold flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#2C5E4F]"></span>Đủ khung trang phục chuẩn!</div>`;
         const warnList = [...v.colorEval.warnings, ...v.styleEval.warnings];
         const warnHtml = warnList.length
-          ? warnList.map(w => `<div class="text-[#FF6B5B] font-medium">• ${w}</div>`).join("")
-          : `<div class="text-[#475569]">• ${v.colorEval.highlights[0] || "Màu sắc & phong cách hài hòa."} (Điểm phối: <strong>${v.colorEval.score}/100</strong>)</div>`;
+          ? warnList.map(w => `<div class="text-[#9E435E] font-medium">• ${w}</div>`).join("")
+          : `<div class="text-[#686175]">• ${v.colorEval.highlights[0] || "Màu sắc & phong cách hài hòa."} (Điểm phối: <strong class="text-[#514B5C]">${v.colorEval.score}/100</strong>)</div>`;
         valBox.innerHTML = missingHtml + warnHtml;
       }
     }
@@ -554,16 +722,16 @@ window.DressUpApp = (function () {
     const tray = document.getElementById("selected-items-tray");
     if (tray) {
       if (selected.length === 0) {
-        tray.innerHTML = `<div class="col-span-full text-xs text-[#64748B] bg-[#FAF8F5] rounded-xl p-3 border border-dashed border-[#CBD5E1] text-center">Chưa chọn món đồ nào. Bấm vào quần áo bên trái để thử ngay!</div>`;
+        tray.innerHTML = `<div class="col-span-full text-xs text-[#686175] bg-[#FFF9F5] rounded-xl p-3 border border-dashed border-[#E9E4EE] text-center">Chưa chọn món đồ nào. Bấm vào quần áo bên trái để thử ngay!</div>`;
       } else {
         tray.innerHTML = selected.map(it => `
-          <div class="flex items-center gap-2 bg-[#FAF8F5] border border-[#E2E8F0] rounded-xl p-2">
-            <img src="${it.cutoutImage || it.image}" alt="${it.name}" class="w-9 h-9 rounded-lg object-contain bg-white p-0.5 border border-[#E2E8F0] shrink-0" />
+          <div class="flex items-center gap-2 bg-[#FFF9F5] border border-[#E9E4EE] rounded-xl p-2">
+            <img src="${it.cutoutImage || it.image}" alt="${it.name}" class="w-9 h-9 rounded-lg object-contain bg-white p-0.5 border border-[#E9E4EE] shrink-0" />
             <div class="min-w-0 flex-1">
-              <div class="text-[11px] font-bold text-[#1E293B] truncate">${it.name}</div>
-              <div class="text-[10px] text-[#64748B]">${it.category} • ${it.color}</div>
+              <div class="text-[11px] font-bold text-[#514B5C] truncate">${it.name}</div>
+              <div class="text-[10px] text-[#686175]">${it.category} • ${it.color}</div>
             </div>
-            <button onclick="DressUpApp.toggleWearItem('${it.id}')" title="Gỡ món này" class="text-[#94A3B8] hover:text-[#FF6B5B] p-1">
+            <button onclick="DressUpApp.toggleWearItem('${it.id}')" title="Gỡ món này" class="text-[#686175] hover:text-[#9E435E] p-1">
               <i data-lucide="x" class="w-3.5 h-3.5"></i>
             </button>
           </div>
@@ -648,24 +816,41 @@ window.DressUpApp = (function () {
     renderOutfitOnStage("profile-mannequin-preview", state.builder, state.mannequin.gender);
   }
 
+  function toggleTuckMode(mode) {
+    state.mannequin.tuckMode = mode || (state.mannequin.tuckMode === "tucked" ? "untucked" : "tucked");
+    saveJSON(STORAGE_KEYS.MANNEQUIN_PREFS, state.mannequin);
+    syncMannequinGenderButtons();
+    renderHeroPreview();
+    renderOutfitOnStage("studio-mannequin-stage", state.builder, state.mannequin.gender);
+    renderOutfitOnStage("sug-mannequin-stage", state.sugResult?.outfits?.[state.sugIdx % Math.max(1, state.sugResult?.outfits?.length || 1)] || state.builder, state.sugFilters.gender);
+    renderOutfitOnStage("profile-mannequin-preview", state.builder, state.mannequin.gender);
+  }
+
   function syncMannequinGenderButtons() {
+    const tkBtn = document.getElementById("mq-tuck-tucked");
+    const utBtn = document.getElementById("mq-tuck-untucked");
+    if (tkBtn && utBtn) {
+      const isTuck = state.mannequin.tuckMode !== "untucked";
+      tkBtn.className = isTuck ? "px-2.5 py-1.5 md:py-1 rounded-lg bg-white shadow-sm text-[#514B5C]" : "px-2.5 py-1.5 md:py-1 rounded-lg text-[#686175]";
+      utBtn.className = !isTuck ? "px-2.5 py-1.5 md:py-1 rounded-lg bg-white shadow-sm text-[#514B5C]" : "px-2.5 py-1.5 md:py-1 rounded-lg text-[#686175]";
+    }
     const nu = document.getElementById("mq-gender-nu");
     const nam = document.getElementById("mq-gender-nam");
     if (nu && nam) {
       if (state.mannequin.gender === "Nữ") {
-        nu.className = "px-2.5 py-1 rounded-lg bg-white shadow-2xs text-[#1E293B]";
-        nam.className = "px-2.5 py-1 rounded-lg text-[#64748B] hover:text-[#1E293B]";
+        nu.className = "px-2.5 py-1.5 md:py-1 rounded-lg bg-white shadow-sm text-[#514B5C]";
+        nam.className = "px-2.5 py-1.5 md:py-1 rounded-lg text-[#686175] hover:text-[#514B5C]";
       } else {
-        nam.className = "px-2.5 py-1 rounded-lg bg-white shadow-2xs text-[#1E293B]";
-        nu.className = "px-2.5 py-1 rounded-lg text-[#64748B] hover:text-[#1E293B]";
+        nam.className = "px-2.5 py-1.5 md:py-1 rounded-lg bg-white shadow-sm text-[#514B5C]";
+        nu.className = "px-2.5 py-1.5 md:py-1 rounded-lg text-[#686175] hover:text-[#514B5C]";
       }
     }
     const stBtn = document.getElementById("mq-mode-stand");
     const flBtn = document.getElementById("mq-mode-flatlay");
     if (stBtn && flBtn) {
       const isFlat = state.mannequin.displayMode === "flatlay";
-      stBtn.className = !isFlat ? "px-2.5 py-1 rounded-lg bg-white shadow-2xs text-[#1E293B]" : "px-2.5 py-1 rounded-lg text-[#64748B]";
-      flBtn.className = isFlat ? "px-2.5 py-1 rounded-lg bg-white shadow-2xs text-[#1E293B]" : "px-2.5 py-1 rounded-lg text-[#64748B]";
+      stBtn.className = !isFlat ? "px-2.5 py-1.5 md:py-1 rounded-lg bg-white shadow-sm text-[#514B5C]" : "px-2.5 py-1.5 md:py-1 rounded-lg text-[#686175]";
+      flBtn.className = isFlat ? "px-2.5 py-1.5 md:py-1 rounded-lg bg-white shadow-sm text-[#514B5C]" : "px-2.5 py-1.5 md:py-1 rounded-lg text-[#686175]";
     }
   }
 
@@ -680,7 +865,7 @@ window.DressUpApp = (function () {
     if (countEl) countEl.textContent = `${saved.length} bộ đã lưu`;
 
     if (saved.length === 0) {
-      container.innerHTML = `<div class="bg-white rounded-2xl border border-dashed border-[#CBD5E1] p-6 text-center text-sm text-[#64748B]">${D.copy.empty.savedOutfits}</div>`;
+      container.innerHTML = `<div class="bg-white rounded-2xl border border-dashed border-[#E9E4EE] p-6 text-center text-sm text-[#686175]">${D.copy.empty.savedOutfits}</div>`;
       return;
     }
 
@@ -689,16 +874,16 @@ window.DressUpApp = (function () {
       return `
         <div class="du-card p-4 space-y-3">
           <div class="flex items-center justify-between text-xs">
-            <span class="font-bold text-[#10B981]">${o.gender} • Điểm phối ${o.score || 95}/100</span>
-            <span class="text-[#94A3B8]">${o.createdAt}</span>
+            <span class="font-bold text-[#2C5E4F] bg-[#B9DDCE]/50 px-2 py-0.5 rounded-md">${o.gender} • Điểm phối ${o.score || 95}/100</span>
+            <span class="text-[#686175]">${o.createdAt}</span>
           </div>
           <div class="flex items-center gap-2 overflow-x-auto pb-1">
-            ${pieces.map(p => `<img src="${p.cutoutImage || p.image}" alt="${p.name}" class="w-12 h-12 rounded-xl object-contain bg-[#FAF8F5] border border-[#E2E8F0] p-1 shrink-0" />`).join("")}
+            ${pieces.map(p => `<img src="${p.cutoutImage || p.image}" alt="${p.name}" class="w-12 h-12 rounded-xl object-contain bg-[#FFF9F5] border border-[#E9E4EE] p-1 shrink-0" />`).join("")}
           </div>
-          <div class="text-xs font-semibold text-[#1E293B] line-clamp-1">${o.summary}</div>
+          <div class="text-xs font-semibold text-[#514B5C] line-clamp-1">${o.summary}</div>
           <div class="flex gap-2">
             <button onclick="DressUpApp.loadSavedOutfit('${o.id}')" class="du-btn-primary flex-1 py-2 text-xs">Xem outfit</button>
-            <button onclick="DressUpApp.deleteSavedOutfit('${o.id}')" class="du-btn-secondary px-3 py-2 text-xs text-red-600">Xóa</button>
+            <button onclick="DressUpApp.deleteSavedOutfit('${o.id}')" class="du-btn-secondary px-3 py-2 text-xs text-red-700">Xóa</button>
           </div>
         </div>
       `;
@@ -738,15 +923,15 @@ window.DressUpApp = (function () {
         <div class="du-card du-card-interactive p-4 flex flex-col justify-between gap-3">
           <div>
             <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="text-[11px] font-display font-bold px-2 py-0.5 rounded-md bg-[#1E293B] text-white">${lb.id}</span>
-              <span class="text-xs font-semibold text-[#FF6B5B]">${lb.style}</span>
+              <span class="text-[11px] font-display font-bold px-2 py-0.5 rounded-md bg-[#514B5C] text-[#FFF9F5]">${lb.id}</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-[#C7B8E5]/40 text-[#514B5C]">${lb.style}</span>
             </div>
-            <div class="text-xs font-bold text-[#1E293B] mb-2.5">${lb.gender} • ${lb.occasion} • Thời tiết ${lb.weather}</div>
+            <div class="text-xs font-bold text-[#514B5C] mb-2.5">${lb.gender} • ${lb.occasion} • Thời tiết ${lb.weather}</div>
             <div class="flex items-center gap-1.5 flex-wrap">
-              ${thumbs.map(t => `<img src="${t.cutoutImage || t.image}" alt="${t.name}" title="${t.name}" class="w-12 h-12 rounded-xl object-contain bg-[#FAF8F5] border border-[#E2E8F0] p-1" />`).join("")}
+              ${thumbs.map(t => `<img src="${t.cutoutImage || t.image}" alt="${t.name}" title="${t.name}" class="w-12 h-12 rounded-xl object-contain bg-[#FFF9F5] border border-[#E9E4EE] p-1" />`).join("")}
             </div>
           </div>
-          <button onclick="DressUpApp.loadLookbookByIndex(${idx})" class="du-btn-secondary w-full py-2 text-xs hover:border-[#FF6B5B] hover:text-[#FF6B5B]">
+          <button onclick="DressUpApp.loadLookbookByIndex(${idx})" class="du-btn-secondary w-full py-2 text-xs hover:border-[#EFA8B8] hover:text-[#9E435E]">
             Mặc thử bộ ${lb.id}
           </button>
         </div>
@@ -780,19 +965,19 @@ window.DressUpApp = (function () {
   function renderShoppingProductCard(p) {
     return `
       <div class="du-card du-card-interactive p-3.5 flex gap-3.5 items-center">
-        <div class="w-20 h-24 rounded-xl bg-[#FAF8F5] border border-[#E2E8F0] p-1.5 shrink-0 flex items-center justify-center">
+        <div class="w-20 h-24 rounded-xl bg-[#FFF9F5] border border-[#E9E4EE] p-1.5 shrink-0 flex items-center justify-center">
           <img src="${p.cutoutImage || p.image}" alt="${p.name}" loading="lazy" class="max-h-full max-w-full object-contain" />
         </div>
         <div class="min-w-0 flex-1 space-y-1">
           <div class="flex items-center justify-between gap-1.5">
-            <span class="text-[10px] font-display font-bold px-2 py-0.5 rounded-md bg-[#FAF8F5] border border-[#E2E8F0] text-[#475569]">${p.category}</span>
-            <span class="text-[10px] font-bold text-[#10B981]">${formatPlatform(p.platform)}</span>
+            <span class="text-[10px] font-display font-bold px-2 py-0.5 rounded-md bg-[#FFF9F5] border border-[#E9E4EE] text-[#514B5C]">${p.category}</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#B9DDCE]/50 text-[#2C5E4F]">${formatPlatform(p.platform)}</span>
           </div>
-          <h4 class="font-display text-xs sm:text-sm font-bold text-[#1E293B] line-clamp-2">${p.name}</h4>
-          <div class="text-[11px] text-[#64748B] truncate">${p.color} • ${p.style}</div>
+          <h4 class="font-display text-xs sm:text-sm font-bold text-[#514B5C] line-clamp-2">${p.name}</h4>
+          <div class="text-[11px] text-[#686175] truncate">${p.color} • ${p.style}</div>
           <div class="flex items-center justify-between gap-2 pt-1">
-            <span class="font-display text-xs sm:text-sm font-extrabold text-[#FF6B5B]">${formatPriceVND(p.price)}</span>
-            <a href="${p.buyUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-lg bg-[#1E293B] hover:bg-[#FF6B5B] text-white text-[11px] font-bold transition">
+            <span class="font-display text-xs sm:text-sm font-extrabold text-[#9E435E]">${formatPriceVND(p.price)}</span>
+            <a href="${p.buyUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-lg bg-[#514B5C] hover:bg-[#EFA8B8] hover:text-[#3E3847] text-[#FFF9F5] text-[11px] font-bold transition">
               Xem nơi bán →
             </a>
           </div>
@@ -846,8 +1031,8 @@ window.DressUpApp = (function () {
       return `
         <button onclick="DressUpApp.setSugFilter('${field}', '${opt}')" class="px-3.5 py-2 rounded-xl text-xs font-display font-bold border transition ${
           isAct
-            ? "bg-[#1E293B] text-white border-[#1E293B] shadow-2xs"
-            : "bg-white text-[#475569] border-[#E2E8F0] hover:border-[#FF6B5B]"
+            ? "bg-[#514B5C] text-[#FFF9F5] border-[#514B5C] shadow-sm"
+            : "bg-white text-[#686175] border-[#E9E4EE] hover:border-[#C7B8E5] hover:text-[#514B5C]"
         }">${opt}</button>
       `;
     }).join("");
@@ -901,18 +1086,18 @@ window.DressUpApp = (function () {
 
     const pieces = [outfit.outer, outfit.top, outfit.dress, outfit.bottom, outfit.shoes, ...(outfit.accessories || [])].filter(Boolean);
     document.getElementById("sug-outfit-breakdown").innerHTML = pieces.map(p => `
-      <div class="flex items-center gap-2.5 bg-[#FAF8F5] border border-[#E2E8F0] rounded-xl p-2">
-        <img src="${p.cutoutImage || p.image}" alt="${p.name}" class="w-10 h-10 rounded-lg object-contain bg-white border border-[#E2E8F0] p-0.5" />
+      <div class="flex items-center gap-2.5 bg-[#FFF9F5] border border-[#E9E4EE] rounded-xl p-2">
+        <img src="${p.cutoutImage || p.image}" alt="${p.name}" class="w-10 h-10 rounded-lg object-contain bg-white border border-[#E9E4EE] p-0.5" />
         <div class="min-w-0 flex-1">
-          <div class="text-xs font-bold text-[#1E293B] truncate">${p.name}</div>
-          <div class="text-[11px] text-[#64748B]">${p.category} • ${p.color}</div>
+          <div class="text-xs font-bold text-[#514B5C] truncate">${p.name}</div>
+          <div class="text-[11px] text-[#686175]">${p.category} • ${p.color}</div>
         </div>
       </div>
     `).join("");
 
     document.getElementById("sug-harmony-badges").innerHTML = `
-      <div class="text-[11px] font-bold text-[#10B981]">✓ Hợp quy tắc 10 màu (${outfit.colorEval.score}/100)</div>
-      <div class="text-[11px] text-[#475569]">${outfit.colorEval.highlights[0] || ""}</div>
+      <div class="text-[11px] font-bold text-[#2C5E4F]">✓ Hợp quy tắc 10 màu (${outfit.colorEval.score}/100)</div>
+      <div class="text-[11px] text-[#686175]">${outfit.colorEval.highlights[0] || ""}</div>
     `;
 
     // Shopping complement section
@@ -963,8 +1148,8 @@ window.DressUpApp = (function () {
       const btn = document.getElementById(`mkt-sort-${s}`);
       if (!btn) return;
       btn.className = s === sort
-        ? "text-left px-3 py-2 rounded-xl bg-[#1E293B] text-white transition"
-        : "text-left px-3 py-2 rounded-xl bg-[#FAF8F5] text-[#475569] hover:text-[#1E293B] transition";
+        ? "text-left px-3 py-2 rounded-xl bg-[#514B5C] text-[#FFF9F5] transition"
+        : "text-left px-3 py-2 rounded-xl bg-[#FFF9F5] text-[#686175] hover:text-[#514B5C] transition";
     });
     renderMarketplace();
   }
@@ -974,9 +1159,15 @@ window.DressUpApp = (function () {
     ["all", "thanh-ly", "trao-doi", "mien-phi"].forEach(k => {
       const btn = document.getElementById(`mkt-type-${k}`);
       if (!btn) return;
-      btn.className = k === t
-        ? "text-left px-3 py-2 rounded-xl bg-[#FF6B5B]/10 text-[#FF6B5B] border border-[#FF6B5B]/30"
-        : "text-left px-3 py-2 rounded-xl bg-[#FAF8F5] text-[#475569]";
+      if (k === t) {
+        btn.className = k === "mien-phi"
+          ? "text-left px-3 py-2 rounded-xl bg-[#B9DDCE] text-[#2C5E4F] border border-[#8FC7B0] font-bold"
+          : "text-left px-3 py-2 rounded-xl bg-[#EFA8B8]/30 text-[#3E3847] border border-[#EFA8B8] font-bold";
+      } else {
+        btn.className = k === "mien-phi"
+          ? "text-left px-3 py-2 rounded-xl bg-[#B9DDCE]/35 text-[#2C5E4F] border border-[#B9DDCE]/70"
+          : "text-left px-3 py-2 rounded-xl bg-[#FFF9F5] text-[#686175]";
+      }
     });
     renderMarketplace();
   }
@@ -1004,44 +1195,44 @@ window.DressUpApp = (function () {
     }
 
     if (list.length === 0) {
-      grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-[#E2E8F0] p-8 text-center text-sm text-[#64748B]">${D.copy.empty.market}</div>`;
+      grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-[#E9E4EE] p-8 text-center text-sm text-[#686175]">${D.copy.empty.market}</div>`;
       return;
     }
 
     grid.innerHTML = list.map(post => {
       const badgeCls = post.type === "mien-phi"
-        ? "bg-[#10B981] text-white"
+        ? "bg-[#B9DDCE] text-[#2C5E4F] border border-[#96CAB4]"
         : post.type === "trao-doi"
-          ? "bg-[#1E293B] text-white"
-          : "bg-[#FF6B5B] text-white";
+          ? "bg-[#C7B8E5] text-[#3E3847]"
+          : "bg-[#EFA8B8] text-[#3E3847]";
       const badgeLabel = post.type === "trao-doi" ? "Trao đổi đồ" : `${post.typeName} • ${post.priceText}`;
       const isCustom = post.id.startsWith("USR_MKT_");
       return `
         <article class="du-card du-card-interactive overflow-hidden flex flex-col justify-between">
-          <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden cursor-pointer" onclick="DressUpApp.openMarketDetail('${post.id}')">
+          <div class="relative aspect-[4/3] bg-[#FFF9F5] overflow-hidden cursor-pointer" onclick="DressUpApp.openMarketDetail('${post.id}')">
             <img src="${post.image}" alt="${post.title}" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
-            <span class="absolute top-3 left-3 text-[11px] font-display font-bold px-2.5 py-1 rounded-lg shadow-xs ${badgeCls}">
+            <span class="absolute top-3 left-3 text-[11px] font-display font-bold px-2.5 py-1 rounded-lg shadow-sm tabular-nums ${badgeCls}">
               ${badgeLabel}
             </span>
-            <span class="absolute bottom-3 right-3 text-[11px] font-semibold px-2 py-0.5 rounded-md bg-white/95 text-[#1E293B] shadow-2xs">
+            <span class="absolute bottom-3 right-3 text-[11px] font-semibold px-2 py-0.5 rounded-md bg-white/95 text-[#514B5C] shadow-sm tabular-nums">
               Mới ${post.conditionPercent}%
             </span>
           </div>
 
           <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
             <div>
-              <h3 class="font-display text-sm font-extrabold text-[#1E293B] line-clamp-1 cursor-pointer hover:text-[#FF6B5B]" onclick="DressUpApp.openMarketDetail('${post.id}')">${post.title}</h3>
-              <div class="text-xs text-[#64748B] mt-1 flex items-center gap-1.5">
-                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#FF6B5B] shrink-0"></i>
+              <h3 class="font-display text-sm font-extrabold text-[#514B5C] line-clamp-1 cursor-pointer hover:text-[#9E435E]" onclick="DressUpApp.openMarketDetail('${post.id}')">${post.title}</h3>
+              <div class="text-xs text-[#686175] mt-1 flex items-center gap-1.5">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#9E435E] shrink-0"></i>
                 <span class="truncate">${post.district}, Hà Nội • ${post.size}</span>
               </div>
-              <p class="text-xs text-[#475569] line-clamp-2 mt-2 leading-relaxed">${post.description}</p>
+              <p class="text-xs text-[#686175] line-clamp-2 mt-2 leading-relaxed">${post.description}</p>
             </div>
 
-            <div class="pt-3 border-t border-[#F1F5F9] flex items-center justify-between gap-2">
-              <span class="text-xs font-semibold text-[#1E293B]">${post.contact}</span>
+            <div class="pt-3 border-t border-[#E9E4EE] flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-[#514B5C]">${post.contact}</span>
               <div class="flex items-center gap-1.5">
-                ${isCustom ? `<button onclick="DressUpApp.deleteMarketPost('${post.id}')" class="p-1.5 rounded-lg border border-[#E2E8F0] text-red-500 hover:bg-red-50" title="Xóa bài"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ""}
+                ${isCustom ? `<button onclick="DressUpApp.deleteMarketPost('${post.id}')" class="p-1.5 rounded-lg border border-[#E9E4EE] text-red-500 hover:bg-red-50" title="Xóa bài"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ""}
                 <button onclick="DressUpApp.openMarketDetail('${post.id}')" class="du-btn-secondary px-3 py-1.5 text-xs">
                   Xem chi tiết
                 </button>
@@ -1058,27 +1249,27 @@ window.DressUpApp = (function () {
     const post = getFullMarketplace().find(p => p.id === id);
     if (!post) return;
     const container = document.getElementById("market-detail-content");
-    const badgeCls = post.type === "mien-phi" ? "bg-[#10B981] text-white" : post.type === "trao-doi" ? "bg-[#1E293B] text-white" : "bg-[#FF6B5B] text-white";
+    const badgeCls = post.type === "mien-phi" ? "bg-[#B9DDCE] text-[#2C5E4F]" : post.type === "trao-doi" ? "bg-[#C7B8E5] text-[#3E3847]" : "bg-[#EFA8B8] text-[#3E3847]";
     const badgeLabel = post.type === "trao-doi" ? "Trao đổi đồ" : `${post.typeName} • ${post.priceText}`;
     container.innerHTML = `
-      <button onclick="DressUpApp.closeModal('market-detail-modal')" aria-label="Đóng" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#FAF8F5] hover:bg-slate-200 flex items-center justify-center text-[#1E293B]">
+      <button onclick="DressUpApp.closeModal('market-detail-modal')" aria-label="Đóng" class="absolute top-3.5 right-3.5 w-10 h-10 sm:w-9 sm:h-9 rounded-full bg-[#FFF9F5] hover:bg-[#E9E4EE] flex items-center justify-center text-[#514B5C]">
         <i data-lucide="x" class="w-4 h-4"></i>
       </button>
       <div class="space-y-4">
-        <div class="aspect-[16/10] bg-slate-100 rounded-2xl overflow-hidden">
+        <div class="aspect-[16/10] bg-[#FFF9F5] rounded-2xl overflow-hidden">
           <img src="${post.image}" alt="${post.title}" class="w-full h-full object-cover" />
         </div>
         <div class="flex items-center justify-between gap-2 flex-wrap">
-          <span class="text-xs font-display font-bold px-3 py-1 rounded-lg ${badgeCls}">${badgeLabel}</span>
-          <span class="text-xs font-semibold text-[#64748B]">📍 ${post.address}</span>
+          <span class="text-xs font-display font-bold px-3 py-1 rounded-lg tabular-nums ${badgeCls}">${badgeLabel}</span>
+          <span class="text-xs font-semibold text-[#686175] inline-flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#9E435E] shrink-0"></i>${post.address}</span>
         </div>
-        <h3 class="font-display text-xl font-extrabold text-[#1E293B]">${post.title}</h3>
-        <p class="text-sm text-[#475569] leading-relaxed">${post.description}</p>
-        <div class="bg-[#FAF8F5] rounded-xl border border-[#E2E8F0] p-3.5 space-y-1 text-xs text-[#1E293B]">
+        <h3 class="font-display text-xl font-extrabold text-[#514B5C]">${post.title}</h3>
+        <p class="text-sm text-[#686175] leading-relaxed">${post.description}</p>
+        <div class="bg-[#FFF9F5] rounded-xl border border-[#E9E4EE] p-3.5 space-y-1 text-xs text-[#514B5C]">
           <div><strong>Kích cỡ:</strong> ${post.size}</div>
           <div><strong>Tình trạng:</strong> ${post.conditionText}</div>
           ${(post.specs || []).map(s => `<div>• ${s}</div>`).join("")}
-          <div class="pt-1 text-[#FF6B5B] font-bold">📩 Liên hệ: ${post.contact}</div>
+          <div class="pt-1 text-[#9E435E] font-bold inline-flex items-center gap-1.5"><i data-lucide="mail" class="w-3.5 h-3.5 shrink-0"></i>Liên hệ: ${post.contact}</div>
         </div>
         <div class="flex gap-2.5 pt-2">
           <button onclick="DressUpApp.closeModal('market-detail-modal')" class="du-btn-secondary px-4 py-2.5">Hủy</button>
@@ -1279,8 +1470,8 @@ window.DressUpApp = (function () {
     document.getElementById("auth-name-wrap").classList.toggle("hidden", !isUp);
     document.getElementById("auth-heading").textContent = isUp ? "Đăng ký" : "Đăng nhập";
     document.getElementById("auth-submit-btn").textContent = isUp ? "Đăng ký" : "Đăng nhập";
-    document.getElementById("auth-tab-signin").className = !isUp ? "px-4 py-1.5 rounded-lg text-xs font-display font-bold bg-white shadow-2xs text-[#1E293B]" : "px-4 py-1.5 rounded-lg text-xs font-display font-bold text-[#64748B]";
-    document.getElementById("auth-tab-signup").className = isUp ? "px-4 py-1.5 rounded-lg text-xs font-display font-bold bg-white shadow-2xs text-[#1E293B]" : "px-4 py-1.5 rounded-lg text-xs font-display font-bold text-[#64748B]";
+    document.getElementById("auth-tab-signin").className = !isUp ? "px-4 py-1.5 rounded-lg text-xs font-display font-bold bg-white shadow-2xs text-[#514B5C]" : "px-4 py-1.5 rounded-lg text-xs font-display font-bold text-[#686175]";
+    document.getElementById("auth-tab-signup").className = isUp ? "px-4 py-1.5 rounded-lg text-xs font-display font-bold bg-white shadow-2xs text-[#514B5C]" : "px-4 py-1.5 rounded-lg text-xs font-display font-bold text-[#686175]";
   }
 
   function submitAuth(e) {
@@ -1312,8 +1503,8 @@ window.DressUpApp = (function () {
     ["mannequin", "posts", "password"].forEach(t => {
       document.getElementById(`prof-panel-${t}`).classList.toggle("hidden", t !== tab);
       document.getElementById(`prof-tab-${t}`).className = t === tab
-        ? "px-4 py-2 rounded-xl text-xs font-display font-bold bg-[#1E293B] text-white"
-        : "px-4 py-2 rounded-xl text-xs font-display font-bold bg-[#FAF8F5] text-[#475569]";
+        ? "px-4 py-2 rounded-xl text-xs font-display font-bold bg-[#514B5C] text-[#FFF9F5]"
+        : "px-4 py-2 rounded-xl text-xs font-display font-bold bg-[#FFF9F5] text-[#686175]";
     });
   }
 
@@ -1323,13 +1514,13 @@ window.DressUpApp = (function () {
     const customPosts = loadJSON(STORAGE_KEYS.MARKET_POSTS, []);
     const customItems = loadJSON(STORAGE_KEYS.CUSTOM_ITEMS, []);
     if (!customPosts.length && !customItems.length) {
-      el.innerHTML = `<div class="text-xs text-[#64748B] bg-[#FAF8F5] rounded-xl p-4 border border-[#E2E8F0]">Bạn chưa đăng bài chợ đồ hay thêm món đồ cá nhân nào. Thử bấm "+ Thêm vào tủ đồ" hoặc "Đăng món đồ" nhé!</div>`;
+      el.innerHTML = `<div class="text-xs text-[#686175] bg-[#FFF9F5] rounded-xl p-4 border border-[#E9E4EE]">Bạn chưa đăng bài chợ đồ hay thêm món đồ cá nhân nào. Thử bấm "+ Thêm vào tủ đồ" hoặc "Đăng món đồ" nhé!</div>`;
       return;
     }
     el.innerHTML = `
-      <div class="text-xs font-bold text-[#1E293B]">Món đồ đã thêm (${customItems.length}) • Bài đăng chợ đồ (${customPosts.length})</div>
+      <div class="text-xs font-bold text-[#514B5C]">Món đồ đã thêm (${customItems.length}) • Bài đăng chợ đồ (${customPosts.length})</div>
       ${customPosts.map(p => `
-        <div class="flex items-center justify-between gap-2 bg-[#FAF8F5] p-2.5 rounded-xl border border-[#E2E8F0] text-xs">
+        <div class="flex items-center justify-between gap-2 bg-[#FFF9F5] p-2.5 rounded-xl border border-[#E9E4EE] text-xs">
           <span class="font-semibold truncate">${p.title} (${p.priceText})</span>
           <button onclick="DressUpApp.deleteMarketPost('${p.id}')" class="text-red-500 font-bold shrink-0">Xóa</button>
         </div>
@@ -1346,14 +1537,20 @@ window.DressUpApp = (function () {
   // Static Copy Sections (Features, Onboarding, About Us)
   function renderStaticSections() {
     const fGrid = document.getElementById("features-grid");
+    const featureBadges = [
+      "bg-[#EFA8B8]/35 text-[#3E3847]",
+      "bg-[#C7B8E5]/40 text-[#3E3847]",
+      "bg-[#B9DDCE]/50 text-[#2C5E4F]",
+      "bg-[#EFA8B8]/35 text-[#3E3847]"
+    ];
     if (fGrid) {
-      fGrid.innerHTML = D.features.map(f => `
+      fGrid.innerHTML = D.features.map((f, idx) => `
         <div class="du-card p-5 space-y-3">
-          <div class="w-10 h-10 rounded-xl bg-[#FF6B5B]/10 text-[#FF6B5B] flex items-center justify-center">
+          <div class="w-10 h-10 rounded-xl ${featureBadges[idx % featureBadges.length]} flex items-center justify-center">
             <i data-lucide="${f.icon}" class="w-5 h-5"></i>
           </div>
-          <h3 class="font-display text-base font-extrabold text-[#1E293B]">${f.title}</h3>
-          <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">${f.desc}</p>
+          <h3 class="font-display text-base font-extrabold text-[#514B5C]">${f.title}</h3>
+          <p class="text-xs sm:text-sm text-[#686175] leading-relaxed">${f.desc}</p>
         </div>
       `).join("");
     }
@@ -1361,10 +1558,10 @@ window.DressUpApp = (function () {
     const obGrid = document.getElementById("onboarding-steps-grid");
     if (obGrid) {
       obGrid.innerHTML = D.onboarding.map(s => `
-        <div class="bg-white rounded-2xl border border-[#E2E8F0] p-5 space-y-2">
-          <span class="inline-block font-display text-xs font-extrabold text-[#10B981] bg-[#10B981]/10 px-2.5 py-1 rounded-md">BƯỚC ${s.step}</span>
-          <h3 class="font-display text-sm font-bold text-[#1E293B]">${s.title}</h3>
-          <p class="text-xs text-[#475569] leading-relaxed">${s.desc}</p>
+        <div class="bg-white rounded-2xl border border-[#E9E4EE] p-5 space-y-2">
+          <span class="inline-block font-display text-xs font-extrabold text-[#2C5E4F] bg-[#B9DDCE]/55 px-2.5 py-1 rounded-md">BƯỚC ${s.step}</span>
+          <h3 class="font-display text-sm font-bold text-[#514B5C]">${s.title}</h3>
+          <p class="text-xs text-[#686175] leading-relaxed">${s.desc}</p>
         </div>
       `).join("");
     }
@@ -1379,11 +1576,88 @@ window.DressUpApp = (function () {
     document.getElementById(id)?.classList.add("hidden");
   }
 
+  function closeTopmostModal() {
+    const order = [
+      "confirm-modal",
+      "missing-shop-modal",
+      "market-detail-modal",
+      "market-post-modal",
+      "item-modal",
+      "profile-modal",
+      "auth-modal"
+    ];
+    for (const id of order) {
+      const el = document.getElementById(id);
+      if (el && !el.classList.contains("hidden")) {
+        if (id === "confirm-modal") {
+          resolveConfirm(false);
+        } else {
+          closeModal(id);
+        }
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function setupModalAndNavPolish() {
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (closeTopmostModal()) return;
+        const drawer = document.getElementById("mobile-nav-drawer");
+        if (drawer && !drawer.classList.contains("hidden")) {
+          toggleMobileMenu(false);
+        }
+      }
+    });
+
+    document.querySelectorAll("[data-modal-backdrop='true']").forEach(modalEl => {
+      modalEl.addEventListener("click", (e) => {
+        if (e.target !== modalEl) return;
+        if (modalEl.id === "confirm-modal") {
+          resolveConfirm(false);
+        } else {
+          closeModal(modalEl.id);
+        }
+      });
+    });
+
+    const navLinks = Array.from(document.querySelectorAll("[data-nav-section]"));
+    const sections = ["home", "studio", "suggestions", "market", "about"]
+      .map(id => document.getElementById(id))
+      .filter(Boolean);
+
+    if ("IntersectionObserver" in window && sections.length && navLinks.length) {
+      const obs = new IntersectionObserver((entries) => {
+        const visible = entries
+          .filter(en => en.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (!visible) return;
+        const activeId = visible.target.id;
+        navLinks.forEach(link => {
+          link.classList.toggle("is-active", link.dataset.navSection === activeId);
+        });
+      }, { rootMargin: "-25% 0px -55% 0px", threshold: [0.05, 0.25, 0.5] });
+      sections.forEach(sec => obs.observe(sec));
+    }
+
+    let lastIsMobile = window.innerWidth < 768;
+    window.addEventListener("resize", () => {
+      const isMobile = window.innerWidth < 768;
+      if (isMobile !== lastIsMobile) {
+        lastIsMobile = isMobile;
+        renderWardrobeGrid();
+      }
+    });
+  }
+
   function toggleMobileMenu(force) {
     const m = document.getElementById("mobile-nav-drawer");
+    const btn = document.getElementById("mobile-menu-toggle");
     if (!m) return;
-    if (typeof force === "boolean") m.classList.toggle("hidden", !force);
-    else m.classList.toggle("hidden");
+    const willOpen = typeof force === "boolean" ? force : m.classList.contains("hidden");
+    m.classList.toggle("hidden", !willOpen);
+    if (btn) btn.setAttribute("aria-expanded", String(willOpen));
   }
 
   function focusSearch() {
@@ -1400,7 +1674,7 @@ window.DressUpApp = (function () {
   function init() {
     state.user = loadJSON(STORAGE_KEYS.USER_AUTH, null);
     const prefs = loadJSON(STORAGE_KEYS.MANNEQUIN_PREFS, null);
-    if (prefs) state.mannequin = prefs;
+    if (prefs) state.mannequin = { ...state.mannequin, ...prefs };
 
     syncHeaderAccount();
     syncMannequinGenderButtons();
@@ -1418,6 +1692,7 @@ window.DressUpApp = (function () {
     runSuggestionsEngine();
     renderMarketplace();
     renderStaticSections();
+    setupModalAndNavPolish();
     if (window.lucide) window.lucide.createIcons();
   }
 
@@ -1427,6 +1702,7 @@ window.DressUpApp = (function () {
     switchWorkspaceTab,
     setWardrobeCategory,
     handleWardrobeFilter,
+    toggleMobileWardrobe,
     toggleWearItem,
     clearBuilder,
     randomizeOutfit,
@@ -1434,6 +1710,7 @@ window.DressUpApp = (function () {
     setMannequinGender,
     setMannequinTone,
     toggleDisplayMode,
+    toggleTuckMode,
     cycleHeroLookbook,
     loadHeroLookbookIntoStudio,
     loadLookbookByIndex,
