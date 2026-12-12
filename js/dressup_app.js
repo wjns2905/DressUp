@@ -419,11 +419,14 @@ window.DressUpApp = (function () {
   // HERO SECTION INTERACTIVE PREVIEW
   // =========================================================
   function renderHeroPreview() {
-    const lb = D.lookbook[state.heroLookbookIdx % D.lookbook.length];
+    const idx = state.heroLookbookIdx % D.lookbook.length;
+    const lb = D.lookbook[idx];
     const resolved = resolveLookbookRow(lb);
     renderOutfitOnStage("hero-mannequin-stage", resolved, lb.gender);
-    document.getElementById("hero-lookbook-badge").textContent = `Lookbook • ${lb.id}`;
-    document.getElementById("hero-lookbook-title").textContent = `${lb.gender} • ${lb.occasion} • ${lb.weather} • ${lb.style}`;
+    const num = String(idx + 1).padStart(2, "0");
+    const total = String(D.lookbook.length).padStart(2, "0");
+    document.getElementById("hero-lookbook-badge").textContent = `Lookbook ${num} / ${total}`;
+    document.getElementById("hero-lookbook-title").textContent = `${lb.gender} — ${lb.occasion}, trời ${lb.weather.toLowerCase()} (${lb.style})`;
     const names = [resolved.top, resolved.dress, resolved.outer, resolved.bottom, resolved.shoes]
       .filter(Boolean).map(i => i.name).slice(0, 3).join(" + ");
     const heroItemsEl = document.getElementById("hero-lookbook-items");
@@ -575,14 +578,13 @@ window.DressUpApp = (function () {
         <div class="du-card du-card-interactive overflow-hidden flex flex-col justify-between ${worn ? "ring-2 ring-[#EFA8B8] border-[#EFA8B8]" : ""}">
           <div class="wardrobe-thumb-box h-36 sm:h-40 p-3 flex items-center justify-center relative cursor-pointer" onclick="DressUpApp.toggleWearItem('${item.id}')">
             <img src="${item.cutoutImage || item.image}" alt="${item.name}" loading="lazy" class="max-h-full max-w-full object-contain transition-transform duration-200 hover:scale-105" />
-            <span class="du-glass-pill absolute top-2 left-2 text-[10px] font-display font-bold px-2 py-0.5 rounded-md text-[#514B5C]">${item.category}</span>
-            ${worn ? `<span class="absolute top-2 right-2 text-[10px] font-display font-bold px-2 py-0.5 rounded-md bg-[#EFA8B8]/95 border border-white/75 text-[#3E3847] shadow-sm">Đang mặc</span>` : ""}
+            ${worn ? `<span class="absolute top-2.5 right-2.5 text-[10px] font-display font-bold px-2 py-0.5 rounded-md bg-[#EFA8B8]/95 border border-white/75 text-[#3E3847] shadow-xs">Đang mặc</span>` : ""}
           </div>
           <div class="p-3 space-y-2 flex-1 flex flex-col justify-between">
             <div>
               <h4 class="font-display text-xs sm:text-sm font-bold text-[#514B5C] line-clamp-1" title="${item.name}">${item.name}</h4>
               <div class="flex flex-wrap items-center gap-1 mt-1 text-[11px] text-[#686175]">
-                <span>${item.gender}</span> • <span>${item.color}</span> • <span class="text-[#6D5698] font-semibold">${item.style}</span>
+                <span>${item.category}</span> · <span>${item.color}</span> · <span class="text-[#6D5698] font-semibold">${item.style}</span>
               </div>
             </div>
             <div class="flex items-center justify-between gap-1.5 pt-2 border-t border-white/75">
@@ -874,7 +876,7 @@ window.DressUpApp = (function () {
       return `
         <div class="du-card du-card-interactive p-4 space-y-3">
           <div class="flex items-center justify-between text-xs">
-            <span class="font-bold text-[#2C5E4F] bg-[#B9DDCE]/50 px-2 py-0.5 rounded-md">${o.gender} • Điểm phối ${o.score || 95}/100</span>
+            <span class="font-bold text-[#2C5E4F]">${o.gender} · Điểm phối ${o.score || 95}/100</span>
             <span class="text-[#686175]">${o.createdAt}</span>
           </div>
           <div class="flex items-center gap-2 overflow-x-auto pb-1">
@@ -922,11 +924,11 @@ window.DressUpApp = (function () {
       return `
         <div class="du-card du-card-interactive p-4 flex flex-col justify-between gap-3">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="text-[11px] font-display font-bold px-2 py-0.5 rounded-md bg-[#514B5C] text-[#FFF9F5]">${lb.id}</span>
-              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-[#C7B8E5]/40 text-[#514B5C]">${lb.style}</span>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-[11px] font-display font-bold uppercase tracking-[0.1em] text-[#686175] tabular-nums">Lookbook ${String(idx + 1).padStart(2, "0")}</span>
+              <span class="text-[11px] font-semibold text-[#6D5698]">${lb.style}</span>
             </div>
-            <div class="text-xs font-bold text-[#514B5C] mb-2.5">${lb.gender} • ${lb.occasion} • Thời tiết ${lb.weather}</div>
+            <div class="text-xs font-bold text-[#514B5C] mb-2.5">${lb.gender} — ${lb.occasion}, trời ${lb.weather.toLowerCase()}</div>
             <div class="flex items-center gap-1.5 flex-wrap">
               ${thumbs.map(t => `<img src="${t.cutoutImage || t.image}" alt="${t.name}" title="${t.name}" class="du-glass-well w-12 h-12 rounded-xl object-contain p-1" />`).join("")}
             </div>
@@ -969,12 +971,12 @@ window.DressUpApp = (function () {
           <img src="${p.cutoutImage || p.image}" alt="${p.name}" loading="lazy" class="max-h-full max-w-full object-contain" />
         </div>
         <div class="min-w-0 flex-1 space-y-1">
-          <div class="flex items-center justify-between gap-1.5">
-            <span class="du-glass-pill text-[10px] font-display font-bold px-2 py-0.5 rounded-md text-[#514B5C]">${p.category}</span>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#B9DDCE]/50 text-[#2C5E4F]">${formatPlatform(p.platform)}</span>
+          <div class="flex items-center justify-between gap-1.5 text-[11px]">
+            <span class="font-semibold text-[#686175]">${p.category}</span>
+            <span class="font-bold text-[#2C5E4F]">${formatPlatform(p.platform)}</span>
           </div>
           <h4 class="font-display text-xs sm:text-sm font-bold text-[#514B5C] line-clamp-2">${p.name}</h4>
-          <div class="text-[11px] text-[#686175] truncate">${p.color} • ${p.style}</div>
+          <div class="text-[11px] text-[#686175] truncate">${p.color} · ${p.style}</div>
           <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1.5">
             <span class="font-display text-xs sm:text-sm font-extrabold text-[#9E435E] whitespace-nowrap tabular-nums">${formatPriceVND(p.price)}</span>
             <a href="${p.buyUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-[#514B5C] hover:bg-[#EFA8B8] hover:text-[#3E3847] text-[#FFF9F5] text-[11px] font-bold whitespace-nowrap transition shadow-xs">
@@ -1079,7 +1081,7 @@ window.DressUpApp = (function () {
 
     const outfit = res.outfits[state.sugIdx % res.outfits.length];
     document.getElementById("sug-index-label").textContent = `Gợi ý ${(state.sugIdx % res.outfits.length) + 1} / ${res.outfits.length}`;
-    document.getElementById("sug-outfit-headline").textContent = `${state.sugFilters.occasion} • Trời ${state.sugFilters.weather}`;
+    document.getElementById("sug-outfit-headline").textContent = `${state.sugFilters.occasion}, trời ${state.sugFilters.weather.toLowerCase()}`;
 
     const mg = state.sugFilters.gender === "Tất cả" ? "Nữ" : state.sugFilters.gender;
     renderOutfitOnStage("sug-mannequin-stage", outfit, mg);
@@ -1205,7 +1207,7 @@ window.DressUpApp = (function () {
         : post.type === "trao-doi"
           ? "bg-[#C7B8E5] text-[#3E3847]"
           : "bg-[#EFA8B8] text-[#3E3847]";
-      const badgeLabel = post.type === "trao-doi" ? "Trao đổi đồ" : `${post.typeName} • ${post.priceText}`;
+      const badgeLabel = post.type === "trao-doi" ? "Trao đổi đồ" : `${post.typeName} · ${post.priceText}`;
       const isCustom = post.id.startsWith("USR_MKT_");
       return `
         <article class="du-card du-card-interactive overflow-hidden flex flex-col justify-between">
@@ -1214,9 +1216,6 @@ window.DressUpApp = (function () {
             <span class="absolute top-3 left-3 text-[11px] font-display font-bold px-2.5 py-1 rounded-lg shadow-sm tabular-nums ${badgeCls}">
               ${badgeLabel}
             </span>
-            <span class="du-glass-pill absolute bottom-3 right-3 text-[11px] font-semibold px-2 py-0.5 rounded-md text-[#514B5C] tabular-nums">
-              Mới ${post.conditionPercent}%
-            </span>
           </div>
 
           <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
@@ -1224,7 +1223,7 @@ window.DressUpApp = (function () {
               <h3 class="font-display text-sm font-extrabold text-[#514B5C] line-clamp-1 cursor-pointer hover:text-[#9E435E]" onclick="DressUpApp.openMarketDetail('${post.id}')">${post.title}</h3>
               <div class="text-xs text-[#686175] mt-1 flex items-center gap-1.5">
                 <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#9E435E] shrink-0"></i>
-                <span class="truncate">${post.district}, Hà Nội • ${post.size}</span>
+                <span class="truncate">${post.district} · ${post.size} · Mới ${post.conditionPercent}%</span>
               </div>
               <p class="text-xs text-[#686175] line-clamp-2 mt-2 leading-relaxed">${post.description}</p>
             </div>
@@ -1559,7 +1558,7 @@ window.DressUpApp = (function () {
     if (obGrid) {
       obGrid.innerHTML = D.onboarding.map(s => `
         <div class="du-card du-card-interactive p-5 space-y-2">
-          <span class="inline-block font-display text-xs font-extrabold text-[#2C5E4F] bg-[#B9DDCE]/65 border border-white/75 px-2.5 py-1 rounded-md">BƯỚC ${s.step}</span>
+          <div class="font-display text-xs font-extrabold tracking-[0.12em] uppercase text-[#2C5E4F] tabular-nums">Bước ${String(s.step).padStart(2, "0")}</div>
           <h3 class="font-display text-sm font-bold text-[#514B5C]">${s.title}</h3>
           <p class="text-xs text-[#686175] leading-relaxed">${s.desc}</p>
         </div>
