@@ -1,10 +1,12 @@
-/* DressUp Design System — Soft Pastel Editorial Lookbook Palette (CNTT&TT Spec) */
+/* DressUp Design System — 3D Glass Minimalism + Soft Pastel Editorial Palette */
 @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
 
 :root {
-  /* Layer 1: Primitives & Layer 2: Semantic Tokens (Updated DOCX Brand Palette) */
+  /* Layer 1: Primitives & Layer 2: Semantic Tokens */
   --du-canvas: #FFF9F5;        /* Trắng kem Warm Cream */
-  --du-card: #FFFFFF;          /* Trắng Pure White */
+  --du-card: rgba(255, 255, 255, 0.68);
+  --du-card-strong: rgba(255, 255, 255, 0.82);
+  --du-well: rgba(255, 249, 245, 0.56);
   --du-plum: #514B5C;          /* Xám tím đậm Muted Plum (Màu chữ chính) */
   --du-plum-deep: #3E3847;     /* High-contrast Plum ink on pastel fills */
   --du-plum-muted: #686175;    /* Secondary Plum gray */
@@ -18,11 +20,28 @@
   --du-mint: #B9DDCE;          /* Xanh bạc hà Pastel Mint (Màu điểm nhấn phụ) */
   --du-mint-soft: rgba(185, 221, 206, 0.35);
   --du-mint-text: #2C5E4F;     /* Readable mint-forest on Mint/Cream surfaces */
-  --du-border: #E9E4EE;        /* Xám lavender nhạt Soft Gray */
-  --du-shadow: 0 2px 10px -2px rgba(81, 75, 92, 0.06);
-  --du-shadow-hover: 0 12px 26px -6px rgba(81, 75, 92, 0.12);
-  --du-radius-sm: 12px;
-  --du-radius-md: 16px;
+  --du-border: rgba(233, 228, 238, 0.85);
+  --du-glass-border: rgba(255, 255, 255, 0.82);
+  --du-glass-border-bottom: rgba(81, 75, 92, 0.08);
+  --du-shadow:
+    0 12px 30px -12px rgba(81, 75, 92, 0.13),
+    0 2px 6px -1px rgba(81, 75, 92, 0.05),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 1px 0 0 rgba(255, 255, 255, 0.55),
+    inset 0 -2px 6px rgba(199, 184, 229, 0.14);
+  --du-shadow-hover:
+    0 22px 44px -14px rgba(81, 75, 92, 0.18),
+    0 6px 14px -3px rgba(199, 184, 229, 0.24),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    inset 1px 0 0 rgba(255, 255, 255, 0.72),
+    inset 0 -3px 10px rgba(239, 168, 184, 0.18);
+  --du-shadow-well:
+    inset 0 2px 6px rgba(81, 75, 92, 0.055),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.85),
+    0 1px 0 rgba(255, 255, 255, 0.7);
+  --du-radius-sm: 14px;
+  --du-radius-md: 20px;
+  --du-radius-lg: 26px;
   --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
 }
@@ -44,6 +63,21 @@ body {
   line-height: 1.5;
   overflow-x: clip;
   caret-color: var(--du-pink-text);
+  position: relative;
+}
+
+/* Soft ambient pastel light field so frosted 3D glass surfaces naturally refract depth */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(640px 480px at 8% 10%, rgba(239, 168, 184, 0.20) 0%, transparent 70%),
+    radial-gradient(620px 500px at 90% 16%, rgba(199, 184, 229, 0.22) 0%, transparent 72%),
+    radial-gradient(580px 460px at 78% 58%, rgba(185, 221, 206, 0.22) 0%, transparent 72%),
+    radial-gradient(560px 460px at 14% 78%, rgba(239, 168, 184, 0.14) 0%, transparent 72%);
 }
 
 .tabular-nums {
@@ -54,10 +88,14 @@ body {
   border: 1px solid transparent;
 }
 .du-nav-link.is-active {
-  background-color: var(--du-card);
-  border-color: var(--du-border);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-color: var(--du-glass-border);
   color: var(--du-pink-text);
-  box-shadow: 0 2px 6px rgba(81, 75, 92, 0.05);
+  box-shadow:
+    0 4px 12px -4px rgba(81, 75, 92, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
 h1, h2, h3, h4, .font-display, .btn-display {
@@ -74,59 +112,162 @@ h1, h2, h3, h4, .font-display, .btn-display {
   outline-offset: 2px;
 }
 
-/* Soft Editorial Cards & Buttons */
+/* 3D Frosted Glass Cards, Panels, Wells & Tactile Pill Controls */
+.du-glass-header {
+  background: rgba(255, 249, 245, 0.72);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 8px 24px -12px rgba(81, 75, 92, 0.12),
+    inset 0 -1px 0 rgba(233, 228, 238, 0.75);
+}
+
 .du-card {
-  background-color: var(--du-card);
-  border: 1px solid var(--du-border);
+  position: relative;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.56) 100%);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border: 1px solid var(--du-glass-border);
+  border-bottom-color: rgba(233, 228, 238, 0.95);
   border-radius: var(--du-radius-md);
   box-shadow: var(--du-shadow);
-  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 180ms ease;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 200ms ease,
+              background 200ms ease;
+}
+
+.du-card-interactive {
+  transform-style: preserve-3d;
 }
 
 .du-card-interactive:hover {
-  transform: translateY(-2px);
+  transform: perspective(900px) translateY(-4px) rotateX(1.2deg);
   box-shadow: var(--du-shadow-hover);
-  border-color: var(--du-lavender);
+  border-color: rgba(255, 255, 255, 0.96);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.68) 100%);
 }
 
-/* Primary CTA: Soft Pink (#EFA8B8) fill + Muted Plum ink (#3E3847) for WCAG AA readability */
+.du-glass-panel {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 249, 245, 0.54) 100%);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid var(--du-glass-border);
+  border-bottom-color: rgba(233, 228, 238, 0.95);
+  border-radius: var(--du-radius-lg);
+  box-shadow: var(--du-shadow);
+}
+
+.du-glass-well {
+  background: var(--du-well);
+  backdrop-filter: blur(12px) saturate(130%);
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
+  border: 1px solid rgba(233, 228, 238, 0.8);
+  box-shadow: var(--du-shadow-well);
+}
+
+.du-glass-pill {
+  background: rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 8px 20px -8px rgba(81, 75, 92, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.du-glass-modal {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 249, 245, 0.86) 100%);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 28px 60px -16px rgba(62, 56, 71, 0.28),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
+}
+
+.du-glass-dark {
+  background: linear-gradient(145deg, rgba(81, 75, 92, 0.92) 0%, rgba(62, 56, 71, 0.88) 100%);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 24px 48px -16px rgba(62, 56, 71, 0.34),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -2px 8px rgba(0, 0, 0, 0.14);
+}
+
+.du-glass-dark-tile {
+  background: rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 10px 22px -10px rgba(24, 20, 32, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), background 180ms ease;
+}
+.du-glass-dark-tile:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Primary CTA: Sculpted 3D Pink Glass Pill + Muted Plum ink (#3E3847) for WCAG AA readability */
 .du-btn-primary {
-  background-color: var(--du-pink);
+  background: linear-gradient(180deg, rgba(245, 182, 196, 0.96) 0%, rgba(235, 157, 175, 0.98) 100%);
   color: var(--du-plum-deep);
-  border: 1px solid #E596A8;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-bottom-color: rgba(212, 128, 148, 0.85);
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 14px;
   border-radius: var(--du-radius-sm);
-  box-shadow: 0 4px 12px rgba(239, 168, 184, 0.34);
-  transition: background-color 150ms ease, transform 120ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 150ms ease;
+  box-shadow:
+    0 8px 20px -6px rgba(239, 168, 184, 0.58),
+    0 2px 5px rgba(81, 75, 92, 0.08),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.78),
+    inset 0 -2px 4px rgba(158, 67, 94, 0.10);
+  transition: background 180ms ease, transform 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease;
 }
 .du-btn-primary:hover {
-  background-color: var(--du-pink-hover);
-  box-shadow: 0 6px 16px rgba(239, 168, 184, 0.44);
+  background: linear-gradient(180deg, rgba(242, 169, 186, 0.98) 0%, rgba(228, 141, 162, 1) 100%);
+  transform: translateY(-1px);
+  box-shadow:
+    0 12px 24px -6px rgba(239, 168, 184, 0.68),
+    0 4px 8px rgba(81, 75, 92, 0.10),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.85);
 }
 .du-btn-primary:active {
-  transform: scale(0.97);
+  transform: translateY(1px) scale(0.975);
 }
 
 .du-btn-secondary {
-  background-color: var(--du-card);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.64) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   color: var(--du-plum);
-  border: 1px solid var(--du-border);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-bottom-color: rgba(233, 228, 238, 0.95);
   font-family: var(--font-display);
   font-weight: 600;
   font-size: 14px;
   border-radius: var(--du-radius-sm);
-  transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+  box-shadow:
+    0 6px 16px -8px rgba(81, 75, 92, 0.14),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+  transition: background 180ms ease, border-color 180ms ease, transform 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease;
 }
 .du-btn-secondary:hover {
-  background-color: #FAF6FB;
-  border-color: var(--du-lavender);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(250, 246, 251, 0.84) 100%);
+  border-color: rgba(199, 184, 229, 0.85);
+  transform: translateY(-1px);
+  box-shadow:
+    0 10px 22px -8px rgba(81, 75, 92, 0.16),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
 }
 .du-btn-secondary:active {
-  transform: scale(0.97);
+  transform: translateY(1px) scale(0.975);
 }
 
 /* =================================================== */
@@ -139,9 +280,17 @@ h1, h2, h3, h4, .font-display, .btn-display {
   aspect-ratio: 1 / 2;
   margin-left: auto;
   margin-right: auto;
-  background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #FFF9F5 70%, #F4EFF6 100%);
-  border: 1px solid var(--du-border);
-  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at 50% 34%, rgba(255, 255, 255, 0.88) 0%, rgba(255, 249, 245, 0.62) 64%, rgba(199, 184, 229, 0.18) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-bottom-color: rgba(233, 228, 238, 0.95);
+  border-radius: 24px;
+  box-shadow:
+    inset 0 2px 10px rgba(255, 255, 255, 0.9),
+    inset 0 -8px 20px rgba(199, 184, 229, 0.14),
+    0 12px 26px -14px rgba(81, 75, 92, 0.16);
   overflow: hidden;
   user-select: none;
 }
@@ -153,6 +302,8 @@ h1, h2, h3, h4, .font-display, .btn-display {
 /* Frameless transparent Hero stage blending directly into Warm Cream canvas */
 .mannequin-stage.is-hero-frameless {
   background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
   border: none;
   border-radius: 0;
   box-shadow: none;
@@ -340,10 +491,11 @@ h1, h2, h3, h4, .font-display, .btn-display {
   width: 24%;
 }
 
-/* Garment card image container */
+/* Garment card image container (Recessed 3D Frosted Glass Showcase) */
 .wardrobe-thumb-box {
-  background: linear-gradient(180deg, #FFFFFF 0%, #FFF9F5 100%);
-  border-bottom: 1px solid var(--du-border);
+  background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 249, 245, 0.52) 72%, rgba(233, 228, 238, 0.25) 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: inset 0 -10px 18px -12px rgba(81, 75, 92, 0.08);
 }
 
 /* Custom Sleek Scrollbar */
@@ -429,9 +581,12 @@ h1, h2, h3, h4, .font-display, .btn-display {
     transform: none;
   }
   .du-card,
+  .du-card-interactive:hover,
+  .du-glass-dark-tile,
   .du-btn-primary,
   .du-btn-secondary,
   .garment-layer {
     transition-duration: 0.01ms !important;
+    transform: none !important;
   }
 }

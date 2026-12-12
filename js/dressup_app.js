@@ -101,8 +101,8 @@ window.DressUpApp = (function () {
     if (!container) return;
     const toast = document.createElement("div");
     const isErr = type === "error";
-    toast.className = `du-toast-enter pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl shadow-lg border text-xs sm:text-sm font-semibold ${
-      isErr ? "bg-red-50 border-red-200 text-red-900" : "bg-white border-[#B9DDCE] text-[#514B5C]"
+    toast.className = `du-toast-enter du-glass-modal pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold ${
+      isErr ? "border-red-300/80 text-red-900" : "border-[#B9DDCE]/85 text-[#514B5C]"
     }`;
     toast.innerHTML = `
       <span class="w-2.5 h-2.5 rounded-full shrink-0 ${isErr ? "bg-red-500" : "bg-[#B9DDCE] ring-2 ring-[#2C5E4F]/30"}"></span>
@@ -456,7 +456,7 @@ window.DressUpApp = (function () {
       if (panelEl) panelEl.classList.toggle("hidden", p !== tab);
       if (btnEl) {
         if (p === tab) {
-          btnEl.className = "min-h-[42px] md:min-h-[40px] px-4 py-2 rounded-xl text-xs sm:text-sm font-display font-bold transition bg-[#514B5C] text-[#FFF9F5]";
+          btnEl.className = "min-h-[42px] md:min-h-[40px] px-4 py-2 rounded-xl text-xs sm:text-sm font-display font-bold transition bg-[#514B5C] text-[#FFF9F5] shadow-sm";
         } else {
           btnEl.className = "min-h-[42px] md:min-h-[40px] px-4 py-2 rounded-xl text-xs sm:text-sm font-display font-bold transition text-[#686175] hover:text-[#514B5C]";
         }
@@ -487,8 +487,8 @@ window.DressUpApp = (function () {
       return `
         <button onclick="DressUpApp.setWardrobeCategory('${cat.key}')" class="shrink-0 px-2.5 lg:px-3 py-1.5 rounded-xl border text-xs font-display font-bold inline-flex items-center gap-1.5 transition ${
           active
-            ? "bg-[#EFA8B8] text-[#3E3847] border-[#E596A8] shadow-sm"
-            : "bg-white text-[#686175] border-[#E9E4EE] hover:border-[#C7B8E5] hover:text-[#514B5C]"
+            ? "bg-[#EFA8B8]/90 text-[#3E3847] border-white/80 shadow-[0_6px_16px_-6px_rgba(239,168,184,0.65),inset_0_1px_0_rgba(255,255,255,0.75)]"
+            : "du-glass-pill text-[#686175] hover:border-[#C7B8E5] hover:text-[#514B5C]"
         }">
           <i data-lucide="${cat.icon}" class="w-3.5 h-3.5"></i>
           <span>${cat.full}</span>
@@ -541,12 +541,12 @@ window.DressUpApp = (function () {
 
     const loadMoreWrap = document.getElementById("wardrobe-load-more-wrap");
     if (allItems.length === 0) {
-      grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-[#E9E4EE] p-8 text-center text-sm text-[#686175]">${D.copy.empty.wardrobe}</div>`;
+      grid.innerHTML = `<div class="col-span-full du-card p-8 text-center text-sm text-[#686175]">${D.copy.empty.wardrobe}</div>`;
       if (loadMoreWrap) loadMoreWrap.innerHTML = "";
       return;
     }
     if (filtered.length === 0) {
-      grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-[#E9E4EE] p-8 text-center text-sm text-[#686175]">Không tìm thấy món đồ phù hợp với bộ lọc hiện tại.</div>`;
+      grid.innerHTML = `<div class="col-span-full du-card p-8 text-center text-sm text-[#686175]">Không tìm thấy món đồ phù hợp với bộ lọc hiện tại.</div>`;
       if (loadMoreWrap) loadMoreWrap.innerHTML = "";
       return;
     }
@@ -575,8 +575,8 @@ window.DressUpApp = (function () {
         <div class="du-card du-card-interactive overflow-hidden flex flex-col justify-between ${worn ? "ring-2 ring-[#EFA8B8] border-[#EFA8B8]" : ""}">
           <div class="wardrobe-thumb-box h-36 sm:h-40 p-3 flex items-center justify-center relative cursor-pointer" onclick="DressUpApp.toggleWearItem('${item.id}')">
             <img src="${item.cutoutImage || item.image}" alt="${item.name}" loading="lazy" class="max-h-full max-w-full object-contain transition-transform duration-200 hover:scale-105" />
-            <span class="absolute top-2 left-2 text-[10px] font-display font-bold px-2 py-0.5 rounded-md bg-[#FFF9F5] border border-[#E9E4EE] text-[#514B5C]">${item.category}</span>
-            ${worn ? `<span class="absolute top-2 right-2 text-[10px] font-display font-bold px-2 py-0.5 rounded-md bg-[#EFA8B8] text-[#3E3847]">Đang mặc</span>` : ""}
+            <span class="du-glass-pill absolute top-2 left-2 text-[10px] font-display font-bold px-2 py-0.5 rounded-md text-[#514B5C]">${item.category}</span>
+            ${worn ? `<span class="absolute top-2 right-2 text-[10px] font-display font-bold px-2 py-0.5 rounded-md bg-[#EFA8B8]/95 border border-white/75 text-[#3E3847] shadow-sm">Đang mặc</span>` : ""}
           </div>
           <div class="p-3 space-y-2 flex-1 flex flex-col justify-between">
             <div>
@@ -585,9 +585,9 @@ window.DressUpApp = (function () {
                 <span>${item.gender}</span> • <span>${item.color}</span> • <span class="text-[#6D5698] font-semibold">${item.style}</span>
               </div>
             </div>
-            <div class="flex items-center justify-between gap-1.5 pt-2 border-t border-[#E9E4EE]">
-              <button onclick="DressUpApp.toggleWearItem('${item.id}')" class="flex-1 min-h-[38px] sm:min-h-[34px] py-1.5 rounded-lg text-xs font-display font-bold transition ${
-                worn ? "bg-[#514B5C] text-[#FFF9F5]" : "bg-[#FFF9F5] border border-[#E9E4EE] hover:bg-[#EFA8B8] hover:text-[#3E3847] text-[#514B5C]"
+            <div class="flex items-center justify-between gap-1.5 pt-2 border-t border-white/75">
+              <button onclick="DressUpApp.toggleWearItem('${item.id}')" class="flex-1 min-h-[38px] sm:min-h-[34px] py-1.5 rounded-xl text-xs font-display font-bold transition ${
+                worn ? "bg-[#514B5C] text-[#FFF9F5] shadow-sm" : "du-glass-well hover:bg-[#EFA8B8]/80 hover:text-[#3E3847] text-[#514B5C]"
               }">
                 ${worn ? "Bỏ chọn" : "Mặc thử"}
               </button>
@@ -722,11 +722,11 @@ window.DressUpApp = (function () {
     const tray = document.getElementById("selected-items-tray");
     if (tray) {
       if (selected.length === 0) {
-        tray.innerHTML = `<div class="col-span-full text-xs text-[#686175] bg-[#FFF9F5] rounded-xl p-3 border border-dashed border-[#E9E4EE] text-center">Chưa chọn món đồ nào. Bấm vào quần áo bên trái để thử ngay!</div>`;
+        tray.innerHTML = `<div class="col-span-full du-glass-well text-xs text-[#686175] rounded-xl p-3 border-dashed text-center">Chưa chọn món đồ nào. Bấm vào quần áo bên trái để thử ngay!</div>`;
       } else {
         tray.innerHTML = selected.map(it => `
-          <div class="flex items-center gap-2 bg-[#FFF9F5] border border-[#E9E4EE] rounded-xl p-2">
-            <img src="${it.cutoutImage || it.image}" alt="${it.name}" class="w-9 h-9 rounded-lg object-contain bg-white p-0.5 border border-[#E9E4EE] shrink-0" />
+          <div class="du-glass-well flex items-center gap-2 rounded-xl p-2">
+            <img src="${it.cutoutImage || it.image}" alt="${it.name}" class="w-9 h-9 rounded-lg object-contain bg-white/85 p-0.5 border border-white/90 shrink-0" />
             <div class="min-w-0 flex-1">
               <div class="text-[11px] font-bold text-[#514B5C] truncate">${it.name}</div>
               <div class="text-[10px] text-[#686175]">${it.category} • ${it.color}</div>
@@ -831,17 +831,17 @@ window.DressUpApp = (function () {
     const utBtn = document.getElementById("mq-tuck-untucked");
     if (tkBtn && utBtn) {
       const isTuck = state.mannequin.tuckMode !== "untucked";
-      tkBtn.className = isTuck ? "px-2.5 py-1.5 md:py-1 rounded-lg bg-white shadow-sm text-[#514B5C]" : "px-2.5 py-1.5 md:py-1 rounded-lg text-[#686175]";
-      utBtn.className = !isTuck ? "px-2.5 py-1.5 md:py-1 rounded-lg bg-white shadow-sm text-[#514B5C]" : "px-2.5 py-1.5 md:py-1 rounded-lg text-[#686175]";
+      tkBtn.className = isTuck ? "px-2.5 py-1.5 md:py-1 rounded-lg bg-white/90 shadow-sm text-[#514B5C]" : "px-2.5 py-1.5 md:py-1 rounded-lg text-[#686175]";
+      utBtn.className = !isTuck ? "px-2.5 py-1.5 md:py-1 rounded-lg bg-white/90 shadow-sm text-[#514B5C]" : "px-2.5 py-1.5 md:py-1 rounded-lg text-[#686175]";
     }
     const nu = document.getElementById("mq-gender-nu");
     const nam = document.getElementById("mq-gender-nam");
     if (nu && nam) {
       if (state.mannequin.gender === "Nữ") {
-        nu.className = "px-2.5 py-1.5 md:py-1 rounded-lg bg-white shadow-sm text-[#514B5C]";
+        nu.className = "px-2.5 py-1.5 md:py-1 rounded-lg bg-white/90 shadow-sm text-[#514B5C]";
         nam.className = "px-2.5 py-1.5 md:py-1 rounded-lg text-[#686175] hover:text-[#514B5C]";
       } else {
-        nam.className = "px-2.5 py-1.5 md:py-1 rounded-lg bg-white shadow-sm text-[#514B5C]";
+        nam.className = "px-2.5 py-1.5 md:py-1 rounded-lg bg-white/90 shadow-sm text-[#514B5C]";
         nu.className = "px-2.5 py-1.5 md:py-1 rounded-lg text-[#686175] hover:text-[#514B5C]";
       }
     }
@@ -849,8 +849,8 @@ window.DressUpApp = (function () {
     const flBtn = document.getElementById("mq-mode-flatlay");
     if (stBtn && flBtn) {
       const isFlat = state.mannequin.displayMode === "flatlay";
-      stBtn.className = !isFlat ? "px-2.5 py-1.5 md:py-1 rounded-lg bg-white shadow-sm text-[#514B5C]" : "px-2.5 py-1.5 md:py-1 rounded-lg text-[#686175]";
-      flBtn.className = isFlat ? "px-2.5 py-1.5 md:py-1 rounded-lg bg-white shadow-sm text-[#514B5C]" : "px-2.5 py-1.5 md:py-1 rounded-lg text-[#686175]";
+      stBtn.className = !isFlat ? "px-2.5 py-1.5 md:py-1 rounded-lg bg-white/90 shadow-sm text-[#514B5C]" : "px-2.5 py-1.5 md:py-1 rounded-lg text-[#686175]";
+      flBtn.className = isFlat ? "px-2.5 py-1.5 md:py-1 rounded-lg bg-white/90 shadow-sm text-[#514B5C]" : "px-2.5 py-1.5 md:py-1 rounded-lg text-[#686175]";
     }
   }
 
@@ -865,20 +865,20 @@ window.DressUpApp = (function () {
     if (countEl) countEl.textContent = `${saved.length} bộ đã lưu`;
 
     if (saved.length === 0) {
-      container.innerHTML = `<div class="bg-white rounded-2xl border border-dashed border-[#E9E4EE] p-6 text-center text-sm text-[#686175]">${D.copy.empty.savedOutfits}</div>`;
+      container.innerHTML = `<div class="du-glass-well rounded-2xl border-dashed p-6 text-center text-sm text-[#686175]">${D.copy.empty.savedOutfits}</div>`;
       return;
     }
 
     container.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">` + saved.map(o => {
       const pieces = [findItemById(o.top), findItemById(o.dress), findItemById(o.outer), findItemById(o.bottom), findItemById(o.shoes)].filter(Boolean);
       return `
-        <div class="du-card p-4 space-y-3">
+        <div class="du-card du-card-interactive p-4 space-y-3">
           <div class="flex items-center justify-between text-xs">
             <span class="font-bold text-[#2C5E4F] bg-[#B9DDCE]/50 px-2 py-0.5 rounded-md">${o.gender} • Điểm phối ${o.score || 95}/100</span>
             <span class="text-[#686175]">${o.createdAt}</span>
           </div>
           <div class="flex items-center gap-2 overflow-x-auto pb-1">
-            ${pieces.map(p => `<img src="${p.cutoutImage || p.image}" alt="${p.name}" class="w-12 h-12 rounded-xl object-contain bg-[#FFF9F5] border border-[#E9E4EE] p-1 shrink-0" />`).join("")}
+            ${pieces.map(p => `<img src="${p.cutoutImage || p.image}" alt="${p.name}" class="du-glass-well w-12 h-12 rounded-xl object-contain p-1 shrink-0" />`).join("")}
           </div>
           <div class="text-xs font-semibold text-[#514B5C] line-clamp-1">${o.summary}</div>
           <div class="flex gap-2">
@@ -928,7 +928,7 @@ window.DressUpApp = (function () {
             </div>
             <div class="text-xs font-bold text-[#514B5C] mb-2.5">${lb.gender} • ${lb.occasion} • Thời tiết ${lb.weather}</div>
             <div class="flex items-center gap-1.5 flex-wrap">
-              ${thumbs.map(t => `<img src="${t.cutoutImage || t.image}" alt="${t.name}" title="${t.name}" class="w-12 h-12 rounded-xl object-contain bg-[#FFF9F5] border border-[#E9E4EE] p-1" />`).join("")}
+              ${thumbs.map(t => `<img src="${t.cutoutImage || t.image}" alt="${t.name}" title="${t.name}" class="du-glass-well w-12 h-12 rounded-xl object-contain p-1" />`).join("")}
             </div>
           </div>
           <button onclick="DressUpApp.loadLookbookByIndex(${idx})" class="du-btn-secondary w-full py-2 text-xs hover:border-[#EFA8B8] hover:text-[#9E435E]">
@@ -965,19 +965,19 @@ window.DressUpApp = (function () {
   function renderShoppingProductCard(p) {
     return `
       <div class="du-card du-card-interactive p-3.5 flex gap-3.5 items-center">
-        <div class="w-20 h-24 rounded-xl bg-[#FFF9F5] border border-[#E9E4EE] p-1.5 shrink-0 flex items-center justify-center">
+        <div class="du-glass-well w-20 h-24 rounded-xl p-1.5 shrink-0 flex items-center justify-center">
           <img src="${p.cutoutImage || p.image}" alt="${p.name}" loading="lazy" class="max-h-full max-w-full object-contain" />
         </div>
         <div class="min-w-0 flex-1 space-y-1">
           <div class="flex items-center justify-between gap-1.5">
-            <span class="text-[10px] font-display font-bold px-2 py-0.5 rounded-md bg-[#FFF9F5] border border-[#E9E4EE] text-[#514B5C]">${p.category}</span>
+            <span class="du-glass-pill text-[10px] font-display font-bold px-2 py-0.5 rounded-md text-[#514B5C]">${p.category}</span>
             <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#B9DDCE]/50 text-[#2C5E4F]">${formatPlatform(p.platform)}</span>
           </div>
           <h4 class="font-display text-xs sm:text-sm font-bold text-[#514B5C] line-clamp-2">${p.name}</h4>
           <div class="text-[11px] text-[#686175] truncate">${p.color} • ${p.style}</div>
-          <div class="flex items-center justify-between gap-2 pt-1">
-            <span class="font-display text-xs sm:text-sm font-extrabold text-[#9E435E]">${formatPriceVND(p.price)}</span>
-            <a href="${p.buyUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-lg bg-[#514B5C] hover:bg-[#EFA8B8] hover:text-[#3E3847] text-[#FFF9F5] text-[11px] font-bold transition">
+          <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1.5">
+            <span class="font-display text-xs sm:text-sm font-extrabold text-[#9E435E] whitespace-nowrap tabular-nums">${formatPriceVND(p.price)}</span>
+            <a href="${p.buyUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-[#514B5C] hover:bg-[#EFA8B8] hover:text-[#3E3847] text-[#FFF9F5] text-[11px] font-bold whitespace-nowrap transition shadow-xs">
               Xem nơi bán →
             </a>
           </div>
@@ -1032,7 +1032,7 @@ window.DressUpApp = (function () {
         <button onclick="DressUpApp.setSugFilter('${field}', '${opt}')" class="px-3.5 py-2 rounded-xl text-xs font-display font-bold border transition ${
           isAct
             ? "bg-[#514B5C] text-[#FFF9F5] border-[#514B5C] shadow-sm"
-            : "bg-white text-[#686175] border-[#E9E4EE] hover:border-[#C7B8E5] hover:text-[#514B5C]"
+            : "du-glass-pill text-[#686175] hover:border-[#C7B8E5] hover:text-[#514B5C]"
         }">${opt}</button>
       `;
     }).join("");
@@ -1086,8 +1086,8 @@ window.DressUpApp = (function () {
 
     const pieces = [outfit.outer, outfit.top, outfit.dress, outfit.bottom, outfit.shoes, ...(outfit.accessories || [])].filter(Boolean);
     document.getElementById("sug-outfit-breakdown").innerHTML = pieces.map(p => `
-      <div class="flex items-center gap-2.5 bg-[#FFF9F5] border border-[#E9E4EE] rounded-xl p-2">
-        <img src="${p.cutoutImage || p.image}" alt="${p.name}" class="w-10 h-10 rounded-lg object-contain bg-white border border-[#E9E4EE] p-0.5" />
+      <div class="du-glass-well flex items-center gap-2.5 rounded-xl p-2">
+        <img src="${p.cutoutImage || p.image}" alt="${p.name}" class="w-10 h-10 rounded-lg object-contain bg-white/85 border border-white/90 p-0.5" />
         <div class="min-w-0 flex-1">
           <div class="text-xs font-bold text-[#514B5C] truncate">${p.name}</div>
           <div class="text-[11px] text-[#686175]">${p.category} • ${p.color}</div>
@@ -1148,8 +1148,8 @@ window.DressUpApp = (function () {
       const btn = document.getElementById(`mkt-sort-${s}`);
       if (!btn) return;
       btn.className = s === sort
-        ? "text-left px-3 py-2 rounded-xl bg-[#514B5C] text-[#FFF9F5] transition"
-        : "text-left px-3 py-2 rounded-xl bg-[#FFF9F5] text-[#686175] hover:text-[#514B5C] transition";
+        ? "text-left px-3 py-2 rounded-xl bg-[#514B5C] text-[#FFF9F5] shadow-sm transition"
+        : "du-glass-well text-left px-3 py-2 rounded-xl text-[#686175] hover:text-[#514B5C] transition";
     });
     renderMarketplace();
   }
@@ -1161,12 +1161,12 @@ window.DressUpApp = (function () {
       if (!btn) return;
       if (k === t) {
         btn.className = k === "mien-phi"
-          ? "text-left px-3 py-2 rounded-xl bg-[#B9DDCE] text-[#2C5E4F] border border-[#8FC7B0] font-bold"
-          : "text-left px-3 py-2 rounded-xl bg-[#EFA8B8]/30 text-[#3E3847] border border-[#EFA8B8] font-bold";
+          ? "text-left px-3 py-2 rounded-xl bg-[#B9DDCE]/85 text-[#2C5E4F] border border-white/80 shadow-sm font-bold"
+          : "text-left px-3 py-2 rounded-xl bg-[#EFA8B8]/40 text-[#3E3847] border border-white/85 shadow-sm font-bold";
       } else {
         btn.className = k === "mien-phi"
-          ? "text-left px-3 py-2 rounded-xl bg-[#B9DDCE]/35 text-[#2C5E4F] border border-[#B9DDCE]/70"
-          : "text-left px-3 py-2 rounded-xl bg-[#FFF9F5] text-[#686175]";
+          ? "text-left px-3 py-2 rounded-xl bg-[#B9DDCE]/35 text-[#2C5E4F] border border-white/75"
+          : "du-glass-well text-left px-3 py-2 rounded-xl text-[#686175]";
       }
     });
     renderMarketplace();
@@ -1195,7 +1195,7 @@ window.DressUpApp = (function () {
     }
 
     if (list.length === 0) {
-      grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-[#E9E4EE] p-8 text-center text-sm text-[#686175]">${D.copy.empty.market}</div>`;
+      grid.innerHTML = `<div class="col-span-full du-card p-8 text-center text-sm text-[#686175]">${D.copy.empty.market}</div>`;
       return;
     }
 
@@ -1214,7 +1214,7 @@ window.DressUpApp = (function () {
             <span class="absolute top-3 left-3 text-[11px] font-display font-bold px-2.5 py-1 rounded-lg shadow-sm tabular-nums ${badgeCls}">
               ${badgeLabel}
             </span>
-            <span class="absolute bottom-3 right-3 text-[11px] font-semibold px-2 py-0.5 rounded-md bg-white/95 text-[#514B5C] shadow-sm tabular-nums">
+            <span class="du-glass-pill absolute bottom-3 right-3 text-[11px] font-semibold px-2 py-0.5 rounded-md text-[#514B5C] tabular-nums">
               Mới ${post.conditionPercent}%
             </span>
           </div>
@@ -1252,11 +1252,11 @@ window.DressUpApp = (function () {
     const badgeCls = post.type === "mien-phi" ? "bg-[#B9DDCE] text-[#2C5E4F]" : post.type === "trao-doi" ? "bg-[#C7B8E5] text-[#3E3847]" : "bg-[#EFA8B8] text-[#3E3847]";
     const badgeLabel = post.type === "trao-doi" ? "Trao đổi đồ" : `${post.typeName} • ${post.priceText}`;
     container.innerHTML = `
-      <button onclick="DressUpApp.closeModal('market-detail-modal')" aria-label="Đóng" class="absolute top-3.5 right-3.5 w-10 h-10 sm:w-9 sm:h-9 rounded-full bg-[#FFF9F5] hover:bg-[#E9E4EE] flex items-center justify-center text-[#514B5C]">
+      <button onclick="DressUpApp.closeModal('market-detail-modal')" aria-label="Đóng" class="du-glass-pill absolute top-3.5 right-3.5 w-10 h-10 sm:w-9 sm:h-9 rounded-full hover:bg-white flex items-center justify-center text-[#514B5C]">
         <i data-lucide="x" class="w-4 h-4"></i>
       </button>
       <div class="space-y-4">
-        <div class="aspect-[16/10] bg-[#FFF9F5] rounded-2xl overflow-hidden">
+        <div class="du-glass-well aspect-[16/10] rounded-2xl overflow-hidden">
           <img src="${post.image}" alt="${post.title}" class="w-full h-full object-cover" />
         </div>
         <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -1265,7 +1265,7 @@ window.DressUpApp = (function () {
         </div>
         <h3 class="font-display text-xl font-extrabold text-[#514B5C]">${post.title}</h3>
         <p class="text-sm text-[#686175] leading-relaxed">${post.description}</p>
-        <div class="bg-[#FFF9F5] rounded-xl border border-[#E9E4EE] p-3.5 space-y-1 text-xs text-[#514B5C]">
+        <div class="du-glass-well rounded-xl p-3.5 space-y-1 text-xs text-[#514B5C]">
           <div><strong>Kích cỡ:</strong> ${post.size}</div>
           <div><strong>Tình trạng:</strong> ${post.conditionText}</div>
           ${(post.specs || []).map(s => `<div>• ${s}</div>`).join("")}
@@ -1545,8 +1545,8 @@ window.DressUpApp = (function () {
     ];
     if (fGrid) {
       fGrid.innerHTML = D.features.map((f, idx) => `
-        <div class="du-card p-5 space-y-3">
-          <div class="w-10 h-10 rounded-xl ${featureBadges[idx % featureBadges.length]} flex items-center justify-center">
+        <div class="du-card du-card-interactive p-5 space-y-3">
+          <div class="du-glass-pill w-10 h-10 rounded-xl ${featureBadges[idx % featureBadges.length]} flex items-center justify-center">
             <i data-lucide="${f.icon}" class="w-5 h-5"></i>
           </div>
           <h3 class="font-display text-base font-extrabold text-[#514B5C]">${f.title}</h3>
@@ -1558,8 +1558,8 @@ window.DressUpApp = (function () {
     const obGrid = document.getElementById("onboarding-steps-grid");
     if (obGrid) {
       obGrid.innerHTML = D.onboarding.map(s => `
-        <div class="bg-white rounded-2xl border border-[#E9E4EE] p-5 space-y-2">
-          <span class="inline-block font-display text-xs font-extrabold text-[#2C5E4F] bg-[#B9DDCE]/55 px-2.5 py-1 rounded-md">BƯỚC ${s.step}</span>
+        <div class="du-card du-card-interactive p-5 space-y-2">
+          <span class="inline-block font-display text-xs font-extrabold text-[#2C5E4F] bg-[#B9DDCE]/65 border border-white/75 px-2.5 py-1 rounded-md">BƯỚC ${s.step}</span>
           <h3 class="font-display text-sm font-bold text-[#514B5C]">${s.title}</h3>
           <p class="text-xs text-[#686175] leading-relaxed">${s.desc}</p>
         </div>
