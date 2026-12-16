@@ -10,8 +10,19 @@ window.DressUpApp = (function () {
     SAVED_OUTFITS: "dressup_saved_outfits_v1",
     MARKET_POSTS: "dressup_custom_market_v1",
     USER_AUTH: "dressup_user_auth_v1",
-    MANNEQUIN_PREFS: "dressup_mannequin_prefs_v1"
+    MANNEQUIN_PREFS: "dressup_mannequin_prefs_v1",
+    REVIEWS: "dressup_customer_reviews_v1",
+    ACTIVITIES: "dressup_activity_regs_v1"
   };
+
+  function escapeHTML(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
 
   // Category filter bar icons (matching Sketch: ALL, Áo, Áo khoác, Quần, Váy, Giày dép, Phụ kiện)
   const CATEGORIES = [
@@ -426,7 +437,7 @@ window.DressUpApp = (function () {
     const num = String(idx + 1).padStart(2, "0");
     const total = String(D.lookbook.length).padStart(2, "0");
     document.getElementById("hero-lookbook-badge").textContent = `Lookbook ${num} / ${total}`;
-    document.getElementById("hero-lookbook-title").textContent = `${lb.gender} — ${lb.occasion}, trời ${lb.weather.toLowerCase()} (${lb.style})`;
+    document.getElementById("hero-lookbook-title").textContent = `${lb.gender} - ${lb.occasion}, trời ${lb.weather.toLowerCase()} (${lb.style})`;
     const names = [resolved.top, resolved.dress, resolved.outer, resolved.bottom, resolved.shoes]
       .filter(Boolean).map(i => i.name).slice(0, 3).join(" + ");
     const heroItemsEl = document.getElementById("hero-lookbook-items");
@@ -928,7 +939,7 @@ window.DressUpApp = (function () {
               <span class="text-[11px] font-display font-bold uppercase tracking-[0.1em] text-[#686175] tabular-nums">Lookbook ${String(idx + 1).padStart(2, "0")}</span>
               <span class="text-[11px] font-semibold text-[#6D5698]">${lb.style}</span>
             </div>
-            <div class="text-xs font-bold text-[#514B5C] mb-2.5">${lb.gender} — ${lb.occasion}, trời ${lb.weather.toLowerCase()}</div>
+            <div class="text-xs font-bold text-[#514B5C] mb-2.5">${lb.gender} - ${lb.occasion}, trời ${lb.weather.toLowerCase()}</div>
             <div class="flex items-center gap-1.5 flex-wrap">
               ${thumbs.map(t => `<img src="${t.cutoutImage || t.image}" alt="${t.name}" title="${t.name}" class="du-glass-well w-12 h-12 rounded-xl object-contain p-1" />`).join("")}
             </div>
@@ -955,7 +966,7 @@ window.DressUpApp = (function () {
     if (typeof val === "number") return val.toLocaleString("vi-VN") + "đ";
     return String(val)
       .replace(/,/g, ".")
-      .replace(/\s*-\s*/g, "đ – ") + "đ";
+      .replace(/\s*-\s*/g, "đ - ") + "đ";
   }
 
   function formatPlatform(p) {
@@ -1571,6 +1582,163 @@ window.DressUpApp = (function () {
     }
   }
 
+  // =========================================================
+  // 6. CUSTOMER REVIEWS & ACTIVITY REGISTRATION
+  // =========================================================
+  function renderReviews() {
+    const grid = document.getElementById("reviews-grid");
+    if (!grid) return;
+    const custom = loadJSON(STORAGE_KEYS.REVIEWS, []);
+    const list = [...custom, ...(D.reviews || [])];
+
+    const avg = list.length
+      ? (list.reduce((sum, r) => sum + Number(r.rating || 5), 0) / list.length).toFixed(1)
+      : "5.0";
+    const avgEl = document.getElementById("reviews-avg-score");
+    const cntEl = document.getElementById("reviews-total-count");
+    if (avgEl) avgEl.textContent = avg;
+    if (cntEl) cntEl.textContent = `${list.length} đánh giá`;
+
+    grid.innerHTML = list.map(r => {
+      const stars = Array.from({ length: 5 }, (_, idx) => {
+        const filled = idx < Number(r.rating || 5);
+        return `<i data-lucide="star" class="w-3.5 h-3.5 ${filled ? "text-[#9E435E] fill-current" : "text-[#C7B8E5]"}"></i>`;
+      }).join("");
+      return `
+        <article class="du-card du-card-interactive p-5 space-y-3 flex flex-col justify-between">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-0.5" aria-label="${Number(r.rating || 5)} trên 5 sao">${stars}</div>
+              <span class="text-[11px] font-semibold text-[#6D5698]">${escapeHTML(r.feature)}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-[#514B5C] leading-relaxed">"${escapeHTML(r.comment)}"</p>
+          </div>
+          <div class="pt-3 border-t border-white/75 flex items-center justify-between gap-2">
+            <div>
+              <div class="font-display text-xs sm:text-sm font-bold text-[#514B5C]">${escapeHTML(r.name)}</div>
+              <div class="text-[11px] text-[#686175]">${escapeHTML(r.role || "Người dùng DressUp")}</div>
+            </div>
+            <span class="text-[11px] font-semibold text-[#2C5E4F]">Đã trải nghiệm</span>
+          </div>
+        </article>
+      `;
+    }).join("");
+    if (window.lucide) window.lucide.createIcons();
+  }
+
+  function toggleReviewForm(force) {
+    const panel = document.getElementById("review-form-panel");
+    if (!panel) return;
+    const willShow = typeof force === "boolean" ? force : panel.classList.contains("hidden");
+    panel.classList.toggle("hidden", !willShow);
+  }
+
+  function submitCustomerReview(e) {
+    e.preventDefault();
+    const name = document.getElementById("rev-name-input")?.value.trim();
+    const role = document.getElementById("rev-role-input")?.value.trim() || "Thành viên cộng đồng DressUp";
+    const feature = document.getElementById("rev-feature-input")?.value || "Phối đồ 6 lớp";
+    const rating = Number(document.getElementById("rev-rating-input")?.value || 5);
+    const comment = document.getElementById("rev-comment-input")?.value.trim();
+
+    if (!name || !comment) {
+      showToast(D.copy.error.missingInfo, "error");
+      return;
+    }
+
+    const custom = loadJSON(STORAGE_KEYS.REVIEWS, []);
+    custom.unshift({
+      id: `USR_REV_${Date.now()}`,
+      name,
+      role,
+      rating,
+      feature,
+      comment
+    });
+    saveJSON(STORAGE_KEYS.REVIEWS, custom);
+    e.target.reset();
+    toggleReviewForm(false);
+    renderReviews();
+    showToast("Cảm ơn bạn đã gửi đánh giá trải nghiệm DressUp!", "success");
+  }
+
+  function renderActivities() {
+    const listEl = document.getElementById("activities-list");
+    const selectEl = document.getElementById("act-event-input");
+    const acts = D.activities || [];
+
+    if (listEl) {
+      listEl.innerHTML = acts.map((act, idx) => `
+        <div class="du-card du-card-interactive p-4 space-y-1">
+          <div class="text-[11px] font-display font-bold uppercase tracking-[0.1em] text-[#2C5E4F] tabular-nums">Hoạt động 0${idx + 1}</div>
+          <h3 class="font-display text-sm font-bold text-[#514B5C]">${escapeHTML(act.title)}</h3>
+          <p class="text-xs text-[#686175] flex items-center gap-1.5">
+            <i data-lucide="calendar" class="w-3.5 h-3.5 text-[#9E435E] shrink-0"></i>
+            <span>${escapeHTML(act.schedule)}</span>
+          </p>
+        </div>
+      `).join("");
+    }
+
+    if (selectEl && selectEl.options.length === 0) {
+      selectEl.innerHTML = acts.map(act =>
+        `<option value="${escapeHTML(act.title)}">${escapeHTML(act.title)} (${escapeHTML(act.schedule)})</option>`
+      ).join("");
+    }
+
+    const regListEl = document.getElementById("activity-reg-list");
+    if (regListEl) {
+      const regs = loadJSON(STORAGE_KEYS.ACTIVITIES, []);
+      if (regs.length === 0) {
+        regListEl.innerHTML = "";
+      } else {
+        regListEl.innerHTML = `
+          <div class="pt-3 border-t border-white/75 space-y-2">
+            <div class="text-xs font-display font-bold text-[#2C5E4F]">Hoạt động bạn đã đăng ký (${regs.length})</div>
+            ${regs.slice(0, 3).map(reg => `
+              <div class="du-glass-well rounded-xl px-3.5 py-2.5 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                <div class="font-semibold text-[#514B5C]">${escapeHTML(reg.eventTitle)}</div>
+                <div class="text-[#686175] shrink-0">${escapeHTML(reg.name)} - ${escapeHTML(reg.mode)}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+    }
+    if (window.lucide) window.lucide.createIcons();
+  }
+
+  function submitActivityRegistration(e) {
+    e.preventDefault();
+    const name = document.getElementById("act-name-input")?.value.trim();
+    const phone = document.getElementById("act-phone-input")?.value.trim();
+    const email = document.getElementById("act-email-input")?.value.trim();
+    const mode = document.getElementById("act-mode-input")?.value || "Trực tiếp tại Hà Nội";
+    const eventTitle = document.getElementById("act-event-input")?.value;
+    const note = document.getElementById("act-note-input")?.value.trim() || "";
+
+    if (!name || !phone || !email || !eventTitle) {
+      showToast(D.copy.error.missingInfo, "error");
+      return;
+    }
+
+    const regs = loadJSON(STORAGE_KEYS.ACTIVITIES, []);
+    regs.unshift({
+      id: `REG_${Date.now()}`,
+      name,
+      phone,
+      email,
+      mode,
+      eventTitle,
+      note,
+      createdAt: new Date().toLocaleDateString("vi-VN")
+    });
+    saveJSON(STORAGE_KEYS.ACTIVITIES, regs);
+    e.target.reset();
+    renderActivities();
+    showToast(`Đăng ký thành công "${eventTitle}"! DressUp sẽ liên hệ xác nhận qua ${phone}.`, "success");
+  }
+
   function closeModal(id) {
     document.getElementById(id)?.classList.add("hidden");
   }
@@ -1622,7 +1790,7 @@ window.DressUpApp = (function () {
     });
 
     const navLinks = Array.from(document.querySelectorAll("[data-nav-section]"));
-    const sections = ["home", "studio", "suggestions", "market", "about"]
+    const sections = ["home", "studio", "suggestions", "market", "about", "community", "contact"]
       .map(id => document.getElementById(id))
       .filter(Boolean);
 
@@ -1691,6 +1859,8 @@ window.DressUpApp = (function () {
     runSuggestionsEngine();
     renderMarketplace();
     renderStaticSections();
+    renderReviews();
+    renderActivities();
     setupModalAndNavPolish();
     if (window.lucide) window.lucide.createIcons();
   }
@@ -1747,6 +1917,9 @@ window.DressUpApp = (function () {
     showToast,
     toggleMobileMenu,
     focusSearch,
-    scrollToMannequin
+    scrollToMannequin,
+    toggleReviewForm,
+    submitCustomerReview,
+    submitActivityRegistration
   };
 })();

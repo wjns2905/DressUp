@@ -3,10 +3,66 @@ window.DRESSUP_DATA = {
   "brand": {
     "name": "DressUp",
     "eyebrow": "DRESSUP - YOUR DIGITAL WARDROBE",
-    "heroTitle": "Mở tủ đồ, bật cá tính!",
-    "heroSub": "Không cần mua thêm, vẫn có đồ đẹp để mặc mỗi ngày.",
+    "heroTitle": "Your clothes, your style",
     "heroDesc": "Tủ đồ đã đầy nhưng sáng nào cũng không biết mặc gì? DressUp giúp bạn kết hợp những món đồ sẵn có thành outfit phù hợp chỉ trong vài thao tác. Tiết kiệm thời gian chọn đồ, hạn chế mua sắm không cần thiết và thoải mái khám phá phong cách của riêng mình.",
     "ctaPrimary": "Bắt đầu phối đồ"
+  },
+  "reviews": [
+    {
+      "id": "REV_01",
+      "name": "Nguyễn Minh Anh",
+      "role": "Sinh viên năm 2 - ĐH Ngoại ngữ, Cầu Giấy",
+      "rating": 5,
+      "feature": "Phối đồ 6 lớp",
+      "comment": "Từ ngày đưa quần áo lên tủ đồ mẫu của DressUp, sáng nào mình cũng chọn xong outfit đi học chỉ trong 2 phút. Rất thích chế độ Sơ vin trên hình nộm để xem phom trước khi mặc."
+    },
+    {
+      "id": "REV_02",
+      "name": "Trần Quốc Bảo",
+      "role": "Sinh viên năm 3 - ĐH Bách khoa, Hai Bà Trưng",
+      "rating": 5,
+      "feature": "Gợi ý theo thời tiết",
+      "comment": "Phần lọc theo thời tiết nóng/lạnh/mưa và dịp đi học hay đi làm cực kỳ thực tế. Quy tắc 10 màu giúp mình biết ngay áo khoác nào phối hợp mắt với quần sẵn có."
+    },
+    {
+      "id": "REV_03",
+      "name": "Lê Thảo Vy",
+      "role": "Sinh viên năm 1 - ĐH Kinh tế Quốc dân",
+      "rating": 5,
+      "feature": "Chợ đồ DressUp",
+      "comment": "Mình đã đổi được một chiếc cardigan be lấy áo sơ mi trắng ở mục Chợ đồ gần khu Bách Khoa. Giao diện nhẹ mắt, màu pastel làm hình quần áo tách nền rất rõ."
+    },
+    {
+      "id": "REV_04",
+      "name": "Phạm Khánh Linh",
+      "role": "Sinh viên năm 4 - Học viện Báo chí & Tuyên truyền",
+      "rating": 4,
+      "feature": "Lookbook mẫu",
+      "comment": "15 set Lookbook mẫu bám sát đồ sinh viên hay mặc hàng ngày nên dễ áp dụng lắm. Mình hay lưu lại mấy set đi thực tập để mặc xoay vòng cả tuần."
+    }
+  ],
+  "activities": [
+    {
+      "id": "ACT_01",
+      "title": "Workshop: Tủ đồ 15 món - Phối 30 outfit",
+      "schedule": "Thứ 7, 14:00 - 16:30 | 144 Xuân Thủy, Cầu Giấy"
+    },
+    {
+      "id": "ACT_02",
+      "title": "Ngày hội Trao đổi & Tặng đồ 0đ (DressUp Swap Day)",
+      "schedule": "Chủ nhật, 09:00 - 12:00 | Chùa Bộc, Đống Đa"
+    },
+    {
+      "id": "ACT_03",
+      "title": "Thử thách 7 ngày mặc đẹp từ tủ đồ sẵn có",
+      "schedule": "Diễn ra hàng tuần - Tham gia Online trên DressUp"
+    }
+  ],
+  "contacts": {
+    "phone": "0386 290 526",
+    "email": "lienhe@dressup.vn",
+    "address": "144 Xuân Thủy, Cầu Giấy, Hà Nội",
+    "hours": "Thứ 2 - Thứ 7 (08:30 - 20:00)"
   },
   "features": [
     {
@@ -1935,7 +1991,7 @@ window.DRESSUP_DATA = {
       "address": "Chùa Bộc, Đống Đa, Hà Nội",
       "conditionPercent": 85,
       "conditionText": "Độ mới: 85%, cổ tay hơi xù nhẹ, không rách",
-      "size": "Size L (1m60–1m72)",
+      "size": "Size L (1m60-1m72)",
       "specs": [
         "Dài áo 65cm, ngang ngực 54cm",
         "Màu xám, nỉ bông bên trong",
@@ -1981,7 +2037,7 @@ window.DRESSUP_DATA = {
       "conditionText": "Độ mới: 85%, có một chỉ thừa nhỏ ở đường may bên hông",
       "size": "Size S/M",
       "specs": [
-        "Ngực 82–86cm, Eo 66–70cm",
+        "Ngực 82-86cm, Eo 66-70cm",
         "Dài váy 80cm",
         "Phù hợp đi chơi, dạo phố"
       ],
@@ -2091,7 +2147,7 @@ window.DRESSUP_DATA = {
       "size": "Size M",
       "specs": [
         "Dài 65cm, ngang ngực 47cm",
-        "Miễn phí 0đ — ưu tiên qua lấy trực tiếp"
+        "Miễn phí 0đ - ưu tiên qua lấy trực tiếp"
       ],
       "description": "Mình tặng lại áo phông trắng này cho bạn nào cần nha. Áo không còn mới lắm nhưng mặc ở nhà hoặc mặc bên trong áo khoác vẫn ổn. Mình dọn tủ nên muốn cho luôn.",
       "contact": "@anh.demo08",
@@ -2112,7 +2168,7 @@ window.DRESSUP_DATA = {
       "size": "Size S",
       "specs": [
         "Dài áo 57cm, ngang ngực 46cm",
-        "Miễn phí 0đ — lấy buổi chiều tại Xuân Thủy"
+        "Miễn phí 0đ - lấy buổi chiều tại Xuân Thủy"
       ],
       "description": "Có bạn nào cần sweater không ạ? Mình tặng lại vì mặc hơi chật rồi. Áo còn mặc được bình thường, chỉ có phần tay hơi xù do giặt nhiều.",
       "contact": "@linh.demo09",
@@ -2132,8 +2188,8 @@ window.DRESSUP_DATA = {
       "conditionText": "Độ mới: 85%, khóa kéo tốt, chỉ hơi nhăn",
       "size": "Size M",
       "specs": [
-        "Eo 66–70cm có chun co giãn, dài 42cm",
-        "Miễn phí 0đ — ưu tiên sinh viên qua lấy trực tiếp"
+        "Eo 66-70cm có chun co giãn, dài 42cm",
+        "Miễn phí 0đ - ưu tiên sinh viên qua lấy trực tiếp"
       ],
       "description": "Tặng chân váy đen này cho bạn nào mặc vừa nhé. Mình mua từ năm ngoái mà giờ không còn hợp phong cách nữa. Bạn nào thực sự cần thì nhắn mình nha.",
       "contact": "@ngoc.demo10",

@@ -1,5 +1,5 @@
 // DressUp Business Logic & Recommendation Engine
-// Implements exact rules from Dữ liệu làm web - CNTTTT.docx Sections 1–5
+// Implements exact rules from Dữ liệu làm web - CNTTTT.docx Sections 1-5
 
 window.DressUpEngine = (function () {
   const NEUTRAL_COLORS = ["Trắng", "Đen", "Xám", "Be/Kem", "Nâu"];
@@ -269,7 +269,7 @@ window.DressUpEngine = (function () {
     const safeBottoms = buckets.bottoms.length ? buckets.bottoms : wardrobe.filter(i => i.slot === "bottom" && matchesGender(i.gender, gender));
 
     if (buckets.shoes.length === 0) {
-      missingReasons.push("Thiếu Giày dép phù hợp dịp/thời tiết — xem gợi ý mua sắm bổ sung bên dưới.");
+      missingReasons.push("Thiếu Giày dép phù hợp dịp/thời tiết - xem gợi ý mua sắm bổ sung bên dưới.");
       if (suggestedProducts.length === 0) {
         suggestedProducts = getShoppingSuggestions(shoppingList, {
           categoryNeeded: "Giày", gender, weather, occasion, style
