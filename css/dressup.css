@@ -514,7 +514,21 @@ h1, h2, h3, h4, .font-display, .btn-display {
   background: #B7AEC4;
 }
 
-/* Toast Notification Stack */
+/* Toast Notification Stack & Page Tab Transition */
+.du-page-enter {
+  animation: pageTabEnter 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes pageTabEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .du-toast-enter {
   animation: toastSlideUp 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
@@ -575,7 +589,8 @@ h1, h2, h3, h4, .font-display, .btn-display {
   html {
     scroll-behavior: auto;
   }
-  .du-toast-enter {
+  .du-toast-enter,
+  .du-page-enter {
     animation: none;
     opacity: 1;
     transform: none;

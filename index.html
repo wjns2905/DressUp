@@ -29,7 +29,7 @@
     };
   </script>
   <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="./css/dressup.css?v=5" />
+  <link rel="stylesheet" href="./css/dressup.css?v=6" />
 </head>
 <body class="bg-[#FFF9F5] text-[#514B5C] antialiased min-h-screen flex flex-col">
 
@@ -43,14 +43,15 @@
         <img src="./assets/dressup/logo.png" alt="DressUp Logo" class="h-11 sm:h-12 lg:h-14 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]" />
       </a>
 
-      <!-- Center: Concise Single-Line Desktop Navigation -->
-      <nav class="hidden lg:flex items-center gap-1 xl:gap-1.5 text-sm font-semibold whitespace-nowrap" aria-label="Điều hướng chính">
-        <a href="#home" data-nav-section="home" class="du-nav-link is-active px-3 xl:px-3.5 py-2 rounded-xl text-[#514B5C] hover:bg-white/75 hover:text-[#9E435E] transition">Trang chủ</a>
-        <a href="#studio" data-nav-section="studio" onclick="DressUpApp.switchWorkspaceTab('items')" class="du-nav-link px-3 xl:px-3.5 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">Tủ đồ</a>
-        <a href="#suggestions" data-nav-section="suggestions" class="du-nav-link px-3 xl:px-3.5 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">Gợi ý đồ</a>
-        <a href="#market" data-nav-section="market" class="du-nav-link px-3 xl:px-3.5 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">Chợ đồ</a>
-        <a href="#community" data-nav-section="community" class="du-nav-link px-3 xl:px-3.5 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">Cộng đồng</a>
-        <a href="#contact" data-nav-section="contact" class="du-nav-link px-3 xl:px-3.5 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">Liên hệ</a>
+      <!-- Center: Concise Single-Line Desktop Navigation (Page Tabs) -->
+      <nav class="hidden lg:flex items-center gap-0.5 xl:gap-1 text-xs xl:text-sm font-semibold whitespace-nowrap" aria-label="Điều hướng chính">
+        <a href="#home" data-nav-section="home" class="du-nav-link is-active px-2.5 xl:px-3 py-2 rounded-xl text-[#514B5C] hover:bg-white/75 hover:text-[#9E435E] transition">Trang chủ</a>
+        <a href="#studio" data-nav-section="studio" onclick="DressUpApp.switchWorkspaceTab('items')" class="du-nav-link px-2.5 xl:px-3 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">Tủ đồ</a>
+        <a href="#suggestions" data-nav-section="suggestions" class="du-nav-link px-2.5 xl:px-3 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">Gợi ý đồ</a>
+        <a href="#market" data-nav-section="market" class="du-nav-link px-2.5 xl:px-3 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">Chợ đồ</a>
+        <a href="#about" data-nav-section="about" class="du-nav-link px-2.5 xl:px-3 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">Hướng dẫn</a>
+        <a href="#community" data-nav-section="community" class="du-nav-link px-2.5 xl:px-3 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">Cộng đồng</a>
+        <a href="#contact" data-nav-section="contact" class="du-nav-link px-2.5 xl:px-3 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">Liên hệ</a>
       </nav>
 
       <!-- Right: Quick Search + Account/Sign In -->
@@ -87,7 +88,7 @@
     <!-- ========================================================= -->
     <!-- 1. LANDING HERO (Fits crisp within 100dvh, DOCX Copy)     -->
     <!-- ========================================================= -->
-    <section id="home" class="scroll-mt-20 relative pt-8 pb-12 lg:pt-12 lg:pb-16 border-b border-white/75">
+    <section id="home" data-page-section="true" class="relative pt-8 pb-12 lg:pt-12 lg:pb-16">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <!-- Left Editorial Copy -->
@@ -180,7 +181,7 @@
     <!-- ========================================================= -->
     <!-- 2. WARDROBE WORKSPACE & MANNEQUIN STUDIO                  -->
     <!-- ========================================================= -->
-    <section id="studio" class="scroll-mt-20 py-12 lg:py-16">
+    <section id="studio" data-page-section="true" class="hidden py-10 lg:py-14">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
 
         <!-- Section Header + Sub-nav Tabs (Items | Outfits | Shop) -->
@@ -377,7 +378,7 @@
     <!-- ========================================================= -->
     <!-- 3. OUTFIT SUGGESTIONS ENGINE                              -->
     <!-- ========================================================= -->
-    <section id="suggestions" class="scroll-mt-20 py-12 lg:py-16 bg-white/30 backdrop-blur-[2px] border-y border-white/75">
+    <section id="suggestions" data-page-section="true" class="hidden py-10 lg:py-14">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
         <div class="max-w-3xl mb-8">
           <p class="text-xs font-display font-bold uppercase tracking-[0.12em] text-[#2C5E4F]">Động cơ phối đồ 4 bước - Quy tắc 10 màu</p>
@@ -473,7 +474,7 @@
     <!-- ========================================================= -->
     <!-- 4. CHỢ ĐỒ DRESSUP (MARKETPLACE & EXCHANGE)                -->
     <!-- ========================================================= -->
-    <section id="market" class="scroll-mt-20 py-12 lg:py-16">
+    <section id="market" data-page-section="true" class="hidden py-10 lg:py-14">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
           <div>
@@ -530,7 +531,7 @@
     <!-- ========================================================= -->
     <!-- 5. FEATURES, ONBOARDING & ABOUT US (Exact DOCX Copy)      -->
     <!-- ========================================================= -->
-    <section id="about" class="scroll-mt-20 py-12 lg:py-16 bg-white/30 backdrop-blur-[2px] border-t border-white/75">
+    <section id="about" data-page-section="true" class="hidden py-10 lg:py-14">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-14">
 
         <!-- 4 Core Features -->
@@ -585,7 +586,7 @@
     <!-- ========================================================= -->
     <!-- 6. CUSTOMER REVIEWS & ACTIVITY REGISTRATION (#community)  -->
     <!-- ========================================================= -->
-    <section id="community" class="scroll-mt-20 py-12 lg:py-16 border-t border-white/75">
+    <section id="community" data-page-section="true" class="hidden py-10 lg:py-14">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-14">
 
         <!-- 6A. Đánh giá phản hồi từ khách hàng đã sử dụng -->
@@ -729,7 +730,7 @@
     <!-- ========================================================= -->
     <!-- 7. CONTACT INFORMATION SECTION (#contact)                 -->
     <!-- ========================================================= -->
-    <section id="contact" class="scroll-mt-20 py-12 lg:py-16 bg-white/30 backdrop-blur-[2px] border-t border-white/75">
+    <section id="contact" data-page-section="true" class="hidden py-10 lg:py-14">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
         <div class="max-w-2xl mb-8">
           <p class="text-xs font-display font-bold uppercase tracking-[0.12em] text-[#6D5698]">Kết nối trực tiếp</p>
@@ -799,6 +800,7 @@
         <a href="#studio" class="du-touch-control py-1 hover:text-[#9E435E] transition">Tủ đồ của tôi</a>
         <a href="#suggestions" class="du-touch-control py-1 hover:text-[#9E435E] transition">Outfit dành cho bạn</a>
         <a href="#market" class="du-touch-control py-1 hover:text-[#9E435E] transition">Chợ đồ DressUp</a>
+        <a href="#about" class="du-touch-control py-1 hover:text-[#9E435E] transition">Hướng dẫn</a>
         <a href="#community" class="du-touch-control py-1 hover:text-[#9E435E] transition">Đánh giá & Hoạt động</a>
         <a href="#contact" class="du-touch-control py-1 hover:text-[#9E435E] transition">Liên hệ</a>
         <button onclick="DressUpApp.openAccountOrAuth()" class="du-touch-control py-1 hover:text-[#9E435E] transition">Tài khoản của tôi</button>
@@ -1145,6 +1147,6 @@
   <!-- Core Scripts -->
   <script src="./js/dressup_data.js"></script>
   <script src="./js/dressup_engine.js"></script>
-  <script src="./js/dressup_app.js?v=5"></script>
+  <script src="./js/dressup_app.js?v=6"></script>
 </body>
 </html>
