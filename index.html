@@ -29,7 +29,7 @@
     };
   </script>
   <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="./css/dressup.css?v=8" />
+  <link rel="stylesheet" href="./css/dressup.css?v=9" />
 </head>
 <body class="bg-[#FFF9F5] text-[#514B5C] antialiased min-h-screen flex flex-col">
 
@@ -49,7 +49,6 @@
         <a href="#studio" data-nav-section="studio" onclick="DressUpApp.switchWorkspaceTab('items')" class="du-nav-link px-2 xl:px-3 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">Tủ đồ</a>
         <a href="#suggestions" data-nav-section="suggestions" class="du-nav-link px-2 xl:px-3 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">Gợi ý đồ</a>
         <a href="#market" data-nav-section="market" class="du-nav-link px-2 xl:px-3 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">Chợ đồ</a>
-        <a href="#about" data-nav-section="about" class="du-nav-link px-2 xl:px-3 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">Hướng dẫn</a>
         <a href="#community" data-nav-section="community" class="du-nav-link px-2 xl:px-3 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">Cộng đồng</a>
         <a href="#about-us" data-nav-section="about-us" class="du-nav-link px-2 xl:px-3 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">About us</a>
       </nav>
@@ -77,7 +76,6 @@
       <a href="#studio" onclick="DressUpApp.switchWorkspaceTab('items'); DressUpApp.toggleMobileMenu(false)" class="du-touch-control w-full justify-start px-3 py-2.5 rounded-xl hover:bg-[#FFF9F5]">Tủ đồ của tôi</a>
       <a href="#suggestions" onclick="DressUpApp.toggleMobileMenu(false)" class="du-touch-control w-full justify-start px-3 py-2.5 rounded-xl hover:bg-[#FFF9F5]">Outfit dành cho bạn</a>
       <a href="#market" onclick="DressUpApp.toggleMobileMenu(false)" class="du-touch-control w-full justify-start px-3 py-2.5 rounded-xl hover:bg-[#FFF9F5]">Chợ đồ DressUp</a>
-      <a href="#about" onclick="DressUpApp.toggleMobileMenu(false)" class="du-touch-control w-full justify-start px-3 py-2.5 rounded-xl hover:bg-[#FFF9F5]">Bắt đầu với DressUp</a>
       <a href="#community" onclick="DressUpApp.toggleMobileMenu(false)" class="du-touch-control w-full justify-start px-3 py-2.5 rounded-xl hover:bg-[#FFF9F5]">Đánh giá & Hoạt động</a>
       <a href="#about-us" onclick="DressUpApp.toggleMobileMenu(false)" class="du-touch-control w-full justify-start px-3 py-2.5 rounded-xl hover:bg-[#FFF9F5]">About us</a>
     </div>
@@ -509,35 +507,7 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- 5. FEATURES, ONBOARDING & ABOUT US (Exact DOCX Copy)      -->
-    <!-- ========================================================= -->
-    <section id="about" data-page-section="true" class="hidden py-10 lg:py-14">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-14">
-
-        <!-- 4 Core Features -->
-        <div>
-          <div class="text-center max-w-2xl mx-auto mb-8">
-            <p class="text-xs font-display font-bold uppercase tracking-[0.12em] text-[#6D5698]">Tính năng cốt lõi</p>
-            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#514B5C] mt-1">Giải pháp toàn diện cho tủ đồ trẻ</h2>
-          </div>
-          <div id="features-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
-        </div>
-
-        <!-- Bắt đầu với DressUp (4 Steps) -->
-        <div class="du-glass-panel p-6 sm:p-10">
-          <div class="max-w-2xl mb-7">
-            <p class="text-xs font-display font-bold uppercase tracking-[0.12em] text-[#2C5E4F]">Hướng dẫn cho người mới</p>
-            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#514B5C] mt-1">Bắt đầu với DressUp</h2>
-            <p class="text-sm text-[#686175] mt-1">Chỉ với 4 bước đơn giản, bạn đã có thể khám phá những outfit mới từ tủ đồ của mình!</p>
-          </div>
-          <div id="onboarding-steps-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- 5B. ABOUT US (Dedicated Header Category #about-us)        -->
+    <!-- 5. ABOUT US (Dedicated Header Category #about-us)         -->
     <!-- ========================================================= -->
     <section id="about-us" data-page-section="true" class="hidden py-10 lg:py-14">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10">
@@ -712,7 +682,6 @@
           <a href="#studio" class="du-touch-control py-1 hover:text-[#9E435E] transition">Tủ đồ của tôi</a>
           <a href="#suggestions" class="du-touch-control py-1 hover:text-[#9E435E] transition">Outfit dành cho bạn</a>
           <a href="#market" class="du-touch-control py-1 hover:text-[#9E435E] transition">Chợ đồ DressUp</a>
-          <a href="#about" class="du-touch-control py-1 hover:text-[#9E435E] transition">Hướng dẫn</a>
           <a href="#community" class="du-touch-control py-1 hover:text-[#9E435E] transition">Cộng đồng</a>
           <a href="#about-us" class="du-touch-control py-1 hover:text-[#9E435E] transition">About us</a>
           <button onclick="DressUpApp.openAccountOrAuth()" class="du-touch-control py-1 hover:text-[#9E435E] transition">Tài khoản của tôi</button>
@@ -1145,6 +1114,6 @@
   <!-- Core Scripts -->
   <script src="./js/dressup_data.js"></script>
   <script src="./js/dressup_engine.js"></script>
-  <script src="./js/dressup_app.js?v=8"></script>
+  <script src="./js/dressup_app.js?v=9"></script>
 </body>
 </html>
