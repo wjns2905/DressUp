@@ -12,7 +12,8 @@ window.DressUpApp = (function () {
     USER_AUTH: "dressup_user_auth_v1",
     MANNEQUIN_PREFS: "dressup_mannequin_prefs_v1",
     REVIEWS: "dressup_customer_reviews_v1",
-    ACTIVITIES: "dressup_activity_regs_v1"
+    ACTIVITIES: "dressup_activity_regs_v1",
+    MARKET_CHATS: "dressup_market_chats_v1"
   };
 
   function escapeHTML(str) {
@@ -35,7 +36,7 @@ window.DressUpApp = (function () {
     { key: "Phụ kiện", label: "Phụ kiện", full: "Phụ kiện", icon: "shopping-bag" }
   ];
 
-  const PAGE_IDS = ["home", "studio", "suggestions", "market", "about", "community", "contact"];
+  const PAGE_IDS = ["home", "studio", "suggestions", "market", "about", "community", "about-us", "contact"];
 
   // App State
   const state = {
@@ -68,6 +69,7 @@ window.DressUpApp = (function () {
     sugIdx: 0,
     marketSort: "default",
     marketType: "all",
+    activeChatPostId: null,
     user: null,
     authMode: "signin",
     pendingConfirmCb: null,
@@ -534,6 +536,11 @@ window.DressUpApp = (function () {
     if (b.dress?.id === item.id) return true;
     if (b.shoes?.id === item.id) return true;
     if (b.accessories.some(a => a.id === item.id)) return true;
+    const chatBox = document.getElementById("market-chat-box");
+    if (chatBox && !chatBox.classList.contains("hidden")) {
+      closeMarketChat();
+      return true;
+    }
     return false;
   }
 
@@ -1248,11 +1255,18 @@ window.DressUpApp = (function () {
             </div>
 
             <div class="pt-3 border-t border-[#E9E4EE] flex items-center justify-between gap-2">
-              <span class="text-xs font-semibold text-[#514B5C]">${post.contact}</span>
+              <a href="tel:${post.contact}" class="text-xs font-semibold text-[#514B5C] hover:text-[#9E435E] inline-flex items-center gap-1 tabular-nums" title="Gọi trực tiếp ${post.contact}">
+                <i data-lucide="phone" class="w-3.5 h-3.5 text-[#9E435E] shrink-0"></i>
+                ${post.contact}
+              </a>
               <div class="flex items-center gap-1.5">
                 ${isCustom ? `<button onclick="DressUpApp.deleteMarketPost('${post.id}')" class="p-1.5 rounded-lg border border-[#E9E4EE] text-red-500 hover:bg-red-50" title="Xóa bài"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ""}
-                <button onclick="DressUpApp.openMarketDetail('${post.id}')" class="du-btn-secondary px-3 py-1.5 text-xs">
-                  Xem chi tiết
+                <button onclick="DressUpApp.openMarketChat('${post.id}')" class="du-btn-primary px-2.5 py-1.5 text-xs inline-flex items-center gap-1">
+                  <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                  Nhắn tin
+                </button>
+                <button onclick="DressUpApp.openMarketDetail('${post.id}')" class="du-btn-secondary px-2.5 py-1.5 text-xs">
+                  Chi tiết
                 </button>
               </div>
             </div>
@@ -1268,7 +1282,7 @@ window.DressUpApp = (function () {
     if (!post) return;
     const container = document.getElementById("market-detail-content");
     const badgeCls = post.type === "mien-phi" ? "bg-[#B9DDCE] text-[#2C5E4F]" : post.type === "trao-doi" ? "bg-[#C7B8E5] text-[#3E3847]" : "bg-[#EFA8B8] text-[#3E3847]";
-    const badgeLabel = post.type === "trao-doi" ? "Trao đổi đồ" : `${post.typeName} • ${post.priceText}`;
+    const badgeLabel = post.type === "trao-doi" ? "Trao đổi đồ" : `${post.typeName} - ${post.priceText}`;
     container.innerHTML = `
       <button onclick="DressUpApp.closeModal('market-detail-modal')" aria-label="Đóng" class="du-glass-pill absolute top-3.5 right-3.5 w-10 h-10 sm:w-9 sm:h-9 rounded-full hover:bg-white flex items-center justify-center text-[#514B5C]">
         <i data-lucide="x" class="w-4 h-4"></i>
@@ -1286,17 +1300,140 @@ window.DressUpApp = (function () {
         <div class="du-glass-well rounded-xl p-3.5 space-y-1 text-xs text-[#514B5C]">
           <div><strong>Kích cỡ:</strong> ${post.size}</div>
           <div><strong>Tình trạng:</strong> ${post.conditionText}</div>
-          ${(post.specs || []).map(s => `<div>• ${s}</div>`).join("")}
-          <div class="pt-1 text-[#9E435E] font-bold inline-flex items-center gap-1.5"><i data-lucide="mail" class="w-3.5 h-3.5 shrink-0"></i>Liên hệ: ${post.contact}</div>
+          ${(post.specs || []).map(s => `<div>- ${s}</div>`).join("")}
+          <div class="pt-1 text-[#9E435E] font-bold inline-flex items-center gap-1.5 tabular-nums"><i data-lucide="phone" class="w-3.5 h-3.5 shrink-0"></i>SĐT liên hệ: ${post.contact}</div>
         </div>
-        <div class="flex gap-2.5 pt-2">
-          <button onclick="DressUpApp.closeModal('market-detail-modal')" class="du-btn-secondary px-4 py-2.5">Hủy</button>
+        <div class="flex flex-wrap gap-2.5 pt-2">
+          <button onclick="DressUpApp.closeModal('market-detail-modal')" class="du-btn-secondary px-4 py-2.5">Đóng</button>
+          <button onclick="DressUpApp.openMarketChat('${post.id}')" class="du-btn-secondary flex-1 py-2.5 inline-flex items-center justify-center gap-1.5">
+            <i data-lucide="message-circle" class="w-4 h-4 text-[#9E435E]"></i>
+            Nhắn tin
+          </button>
           <button onclick="DressUpApp.sendExchangeRequest('${post.id}')" class="du-btn-primary flex-1 py-2.5">Gửi yêu cầu trao đổi</button>
         </div>
       </div>
     `;
     document.getElementById("market-detail-modal").classList.remove("hidden");
     if (window.lucide) window.lucide.createIcons();
+  }
+
+  function generateRandomMarketPhone() {
+    const prefixes = ["09", "08", "02", "03"];
+    const pre = prefixes[Math.floor(Math.random() * prefixes.length)];
+    let rest = "";
+    for (let i = 0; i < 8; i++) rest += String(Math.floor(Math.random() * 10));
+    return pre + rest;
+  }
+
+  function getMarketChats() {
+    return loadJSON(STORAGE_KEYS.MARKET_CHATS, {});
+  }
+
+  function renderMarketChatMessages(post) {
+    const box = document.getElementById("mkt-chat-messages");
+    if (!box || !post) return;
+    const allChats = getMarketChats();
+    let msgs = allChats[post.id];
+    if (!msgs || msgs.length === 0) {
+      msgs = [
+        {
+          sender: "seller",
+          text: `Chào bạn! Mình là người đăng "${post.title}". Món này hiện vẫn đang ở khu vực ${post.district} (${post.conditionText}). Bạn cần hỏi thêm gì cứ nhắn mình hoặc gọi ${post.contact} nha!`,
+          time: "Vừa xong"
+        }
+      ];
+      allChats[post.id] = msgs;
+      saveJSON(STORAGE_KEYS.MARKET_CHATS, allChats);
+    }
+
+    box.innerHTML = msgs.map(m => {
+      const isMe = m.sender === "me";
+      return `
+        <div class="flex flex-col ${isMe ? "items-end" : "items-start"}">
+          <div class="max-w-[85%] px-3 py-2 rounded-2xl text-xs leading-relaxed ${
+            isMe
+              ? "bg-[#514B5C] text-[#FFF9F5] rounded-br-sm"
+              : "du-glass-pill text-[#514B5C] rounded-bl-sm"
+          }">
+            ${escapeHTML(m.text)}
+          </div>
+          <span class="text-[10px] text-[#8E869B] mt-0.5 px-1">${escapeHTML(m.time || "")}</span>
+        </div>
+      `;
+    }).join("");
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function openMarketChat(postId) {
+    const post = getFullMarketplace().find(p => p.id === postId);
+    if (!post) return;
+    closeModal("market-detail-modal");
+    state.activeChatPostId = post.id;
+
+    const thumbEl = document.getElementById("mkt-chat-thumb");
+    const titleEl = document.getElementById("mkt-chat-title");
+    const phoneEl = document.getElementById("mkt-chat-phone");
+    if (thumbEl) thumbEl.src = post.image;
+    if (titleEl) titleEl.textContent = post.title;
+    if (phoneEl) phoneEl.textContent = `SĐT: ${post.contact} - ${post.district}`;
+
+    renderMarketChatMessages(post);
+    const chatBox = document.getElementById("market-chat-box");
+    if (chatBox) {
+      chatBox.classList.remove("hidden");
+      if (window.lucide) window.lucide.createIcons();
+      setTimeout(() => document.getElementById("mkt-chat-input")?.focus(), 60);
+    }
+  }
+
+  function closeMarketChat() {
+    state.activeChatPostId = null;
+    document.getElementById("market-chat-box")?.classList.add("hidden");
+  }
+
+  function appendMarketChatMessage(text) {
+    const clean = String(text || "").trim();
+    if (!clean || !state.activeChatPostId) return;
+    const post = getFullMarketplace().find(p => p.id === state.activeChatPostId);
+    if (!post) return;
+
+    const allChats = getMarketChats();
+    const msgs = allChats[post.id] || [];
+    const nowLabel = new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
+    msgs.push({ sender: "me", text: clean, time: nowLabel });
+    allChats[post.id] = msgs;
+    saveJSON(STORAGE_KEYS.MARKET_CHATS, allChats);
+    renderMarketChatMessages(post);
+
+    const targetId = post.id;
+    setTimeout(() => {
+      const latestChats = getMarketChats();
+      const thread = latestChats[targetId] || [];
+      thread.push({
+        sender: "seller",
+        text: `Mình đã nhận được tin nhắn nhé! Món này size ${post.size}, giao tại ${post.address}. Bạn có thể gọi ${post.contact} hoặc nhắn giờ qua xem đồ nha.`,
+        time: new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })
+      });
+      latestChats[targetId] = thread;
+      saveJSON(STORAGE_KEYS.MARKET_CHATS, latestChats);
+      if (state.activeChatPostId === targetId) {
+        renderMarketChatMessages(post);
+      }
+    }, 450);
+  }
+
+  function sendQuickMarketChat(text) {
+    appendMarketChatMessage(text);
+  }
+
+  function submitMarketChat(e) {
+    e.preventDefault();
+    const input = document.getElementById("mkt-chat-input");
+    if (!input) return;
+    const val = input.value.trim();
+    if (!val) return;
+    input.value = "";
+    appendMarketChatMessage(val);
   }
 
   function sendExchangeRequest(id) {
@@ -1398,6 +1535,8 @@ window.DressUpApp = (function () {
   function openMarketPostModal() {
     state.uploadedMarketDataUrl = null;
     document.getElementById("mkt-title-input").value = "";
+    const phoneInput = document.getElementById("mkt-phone-input");
+    if (phoneInput) phoneInput.value = "";
     document.getElementById("mkt-file-input").value = "";
     document.getElementById("market-post-modal").classList.remove("hidden");
   }
@@ -1430,6 +1569,8 @@ window.DressUpApp = (function () {
     const district = document.getElementById("mkt-district-input").value;
     const cond = Number(document.getElementById("mkt-cond-input").value || 90);
     const desc = document.getElementById("mkt-desc-input").value.trim() || "Món đồ cá nhân còn sử dụng tốt, ưu tiên giao dịch trực tiếp tại Hà Nội.";
+    const rawPhone = (document.getElementById("mkt-phone-input")?.value || "").replace(/\s+/g, "");
+    const phone = /^0[2389]\d{8}$/.test(rawPhone) ? rawPhone : generateRandomMarketPhone();
 
     const newPost = {
       id: "USR_MKT_" + Date.now(),
@@ -1446,7 +1587,7 @@ window.DressUpApp = (function () {
       size: "Free size / M",
       specs: [`Đăng bởi ${state.user?.name || "Thành viên DressUp"}`],
       description: desc,
-      contact: `@${(state.user?.name || "dressup.member").toLowerCase().replace(/\s+/g, "")}`,
+      contact: phone,
       image: state.uploadedMarketDataUrl || "./assets/dressup/market/mkt-01.jpg"
     };
 
@@ -1772,6 +1913,11 @@ window.DressUpApp = (function () {
         return true;
       }
     }
+    const chatBox = document.getElementById("market-chat-box");
+    if (chatBox && !chatBox.classList.contains("hidden")) {
+      closeMarketChat();
+      return true;
+    }
     return false;
   }
 
@@ -1963,6 +2109,10 @@ window.DressUpApp = (function () {
     setMarketType,
     renderMarketplace,
     openMarketDetail,
+    openMarketChat,
+    closeMarketChat,
+    sendQuickMarketChat,
+    submitMarketChat,
     sendExchangeRequest,
     openMarketPostModal,
     toggleMarketPriceField,

@@ -29,7 +29,7 @@
     };
   </script>
   <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="./css/dressup.css?v=6" />
+  <link rel="stylesheet" href="./css/dressup.css?v=7" />
 </head>
 <body class="bg-[#FFF9F5] text-[#514B5C] antialiased min-h-screen flex flex-col">
 
@@ -37,21 +37,22 @@
   <!-- TOP NAVIGATION BAR (3D Frosted Glass Header)              -->
   <!-- ========================================================= -->
   <header class="du-glass-header sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-[72px] sm:h-20 flex items-center justify-between gap-3">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[76px] sm:h-20 flex items-center justify-between gap-2.5">
       <!-- Left: Official DressUp Horizontal Logo -->
       <a href="#home" class="flex items-center shrink-0 group focus:outline-none" aria-label="DressUp Trang chủ">
-        <img src="./assets/dressup/logo.png" alt="DressUp Logo" class="h-11 sm:h-12 lg:h-14 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]" />
+        <img src="./assets/dressup/logo.png" alt="DressUp Logo" class="h-12 sm:h-14 lg:h-[60px] w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]" />
       </a>
 
       <!-- Center: Concise Single-Line Desktop Navigation (Page Tabs) -->
-      <nav class="hidden lg:flex items-center gap-0.5 xl:gap-1 text-xs xl:text-sm font-semibold whitespace-nowrap" aria-label="Điều hướng chính">
-        <a href="#home" data-nav-section="home" class="du-nav-link is-active px-2.5 xl:px-3 py-2 rounded-xl text-[#514B5C] hover:bg-white/75 hover:text-[#9E435E] transition">Trang chủ</a>
-        <a href="#studio" data-nav-section="studio" onclick="DressUpApp.switchWorkspaceTab('items')" class="du-nav-link px-2.5 xl:px-3 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">Tủ đồ</a>
-        <a href="#suggestions" data-nav-section="suggestions" class="du-nav-link px-2.5 xl:px-3 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">Gợi ý đồ</a>
-        <a href="#market" data-nav-section="market" class="du-nav-link px-2.5 xl:px-3 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">Chợ đồ</a>
-        <a href="#about" data-nav-section="about" class="du-nav-link px-2.5 xl:px-3 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">Hướng dẫn</a>
-        <a href="#community" data-nav-section="community" class="du-nav-link px-2.5 xl:px-3 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">Cộng đồng</a>
-        <a href="#contact" data-nav-section="contact" class="du-nav-link px-2.5 xl:px-3 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">Liên hệ</a>
+      <nav class="hidden lg:flex items-center gap-0.5 xl:gap-1 text-xs xl:text-[13px] font-semibold whitespace-nowrap" aria-label="Điều hướng chính">
+        <a href="#home" data-nav-section="home" class="du-nav-link is-active px-2 xl:px-3 py-2 rounded-xl text-[#514B5C] hover:bg-white/75 hover:text-[#9E435E] transition">Trang chủ</a>
+        <a href="#studio" data-nav-section="studio" onclick="DressUpApp.switchWorkspaceTab('items')" class="du-nav-link px-2 xl:px-3 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">Tủ đồ</a>
+        <a href="#suggestions" data-nav-section="suggestions" class="du-nav-link px-2 xl:px-3 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">Gợi ý đồ</a>
+        <a href="#market" data-nav-section="market" class="du-nav-link px-2 xl:px-3 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">Chợ đồ</a>
+        <a href="#about" data-nav-section="about" class="du-nav-link px-2 xl:px-3 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">Hướng dẫn</a>
+        <a href="#community" data-nav-section="community" class="du-nav-link px-2 xl:px-3 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">Cộng đồng</a>
+        <a href="#about-us" data-nav-section="about-us" class="du-nav-link px-2 xl:px-3 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">About us</a>
+        <a href="#contact" data-nav-section="contact" class="du-nav-link px-2 xl:px-3 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">Liên hệ</a>
       </nav>
 
       <!-- Right: Quick Search + Account/Sign In -->
@@ -79,6 +80,7 @@
       <a href="#market" onclick="DressUpApp.toggleMobileMenu(false)" class="du-touch-control w-full justify-start px-3 py-2.5 rounded-xl hover:bg-[#FFF9F5]">Chợ đồ DressUp</a>
       <a href="#about" onclick="DressUpApp.toggleMobileMenu(false)" class="du-touch-control w-full justify-start px-3 py-2.5 rounded-xl hover:bg-[#FFF9F5]">Bắt đầu với DressUp</a>
       <a href="#community" onclick="DressUpApp.toggleMobileMenu(false)" class="du-touch-control w-full justify-start px-3 py-2.5 rounded-xl hover:bg-[#FFF9F5]">Đánh giá & Hoạt động</a>
+      <a href="#about-us" onclick="DressUpApp.toggleMobileMenu(false)" class="du-touch-control w-full justify-start px-3 py-2.5 rounded-xl hover:bg-[#FFF9F5]">About us</a>
       <a href="#contact" onclick="DressUpApp.toggleMobileMenu(false)" class="du-touch-control w-full justify-start px-3 py-2.5 rounded-xl hover:bg-[#FFF9F5]">Thông tin liên hệ</a>
     </div>
   </header>
@@ -119,26 +121,6 @@
                 <i data-lucide="repeat" class="w-4 h-4"></i>
                 Chợ đồ DressUp
               </a>
-            </div>
-
-            <!-- Real Dataset Metrics Strip (3D Frosted Glass Boxes) -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-white/75">
-              <div class="du-card du-card-interactive p-3.5">
-                <div class="font-display text-xl font-extrabold text-[#514B5C] tabular-nums" id="stat-wardrobe-count">65</div>
-                <div class="text-xs text-[#686175] font-medium">Món đồ trong tủ mẫu</div>
-              </div>
-              <div class="du-card du-card-interactive p-3.5">
-                <div class="font-display text-xl font-extrabold text-[#9E435E] tabular-nums">15</div>
-                <div class="text-xs text-[#686175] font-medium">Set Lookbook chuẩn</div>
-              </div>
-              <div class="du-card du-card-interactive p-3.5">
-                <div class="font-display text-xl font-extrabold text-[#6D5698] tabular-nums">25</div>
-                <div class="text-xs text-[#686175] font-medium">Gợi ý mua sắm thật</div>
-              </div>
-              <div class="du-card du-card-interactive p-3.5">
-                <div class="font-display text-xl font-extrabold text-[#2C5E4F] tabular-nums" id="stat-market-count">10</div>
-                <div class="text-xs text-[#686175] font-medium">Tin thanh lý / tặng 0đ</div>
-              </div>
             </div>
           </div>
 
@@ -553,33 +535,19 @@
           <div id="onboarding-steps-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
         </div>
 
-        <!-- About Us Block (3D Deep Plum Glass Signature Card) -->
-        <div class="du-glass-dark grid grid-cols-1 lg:grid-cols-12 gap-8 items-center text-[#FFF9F5] rounded-3xl p-6 sm:p-10">
-          <div class="lg:col-span-7 space-y-4">
-            <p class="text-xs font-display font-bold uppercase tracking-[0.14em] text-[#EFA8B8]">Về chúng mình</p>
-            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#FFF9F5]">Chào mừng bạn đến với DressUp!</h2>
-            <div id="about-us-paragraphs" class="space-y-3 text-sm sm:text-[15px] text-[#E9E4EE] leading-relaxed"></div>
-          </div>
-          <div class="lg:col-span-5 grid grid-cols-2 gap-3.5">
-            <div class="du-glass-dark-tile rounded-2xl p-4">
-              <div class="text-[#EFA8B8] font-display font-extrabold text-2xl">Pastel</div>
-              <div class="text-xs text-[#E9E4EE] mt-1">Nền Warm Cream dịu mắt tôn sắc thật trang phục</div>
-            </div>
-            <div class="du-glass-dark-tile rounded-2xl p-4">
-              <div class="text-[#B9DDCE] font-display font-extrabold text-2xl">6 Lớp</div>
-              <div class="text-xs text-[#E9E4EE] mt-1">Xếp lớp Z-Index chuẩn trên hình nộm</div>
-            </div>
-            <div class="du-glass-dark-tile rounded-2xl p-4">
-              <div class="text-[#C7B8E5] font-display font-extrabold text-2xl">5 Luật</div>
-              <div class="text-xs text-[#E9E4EE] mt-1">Phối 10 nhóm màu & chống chọi họa tiết</div>
-            </div>
-            <div class="du-glass-dark-tile rounded-2xl p-4">
-              <div class="text-[#FFF9F5] font-display font-extrabold text-2xl">Hà Nội</div>
-              <div class="text-xs text-[#E9E4EE] mt-1">Kết nối thanh lý, trao đổi & tặng đồ 0đ</div>
-            </div>
-          </div>
-        </div>
+      </div>
+    </section>
 
+    <!-- ========================================================= -->
+    <!-- 5B. ABOUT US (Dedicated Header Category #about-us)        -->
+    <!-- ========================================================= -->
+    <section id="about-us" data-page-section="true" class="hidden py-10 lg:py-14">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="du-glass-dark text-[#FFF9F5] rounded-3xl p-6 sm:p-10 lg:p-12 space-y-5">
+          <p class="text-xs font-display font-bold uppercase tracking-[0.14em] text-[#EFA8B8]">Về chúng mình - About us</p>
+          <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#FFF9F5]">Chào mừng bạn đến với DressUp!</h2>
+          <div id="about-us-paragraphs" class="space-y-3.5 text-sm sm:text-base text-[#E9E4EE] leading-relaxed"></div>
+        </div>
       </div>
     </section>
 
@@ -739,21 +707,21 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-          <a href="tel:0386290526" class="du-card du-card-interactive p-5 space-y-2.5 block">
+          <a href="tel:0868354469" class="du-card du-card-interactive p-5 space-y-2.5 block">
             <div class="du-glass-pill w-10 h-10 rounded-xl bg-[#EFA8B8]/35 text-[#3E3847] flex items-center justify-center">
               <i data-lucide="phone" class="w-5 h-5"></i>
             </div>
             <div class="text-xs font-bold uppercase tracking-[0.08em] text-[#686175]">Điện thoại / Hotline</div>
-            <div class="font-display text-base font-extrabold text-[#514B5C] tabular-nums">0386 290 526</div>
+            <div class="font-display text-base font-extrabold text-[#514B5C] tabular-nums">0868354469</div>
             <p class="text-xs text-[#686175]">Thứ 2 - Thứ 7 (08:30 - 20:00)</p>
           </a>
 
-          <a href="mailto:lienhe@dressup.vn" class="du-card du-card-interactive p-5 space-y-2.5 block">
+          <a href="mailto:dressup.service.vn@gmail.com" class="du-card du-card-interactive p-5 space-y-2.5 block">
             <div class="du-glass-pill w-10 h-10 rounded-xl bg-[#C7B8E5]/40 text-[#3E3847] flex items-center justify-center">
               <i data-lucide="mail" class="w-5 h-5"></i>
             </div>
             <div class="text-xs font-bold uppercase tracking-[0.08em] text-[#686175]">Email hỗ trợ</div>
-            <div class="font-display text-base font-extrabold text-[#514B5C]">lienhe@dressup.vn</div>
+            <div class="font-display text-sm sm:text-base font-extrabold text-[#514B5C] break-all">dressup.service.vn@gmail.com</div>
             <p class="text-xs text-[#686175]">Giải đáp sử dụng & hợp tác CLB sinh viên</p>
           </a>
 
@@ -761,9 +729,9 @@
             <div class="du-glass-pill w-10 h-10 rounded-xl bg-[#B9DDCE]/50 text-[#2C5E4F] flex items-center justify-center">
               <i data-lucide="map-pin" class="w-5 h-5"></i>
             </div>
-            <div class="text-xs font-bold uppercase tracking-[0.08em] text-[#686175]">Điểm cộng đồng</div>
-            <div class="font-display text-base font-extrabold text-[#514B5C]">144 Xuân Thủy, Cầu Giấy</div>
-            <p class="text-xs text-[#686175]">Hà Nội - Điểm nhận & trao đổi đồ cuối tuần</p>
+            <div class="text-xs font-bold uppercase tracking-[0.08em] text-[#686175]">Địa chỉ</div>
+            <div class="font-display text-sm sm:text-base font-extrabold text-[#514B5C]">Số 2, đường Phạm Văn Đồng, phường Cầu Giấy, Hà Nội</div>
+            <p class="text-xs text-[#686175]">Điểm nhận & trao đổi đồ cuối tuần</p>
           </div>
 
           <div class="du-card du-card-interactive p-5 space-y-2.5">
@@ -784,26 +752,43 @@
   </main>
 
   <!-- ========================================================= -->
-  <!-- FOOTER (Frosted 3D Glass Footer + Official Logo)          -->
+  <!-- FOOTER (Frosted 3D Glass Footer + Official Logo + Contact)-->
   <!-- ========================================================= -->
-  <footer class="bg-[#FFF9F5]/70 backdrop-blur-xl text-[#514B5C] border-t border-white/85 py-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-      <div class="flex flex-col gap-2">
-        <a href="#home" class="inline-flex items-center">
-          <img src="./assets/dressup/logo.png" alt="DressUp Logo" class="h-12 sm:h-14 w-auto object-contain" />
-        </a>
-        <div class="text-xs text-[#686175]">Your Digital Wardrobe - Your clothes, your style</div>
-        <div class="text-xs text-[#686175]">Hotline: 0386 290 526 - Email: lienhe@dressup.vn - Cầu Giấy, Hà Nội</div>
+  <footer class="bg-[#FFF9F5]/75 backdrop-blur-xl text-[#514B5C] border-t border-white/85 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-6">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="flex flex-col gap-2">
+          <a href="#home" class="inline-flex items-center">
+            <img src="./assets/dressup/logo.png" alt="DressUp Logo" class="h-14 sm:h-16 w-auto object-contain" />
+          </a>
+          <div class="text-xs text-[#686175]">Your Digital Wardrobe - Your clothes, your style</div>
+        </div>
+
+        <div class="flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-[#514B5C]">
+          <a href="#studio" class="du-touch-control py-1 hover:text-[#9E435E] transition">Tủ đồ của tôi</a>
+          <a href="#suggestions" class="du-touch-control py-1 hover:text-[#9E435E] transition">Outfit dành cho bạn</a>
+          <a href="#market" class="du-touch-control py-1 hover:text-[#9E435E] transition">Chợ đồ DressUp</a>
+          <a href="#about" class="du-touch-control py-1 hover:text-[#9E435E] transition">Hướng dẫn</a>
+          <a href="#community" class="du-touch-control py-1 hover:text-[#9E435E] transition">Cộng đồng</a>
+          <a href="#about-us" class="du-touch-control py-1 hover:text-[#9E435E] transition">About us</a>
+          <a href="#contact" class="du-touch-control py-1 hover:text-[#9E435E] transition">Liên hệ</a>
+          <button onclick="DressUpApp.openAccountOrAuth()" class="du-touch-control py-1 hover:text-[#9E435E] transition">Tài khoản của tôi</button>
+        </div>
       </div>
 
-      <div class="flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-[#514B5C]">
-        <a href="#studio" class="du-touch-control py-1 hover:text-[#9E435E] transition">Tủ đồ của tôi</a>
-        <a href="#suggestions" class="du-touch-control py-1 hover:text-[#9E435E] transition">Outfit dành cho bạn</a>
-        <a href="#market" class="du-touch-control py-1 hover:text-[#9E435E] transition">Chợ đồ DressUp</a>
-        <a href="#about" class="du-touch-control py-1 hover:text-[#9E435E] transition">Hướng dẫn</a>
-        <a href="#community" class="du-touch-control py-1 hover:text-[#9E435E] transition">Đánh giá & Hoạt động</a>
-        <a href="#contact" class="du-touch-control py-1 hover:text-[#9E435E] transition">Liên hệ</a>
-        <button onclick="DressUpApp.openAccountOrAuth()" class="du-touch-control py-1 hover:text-[#9E435E] transition">Tài khoản của tôi</button>
+      <div class="pt-5 border-t border-[#E9E4EE]/80 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-[#514B5C]">
+        <a href="tel:0868354469" class="du-glass-well rounded-xl px-3.5 py-2.5 flex items-center gap-2 hover:border-[#EFA8B8] transition">
+          <i data-lucide="phone" class="w-4 h-4 text-[#9E435E] shrink-0"></i>
+          <span><strong>SĐT:</strong> <span class="tabular-nums">0868354469</span></span>
+        </a>
+        <a href="mailto:dressup.service.vn@gmail.com" class="du-glass-well rounded-xl px-3.5 py-2.5 flex items-center gap-2 hover:border-[#C7B8E5] transition min-w-0">
+          <i data-lucide="mail" class="w-4 h-4 text-[#6D5698] shrink-0"></i>
+          <span class="truncate"><strong>Email:</strong> dressup.service.vn@gmail.com</span>
+        </a>
+        <div class="du-glass-well rounded-xl px-3.5 py-2.5 flex items-center gap-2">
+          <i data-lucide="map-pin" class="w-4 h-4 text-[#2C5E4F] shrink-0"></i>
+          <span><strong>Địa chỉ:</strong> Số 2, đường Phạm Văn Đồng, phường Cầu Giấy, Hà Nội</span>
+        </div>
       </div>
     </div>
   </footer>
@@ -1093,8 +1078,12 @@
           </div>
         </div>
         <div>
-          <label class="block text-xs font-bold text-[#514B5C] mb-1">Mô tả chi tiết & Liên hệ</label>
-          <textarea id="mkt-desc-input" rows="2" placeholder="Size, số đo, tình trạng & tài khoản liên hệ..." class="w-full px-3.5 py-2 rounded-xl border border-[#E9E4EE] text-sm"></textarea>
+          <label class="block text-xs font-bold text-[#514B5C] mb-1">Số điện thoại liên hệ (10 số) *</label>
+          <input id="mkt-phone-input" type="tel" pattern="^0[2389][0-9]{8}$" placeholder="VD: 0912345678" class="w-full px-3.5 py-2 rounded-xl border border-[#E9E4EE] text-sm tabular-nums" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#514B5C] mb-1">Mô tả chi tiết</label>
+          <textarea id="mkt-desc-input" rows="2" placeholder="Size, số đo, tình trạng món đồ..." class="w-full px-3.5 py-2 rounded-xl border border-[#E9E4EE] text-sm"></textarea>
         </div>
         <div class="pt-2 flex justify-end gap-2.5">
           <button type="button" onclick="DressUpApp.closeModal('market-post-modal')" class="du-btn-secondary px-4 py-2.5">Hủy</button>
@@ -1141,12 +1130,45 @@
     </div>
   </div>
 
+  <!-- ========================================================= -->
+  <!-- FLOATING MARKET CHAT BOX (Direct Seller Chat)             -->
+  <!-- ========================================================= -->
+  <div id="market-chat-box" role="dialog" aria-label="Nhắn tin với người đăng bài" class="hidden fixed bottom-4 right-4 left-4 sm:left-auto sm:w-[370px] z-50 du-glass-modal rounded-3xl overflow-hidden flex flex-col max-h-[78vh]">
+    <div class="px-4 py-3 bg-[#514B5C] text-[#FFF9F5] flex items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <img id="mkt-chat-thumb" src="./assets/dressup/market/mkt-01.jpg" alt="" class="w-10 h-10 rounded-xl object-cover border border-white/25 shrink-0" />
+        <div class="min-w-0">
+          <div id="mkt-chat-title" class="font-display text-xs font-bold truncate">Trao đổi sản phẩm</div>
+          <div id="mkt-chat-phone" class="text-[11px] text-[#E9E4EE] tabular-nums">SĐT: 0912345678</div>
+        </div>
+      </div>
+      <button type="button" onclick="DressUpApp.closeMarketChat()" aria-label="Đóng chat" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-[#FFF9F5] shrink-0 transition">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <div id="mkt-chat-messages" class="flex-1 overflow-y-auto p-3.5 space-y-2.5 bg-[#FFF9F5]/60 min-h-[220px] max-h-[320px]"></div>
+
+    <div class="px-3 pt-2 pb-1 flex flex-wrap gap-1.5 border-t border-white/75 bg-white/60">
+      <button type="button" onclick="DressUpApp.sendQuickMarketChat('Món này còn không ạ?')" class="du-glass-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold text-[#514B5C] hover:border-[#EFA8B8] transition">Món này còn không?</button>
+      <button type="button" onclick="DressUpApp.sendQuickMarketChat('Mình muốn xem thêm số đo và hẹn lấy trực tiếp nhé')" class="du-glass-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold text-[#514B5C] hover:border-[#EFA8B8] transition">Hẹn lấy trực tiếp</button>
+    </div>
+
+    <form onsubmit="DressUpApp.submitMarketChat(event)" class="p-3 bg-white/80 border-t border-white/85 flex items-center gap-2">
+      <input id="mkt-chat-input" type="text" required placeholder="Nhập tin nhắn cho người bán..." class="du-glass-well flex-1 px-3.5 py-2 rounded-xl text-xs sm:text-sm text-[#514B5C] focus:border-[#EFA8B8] focus:outline-none" />
+      <button type="submit" class="du-btn-primary px-4 py-2 text-xs inline-flex items-center gap-1 shrink-0">
+        <i data-lucide="send" class="w-3.5 h-3.5"></i>
+        Gửi
+      </button>
+    </form>
+  </div>
+
   <!-- TOAST NOTIFICATION CONTAINER -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
 
   <!-- Core Scripts -->
   <script src="./js/dressup_data.js"></script>
   <script src="./js/dressup_engine.js"></script>
-  <script src="./js/dressup_app.js?v=6"></script>
+  <script src="./js/dressup_app.js?v=7"></script>
 </body>
 </html>

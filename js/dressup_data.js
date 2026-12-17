@@ -59,9 +59,9 @@ window.DRESSUP_DATA = {
     }
   ],
   "contacts": {
-    "phone": "0386 290 526",
-    "email": "lienhe@dressup.vn",
-    "address": "144 Xuân Thủy, Cầu Giấy, Hà Nội",
+    "phone": "0868354469",
+    "email": "dressup.service.vn@gmail.com",
+    "address": "Số 2, đường Phạm Văn Đồng, phường Cầu Giấy, Hà Nội",
     "hours": "Thứ 2 - Thứ 7 (08:30 - 20:00)"
   },
   "features": [
@@ -1998,7 +1998,7 @@ window.DRESSUP_DATA = {
         "Giá mua ban đầu 180k, pass 55k"
       ],
       "description": "Mình pass chiếc hoodie này do mua về mặc được mấy lần thì thấy hơi rộng. Áo vẫn ổn, mặc mùa đông đi học rất tiện. Bạn nào cần thì lấy giúp mình nha.",
-      "contact": "@linh.demo01",
+      "contact": "0912345678",
       "image": "./assets/dressup/market/mkt-01.jpg"
     },
     {
@@ -2020,7 +2020,7 @@ window.DRESSUP_DATA = {
         "Có thể qua thử gần Nghĩa Tân"
       ],
       "description": "Pass quần jean xanh này ạ. Mình mua online nhưng mặc hơi dài, đã sửa gấu một chút rồi mà vẫn không hợp. Quần không có lỗi gì lớn đâu ạ.",
-      "contact": "@nam.demo02",
+      "contact": "0865432109",
       "image": "./assets/dressup/market/mkt-02.jpg"
     },
     {
@@ -2042,7 +2042,7 @@ window.DRESSUP_DATA = {
         "Phù hợp đi chơi, dạo phố"
       ],
       "description": "Dọn tủ thấy chiếc váy này nên mình pass lại luôn. Váy mặc lên khá xinh nhưng mình ít đi chơi nên không dùng đến nữa. Không phải hàng mới nha, mình ghi rõ tình trạng luôn.",
-      "contact": "@thu.demo03",
+      "contact": "0378123456",
       "image": "./assets/dressup/market/mkt-03.jpg"
     },
     {
@@ -2064,7 +2064,7 @@ window.DRESSUP_DATA = {
         "Mặc đi học hoặc đi mưa phùn nhẹ"
       ],
       "description": "Pass áo khoác gió vì mình mới mua áo khác rồi. Áo mặc đi học hoặc đi mưa phùn nhẹ đều được, có mũ tháo được. Bạn nào cần áo khoác basic thì tham khảo nha.",
-      "contact": "@huy.demo04",
+      "contact": "0243856712",
       "image": "./assets/dressup/market/mkt-04.jpg"
     },
     {
@@ -2086,7 +2086,7 @@ window.DRESSUP_DATA = {
         "Yêu cầu độ mới từ 85%"
       ],
       "description": "Có bạn nào muốn đổi đồ không ạ? Mình có cardigan be này mặc ít, muốn đổi lấy sơ mi trắng hoặc xanh nhạt để đi học. Không cần đồ đắt tiền, chỉ cần sạch và không lỗi là được.",
-      "contact": "@mai.demo05",
+      "contact": "0984512390",
       "image": "./assets/dressup/market/mkt-05.jpg"
     },
     {
@@ -2108,7 +2108,7 @@ window.DRESSUP_DATA = {
         "Có thể đổi ngang giá"
       ],
       "description": "Mình muốn đổi chiếc sơ mi caro này lấy áo thun basic form rộng. Mặc đi học cũng ổn mà giờ mình ít mặc quá. Có thể đổi ngang giá, không cần bù tiền nếu đồ tương đương nha.",
-      "contact": "@quang.demo06",
+      "contact": "0839104572",
       "image": "./assets/dressup/market/mkt-06.jpg"
     },
     {
@@ -2129,7 +2129,7 @@ window.DRESSUP_DATA = {
         "Muốn đổi hoodie size M/L, không rách"
       ],
       "description": "Mình có áo khoác jean xanh muốn đổi lấy hoodie vì mùa đông mặc hoodie tiện hơn. Áo vẫn dùng tốt, form hơi rộng. Ai có đồ muốn đổi cứ gửi ảnh mình xem nhé.",
-      "contact": "@tuan.demo07",
+      "contact": "0356789123",
       "image": "./assets/dressup/market/mkt-07.jpg"
     },
     {
@@ -2150,7 +2150,7 @@ window.DRESSUP_DATA = {
         "Miễn phí 0đ - ưu tiên qua lấy trực tiếp"
       ],
       "description": "Mình tặng lại áo phông trắng này cho bạn nào cần nha. Áo không còn mới lắm nhưng mặc ở nhà hoặc mặc bên trong áo khoác vẫn ổn. Mình dọn tủ nên muốn cho luôn.",
-      "contact": "@anh.demo08",
+      "contact": "0904827165",
       "image": "./assets/dressup/market/mkt-08.jpg"
     },
     {
@@ -2171,7 +2171,7 @@ window.DRESSUP_DATA = {
         "Miễn phí 0đ - lấy buổi chiều tại Xuân Thủy"
       ],
       "description": "Có bạn nào cần sweater không ạ? Mình tặng lại vì mặc hơi chật rồi. Áo còn mặc được bình thường, chỉ có phần tay hơi xù do giặt nhiều.",
-      "contact": "@linh.demo09",
+      "contact": "0889234517",
       "image": "./assets/dressup/market/mkt-09.jpg"
     },
     {
@@ -2192,7 +2192,7 @@ window.DRESSUP_DATA = {
         "Miễn phí 0đ - ưu tiên sinh viên qua lấy trực tiếp"
       ],
       "description": "Tặng chân váy đen này cho bạn nào mặc vừa nhé. Mình mua từ năm ngoái mà giờ không còn hợp phong cách nữa. Bạn nào thực sự cần thì nhắn mình nha.",
-      "contact": "@ngoc.demo10",
+      "contact": "0397456128",
       "image": "./assets/dressup/market/mkt-10.jpg"
     }
   ]
