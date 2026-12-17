@@ -13,7 +13,8 @@ window.DressUpApp = (function () {
     MANNEQUIN_PREFS: "dressup_mannequin_prefs_v1",
     REVIEWS: "dressup_customer_reviews_v1",
     ACTIVITIES: "dressup_activity_regs_v1",
-    MARKET_CHATS: "dressup_market_chats_v1"
+    MARKET_CHATS: "dressup_market_chats_v1",
+    ANON_FEEDBACK: "dressup_anon_feedback_v1"
   };
 
   function escapeHTML(str) {
@@ -1888,6 +1889,115 @@ window.DressUpApp = (function () {
     showToast(`Đăng ký thành công "${eventTitle}"! DressUp sẽ liên hệ xác nhận qua ${phone}.`, "success");
   }
 
+  const POLICIES = {
+    privacy: {
+      title: "Chính sách bảo mật thông tin",
+      updated: "Cập nhật lần cuối: 12/2026",
+      sections: [
+        "1. Phạm vi thu thập: DressUp chỉ lưu thông tin bạn chủ động nhập (tên hiển thị, email đăng nhập mô phỏng, hình ảnh món đồ tải lên tủ đồ, bài đăng Chợ đồ và đăng ký hoạt động).",
+        "2. Lưu trữ cục bộ an toàn: Toàn bộ dữ liệu cá nhân được lưu trực tiếp trên trình duyệt của bạn (localStorage), không gửi ra máy chủ bên ngoài hay bán cho bên thứ ba.",
+        "3. Quyền kiểm soát dữ liệu: Bạn có thể xóa từng món đồ, bài đăng, outfit đã lưu hoặc xóa dữ liệu trình duyệt bất kỳ lúc nào. Mọi yêu cầu hỗ trợ xin liên hệ dressup.service.vn@gmail.com."
+      ]
+    },
+    terms: {
+      title: "Điều khoản sử dụng nền tảng",
+      updated: "Cập nhật lần cuối: 12/2026",
+      sections: [
+        "1. Mục đích sử dụng: DressUp là nền tảng hỗ trợ quản lý tủ đồ điện tử, phối đồ 6 lớp, gợi ý outfit và kết nối trao đổi quần áo phi lợi nhuận cho học sinh, sinh viên.",
+        "2. Trách nhiệm người dùng: Người dùng cam kết chỉ đăng tải hình ảnh trang phục phù hợp thuần phong mỹ tục, tự chịu trách nhiệm về tính trung thực của thông tin món đồ khi giao dịch trên Chợ đồ.",
+        "3. Bản quyền nội dung: Giao diện, dữ liệu Lookbook mẫu và hệ thống luật phối đồ thuộc quyền quản lý của dự án DressUp."
+      ]
+    },
+    data: {
+      title: "Chính sách bảo vệ dữ liệu cá nhân",
+      updated: "Cập nhật lần cuối: 12/2026",
+      sections: [
+        "1. Nguyên tắc bảo vệ: DressUp tôn trọng quyền riêng tư và xử lý dữ liệu theo nguyên tắc tối thiểu hóa - chỉ giữ những trường thật sự cần thiết cho tính năng bạn sử dụng.",
+        "2. Bảo vệ số điện thoại trên Chợ đồ: Số điện thoại liên hệ chỉ dùng để người mua/đổi đồ kết nối trực tiếp qua điện thoại hoặc hộp chat tích hợp khi giao dịch.",
+        "3. Liên hệ xử lý khiếu nại dữ liệu: Hotline 0868354469 hoặc email dressup.service.vn@gmail.com (Số 2, đường Phạm Văn Đồng, phường Cầu Giấy, Hà Nội)."
+      ]
+    },
+    market: {
+      title: "Quy tắc giao dịch Chợ đồ DressUp",
+      updated: "Cập nhật lần cuối: 12/2026",
+      sections: [
+        "1. Minh bạch tình trạng: Tin đăng thanh lý, trao đổi hoặc tặng 0đ cần mô tả đúng độ mới (%), kích cỡ và lỗi nhỏ (nếu có) như xù lông, bạc màu hoặc sứt chỉ.",
+        "2. An toàn giao dịch: Khuyến khích kiểm tra đồ trực tiếp tại các điểm công cộng, khuôn viên trường học khu vực Cầu Giấy, Đống Đa, Hai Bà Trưng... trước khi thanh toán hoặc đổi đồ.",
+        "3. Nghiêm cấm: Không đăng hàng giả, hàng vi phạm pháp luật, không đặt cọc trước qua link lạ và không spam tin nhắn làm phiền người đăng."
+      ]
+    },
+    community: {
+      title: "Quy định cộng đồng & Nội dung",
+      updated: "Cập nhật lần cuối: 12/2026",
+      sections: [
+        "1. Giao tiếp văn minh: Khi đánh giá trải nghiệm, tham gia workshop hoặc nhắn tin trao đổi trên Chợ đồ, người dùng giữ thái độ tôn trọng, lịch sự.",
+        "2. Nội dung phù hợp: Không sử dụng ngôn từ công kích, kỳ thị, quảng cáo trái phép hoặc đăng ảnh không liên quan đến thời trang và trang phục.",
+        "3. Báo cáo vi phạm: Nếu phát hiện nội dung hoặc tin đăng thiếu trung thực, vui lòng gửi phản hồi qua nút Góp ý ẩn danh hoặc gọi 0868354469."
+      ]
+    },
+    cookie: {
+      title: "Chính sách Cookie & Lưu trữ cục bộ",
+      updated: "Cập nhật lần cuối: 12/2026",
+      sections: [
+        "1. Công nghệ lưu trữ: DressUp sử dụng localStorage của trình duyệt để ghi nhớ món đồ bạn tự tải lên, các set outfit yêu thích, lịch sử chat Chợ đồ và lựa chọn hình nộm.",
+        "2. Không theo dõi quảng cáo: Nền tảng không cài cookie theo dõi hành vi bên thứ ba để chạy quảng cáo bám đuổi.",
+        "3. Xóa bộ nhớ: Bạn có thể xóa toàn bộ dữ liệu localStorage bất cứ lúc nào trong phần Cài đặt trình duyệt."
+      ]
+    },
+    disclaimer: {
+      title: "Miễn trừ trách nhiệm liên kết sàn",
+      updated: "Cập nhật lần cuối: 12/2026",
+      sections: [
+        "1. Gợi ý mua sắm bù đắp: Các sản phẩm gợi ý trong mục Shop hoặc Gợi ý đồ dẫn tới trang bên thứ ba (Shopee, TikTok Shop, Lazada) chỉ mang tính tham khảo giúp hoàn thiện tủ đồ.",
+        "2. Thay đổi giá & tồn kho: Giá bán, khuyến mãi và tình trạng còn hàng do nhà bán trên sàn thương mại điện tử quyết định tại thời điểm bạn truy cập.",
+        "3. Giao dịch độc lập: DressUp không thu phí trung gian và không chịu trách nhiệm trực tiếp cho giao dịch thanh toán trên sàn bên thứ ba hoặc thỏa thuận tự nguyện tại Chợ đồ."
+      ]
+    }
+  };
+
+  function openPolicyModal(key) {
+    const p = POLICIES[key] || POLICIES.privacy;
+    const titleEl = document.getElementById("policy-modal-title");
+    const updEl = document.getElementById("policy-modal-updated");
+    const bodyEl = document.getElementById("policy-modal-body");
+    if (titleEl) titleEl.textContent = p.title;
+    if (updEl) updEl.textContent = p.updated;
+    if (bodyEl) {
+      bodyEl.innerHTML = p.sections.map(s => `<p>${escapeHTML(s)}</p>`).join("");
+    }
+    document.getElementById("policy-modal")?.classList.remove("hidden");
+    if (window.lucide) window.lucide.createIcons();
+  }
+
+  function openFeedbackModal() {
+    const msgEl = document.getElementById("fb-message-input");
+    if (msgEl) msgEl.value = "";
+    document.getElementById("feedback-modal")?.classList.remove("hidden");
+    if (window.lucide) window.lucide.createIcons();
+    setTimeout(() => msgEl?.focus(), 60);
+  }
+
+  function submitAnonymousFeedback(e) {
+    e.preventDefault();
+    const topic = document.getElementById("fb-topic-input")?.value || "Góp ý chung";
+    const msg = document.getElementById("fb-message-input")?.value.trim();
+    if (!msg) {
+      showToast(D.copy.error.missingInfo, "error");
+      return;
+    }
+    const list = loadJSON(STORAGE_KEYS.ANON_FEEDBACK, []);
+    list.unshift({
+      id: `FB_${Date.now()}`,
+      topic,
+      msg,
+      createdAt: new Date().toLocaleString("vi-VN")
+    });
+    saveJSON(STORAGE_KEYS.ANON_FEEDBACK, list);
+    e.target.reset();
+    closeModal("feedback-modal");
+    showToast("Đã gửi góp ý ẩn danh thành công. Cảm ơn bạn đã đồng hành cùng DressUp!", "success");
+  }
+
   function closeModal(id) {
     document.getElementById(id)?.classList.add("hidden");
   }
@@ -1895,6 +2005,8 @@ window.DressUpApp = (function () {
   function closeTopmostModal() {
     const order = [
       "confirm-modal",
+      "feedback-modal",
+      "policy-modal",
       "missing-shop-modal",
       "market-detail-modal",
       "market-post-modal",
@@ -2137,6 +2249,9 @@ window.DressUpApp = (function () {
     scrollToMannequin,
     toggleReviewForm,
     submitCustomerReview,
-    submitActivityRegistration
+    submitActivityRegistration,
+    openPolicyModal,
+    openFeedbackModal,
+    submitAnonymousFeedback
   };
 })();
