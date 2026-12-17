@@ -29,7 +29,7 @@
     };
   </script>
   <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="./css/dressup.css?v=7" />
+  <link rel="stylesheet" href="./css/dressup.css?v=8" />
 </head>
 <body class="bg-[#FFF9F5] text-[#514B5C] antialiased min-h-screen flex flex-col">
 
@@ -52,7 +52,6 @@
         <a href="#about" data-nav-section="about" class="du-nav-link px-2 xl:px-3 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">Hướng dẫn</a>
         <a href="#community" data-nav-section="community" class="du-nav-link px-2 xl:px-3 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">Cộng đồng</a>
         <a href="#about-us" data-nav-section="about-us" class="du-nav-link px-2 xl:px-3 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">About us</a>
-        <a href="#contact" data-nav-section="contact" class="du-nav-link px-2 xl:px-3 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">Liên hệ</a>
       </nav>
 
       <!-- Right: Quick Search + Account/Sign In -->
@@ -81,7 +80,6 @@
       <a href="#about" onclick="DressUpApp.toggleMobileMenu(false)" class="du-touch-control w-full justify-start px-3 py-2.5 rounded-xl hover:bg-[#FFF9F5]">Bắt đầu với DressUp</a>
       <a href="#community" onclick="DressUpApp.toggleMobileMenu(false)" class="du-touch-control w-full justify-start px-3 py-2.5 rounded-xl hover:bg-[#FFF9F5]">Đánh giá & Hoạt động</a>
       <a href="#about-us" onclick="DressUpApp.toggleMobileMenu(false)" class="du-touch-control w-full justify-start px-3 py-2.5 rounded-xl hover:bg-[#FFF9F5]">About us</a>
-      <a href="#contact" onclick="DressUpApp.toggleMobileMenu(false)" class="du-touch-control w-full justify-start px-3 py-2.5 rounded-xl hover:bg-[#FFF9F5]">Thông tin liên hệ</a>
     </div>
   </header>
 
@@ -695,66 +693,12 @@
       </div>
     </section>
 
-    <!-- ========================================================= -->
-    <!-- 7. CONTACT INFORMATION SECTION (#contact)                 -->
-    <!-- ========================================================= -->
-    <section id="contact" data-page-section="true" class="hidden py-10 lg:py-14">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-        <div class="max-w-2xl mb-8">
-          <p class="text-xs font-display font-bold uppercase tracking-[0.12em] text-[#6D5698]">Kết nối trực tiếp</p>
-          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#514B5C] mt-1">Thông tin liên hệ DressUp</h2>
-          <p class="text-sm text-[#686175] mt-1">Liên hệ đội ngũ DressUp qua điện thoại, email, điểm trao đổi đồ tại Hà Nội hoặc các kênh mạng xã hội.</p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-          <a href="tel:0868354469" class="du-card du-card-interactive p-5 space-y-2.5 block">
-            <div class="du-glass-pill w-10 h-10 rounded-xl bg-[#EFA8B8]/35 text-[#3E3847] flex items-center justify-center">
-              <i data-lucide="phone" class="w-5 h-5"></i>
-            </div>
-            <div class="text-xs font-bold uppercase tracking-[0.08em] text-[#686175]">Điện thoại / Hotline</div>
-            <div class="font-display text-base font-extrabold text-[#514B5C] tabular-nums">0868354469</div>
-            <p class="text-xs text-[#686175]">Thứ 2 - Thứ 7 (08:30 - 20:00)</p>
-          </a>
-
-          <a href="mailto:dressup.service.vn@gmail.com" class="du-card du-card-interactive p-5 space-y-2.5 block">
-            <div class="du-glass-pill w-10 h-10 rounded-xl bg-[#C7B8E5]/40 text-[#3E3847] flex items-center justify-center">
-              <i data-lucide="mail" class="w-5 h-5"></i>
-            </div>
-            <div class="text-xs font-bold uppercase tracking-[0.08em] text-[#686175]">Email hỗ trợ</div>
-            <div class="font-display text-sm sm:text-base font-extrabold text-[#514B5C] break-all">dressup.service.vn@gmail.com</div>
-            <p class="text-xs text-[#686175]">Giải đáp sử dụng & hợp tác CLB sinh viên</p>
-          </a>
-
-          <div class="du-card du-card-interactive p-5 space-y-2.5">
-            <div class="du-glass-pill w-10 h-10 rounded-xl bg-[#B9DDCE]/50 text-[#2C5E4F] flex items-center justify-center">
-              <i data-lucide="map-pin" class="w-5 h-5"></i>
-            </div>
-            <div class="text-xs font-bold uppercase tracking-[0.08em] text-[#686175]">Địa chỉ</div>
-            <div class="font-display text-sm sm:text-base font-extrabold text-[#514B5C]">Số 2, đường Phạm Văn Đồng, phường Cầu Giấy, Hà Nội</div>
-            <p class="text-xs text-[#686175]">Điểm nhận & trao đổi đồ cuối tuần</p>
-          </div>
-
-          <div class="du-card du-card-interactive p-5 space-y-2.5">
-            <div class="du-glass-pill w-10 h-10 rounded-xl bg-[#EFA8B8]/35 text-[#3E3847] flex items-center justify-center">
-              <i data-lucide="message-circle" class="w-5 h-5"></i>
-            </div>
-            <div class="text-xs font-bold uppercase tracking-[0.08em] text-[#686175]">Mạng xã hội</div>
-            <div class="font-display text-sm font-extrabold text-[#514B5C] space-y-0.5">
-              <div>Facebook: fb.com/dressup.hanoi</div>
-              <div>Instagram / TikTok: @dressup.vn</div>
-            </div>
-            <p class="text-xs text-[#686175]">Cập nhật Lookbook & lịch Swap Day mới nhất</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
   </main>
 
   <!-- ========================================================= -->
-  <!-- FOOTER (Frosted 3D Glass Footer + Official Logo + Contact)-->
+  <!-- FOOTER (Frosted 3D Glass Footer + Logo + Full Contact)    -->
   <!-- ========================================================= -->
-  <footer class="bg-[#FFF9F5]/75 backdrop-blur-xl text-[#514B5C] border-t border-white/85 py-10">
+  <footer id="footer-contact" class="bg-[#FFF9F5]/75 backdrop-blur-xl text-[#514B5C] border-t border-white/85 py-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-6">
       <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div class="flex flex-col gap-2">
@@ -771,23 +715,55 @@
           <a href="#about" class="du-touch-control py-1 hover:text-[#9E435E] transition">Hướng dẫn</a>
           <a href="#community" class="du-touch-control py-1 hover:text-[#9E435E] transition">Cộng đồng</a>
           <a href="#about-us" class="du-touch-control py-1 hover:text-[#9E435E] transition">About us</a>
-          <a href="#contact" class="du-touch-control py-1 hover:text-[#9E435E] transition">Liên hệ</a>
           <button onclick="DressUpApp.openAccountOrAuth()" class="du-touch-control py-1 hover:text-[#9E435E] transition">Tài khoản của tôi</button>
         </div>
       </div>
 
-      <div class="pt-5 border-t border-[#E9E4EE]/80 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-[#514B5C]">
-        <a href="tel:0868354469" class="du-glass-well rounded-xl px-3.5 py-2.5 flex items-center gap-2 hover:border-[#EFA8B8] transition">
-          <i data-lucide="phone" class="w-4 h-4 text-[#9E435E] shrink-0"></i>
-          <span><strong>SĐT:</strong> <span class="tabular-nums">0868354469</span></span>
-        </a>
-        <a href="mailto:dressup.service.vn@gmail.com" class="du-glass-well rounded-xl px-3.5 py-2.5 flex items-center gap-2 hover:border-[#C7B8E5] transition min-w-0">
-          <i data-lucide="mail" class="w-4 h-4 text-[#6D5698] shrink-0"></i>
-          <span class="truncate"><strong>Email:</strong> dressup.service.vn@gmail.com</span>
-        </a>
-        <div class="du-glass-well rounded-xl px-3.5 py-2.5 flex items-center gap-2">
-          <i data-lucide="map-pin" class="w-4 h-4 text-[#2C5E4F] shrink-0"></i>
-          <span><strong>Địa chỉ:</strong> Số 2, đường Phạm Văn Đồng, phường Cầu Giấy, Hà Nội</span>
+      <div class="pt-5 border-t border-[#E9E4EE]/80 space-y-3">
+        <div class="text-xs font-display font-bold uppercase tracking-[0.1em] text-[#686175]">Thông tin liên hệ DressUp</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs text-[#514B5C]">
+          <a href="tel:0868354469" class="du-glass-well rounded-2xl p-3.5 flex items-start gap-2.5 hover:border-[#EFA8B8] transition">
+            <div class="du-glass-pill w-8 h-8 rounded-lg bg-[#EFA8B8]/35 text-[#3E3847] flex items-center justify-center shrink-0">
+              <i data-lucide="phone" class="w-4 h-4"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="text-[11px] font-bold uppercase tracking-[0.06em] text-[#686175]">Điện thoại / Hotline</div>
+              <div class="font-display text-sm font-extrabold text-[#514B5C] tabular-nums mt-0.5">0868354469</div>
+              <div class="text-[11px] text-[#686175] mt-0.5">Thứ 2 - Thứ 7 (08:30 - 20:00)</div>
+            </div>
+          </a>
+
+          <a href="mailto:dressup.service.vn@gmail.com" class="du-glass-well rounded-2xl p-3.5 flex items-start gap-2.5 hover:border-[#C7B8E5] transition min-w-0">
+            <div class="du-glass-pill w-8 h-8 rounded-lg bg-[#C7B8E5]/40 text-[#3E3847] flex items-center justify-center shrink-0">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="text-[11px] font-bold uppercase tracking-[0.06em] text-[#686175]">Email hỗ trợ</div>
+              <div class="font-display text-xs font-extrabold text-[#514B5C] break-words mt-0.5">dressup.service.vn@gmail.com</div>
+              <div class="text-[11px] text-[#686175] mt-0.5">Giải đáp & hợp tác CLB sinh viên</div>
+            </div>
+          </a>
+
+          <div class="du-glass-well rounded-2xl p-3.5 flex items-start gap-2.5">
+            <div class="du-glass-pill w-8 h-8 rounded-lg bg-[#B9DDCE]/50 text-[#2C5E4F] flex items-center justify-center shrink-0">
+              <i data-lucide="map-pin" class="w-4 h-4"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="text-[11px] font-bold uppercase tracking-[0.06em] text-[#686175]">Địa chỉ</div>
+              <div class="font-display text-xs sm:text-sm font-extrabold text-[#514B5C] mt-0.5">Số 2, đường Phạm Văn Đồng, phường Cầu Giấy, Hà Nội</div>
+            </div>
+          </div>
+
+          <div class="du-glass-well rounded-2xl p-3.5 flex items-start gap-2.5">
+            <div class="du-glass-pill w-8 h-8 rounded-lg bg-[#EFA8B8]/35 text-[#3E3847] flex items-center justify-center shrink-0">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="text-[11px] font-bold uppercase tracking-[0.06em] text-[#686175]">Mạng xã hội</div>
+              <div class="font-display text-xs font-extrabold text-[#514B5C] mt-0.5">Facebook: fb.com/dressup.hanoi</div>
+              <div class="text-[11px] text-[#686175] mt-0.5">Instagram / TikTok: @dressup.vn</div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -1169,6 +1145,6 @@
   <!-- Core Scripts -->
   <script src="./js/dressup_data.js"></script>
   <script src="./js/dressup_engine.js"></script>
-  <script src="./js/dressup_app.js?v=7"></script>
+  <script src="./js/dressup_app.js?v=8"></script>
 </body>
 </html>

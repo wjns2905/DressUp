@@ -36,7 +36,7 @@ window.DressUpApp = (function () {
     { key: "Phụ kiện", label: "Phụ kiện", full: "Phụ kiện", icon: "shopping-bag" }
   ];
 
-  const PAGE_IDS = ["home", "studio", "suggestions", "market", "about", "community", "about-us", "contact"];
+  const PAGE_IDS = ["home", "studio", "suggestions", "market", "about", "community", "about-us"];
 
   // App State
   const state = {
