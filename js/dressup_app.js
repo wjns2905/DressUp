@@ -1798,7 +1798,6 @@ window.DressUpApp = (function () {
 
     document.getElementById("auth-name-wrap")?.classList.toggle("hidden", !isUp);
     document.getElementById("auth-confirm-wrap")?.classList.toggle("hidden", !isUp);
-    document.getElementById("auth-tester-card")?.classList.toggle("hidden", isUp);
     document.getElementById("auth-forgot-btn")?.classList.toggle("hidden", isUp);
 
     const nameEl = document.getElementById("auth-name-input");
@@ -1890,11 +1889,11 @@ window.DressUpApp = (function () {
       const pool = [TESTER_ACCOUNT, ...accounts];
       const matched = pool.find(a => a.email.toLowerCase() === email);
       if (!matched) {
-        setAuthError("Tài khoản chưa được đăng ký. Hãy chuyển sang tab Đăng ký hoặc bấm Điền nhanh Tester.");
+        setAuthError("Tài khoản chưa được đăng ký. Hãy chuyển sang tab Đăng ký hoặc dùng tài khoản mặc định tester@dressup.vn.");
         return;
       }
       if (matched.password !== password) {
-        setAuthError("Mật khẩu chưa chính xác. Bạn có thể bấm Điền nhanh để dùng tài khoản Tester.");
+        setAuthError("Mật khẩu chưa chính xác. Vui lòng thử lại hoặc dùng tài khoản mặc định (tester@dressup.vn / 123456).");
         return;
       }
       state.user = { name: matched.name, email: matched.email, isTester: !!matched.isTester };
