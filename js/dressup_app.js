@@ -70,6 +70,8 @@ window.DressUpApp = (function () {
     sugIdx: 0,
     marketSort: "default",
     marketType: "all",
+    marketCategory: "all",
+    marketVisibleCount: 24,
     activeChatPostId: null,
     user: null,
     authMode: "signin",
@@ -1174,8 +1176,19 @@ window.DressUpApp = (function () {
   // =========================================================
   // 4. CHỢ ĐỒ DRESSUP (MARKETPLACE & EXCHANGE)
   // =========================================================
+  const MARKET_CAT_BTN_MAP = {
+    all: "mkt-cat-all",
+    "Áo": "mkt-cat-ao",
+    "Áo khoác": "mkt-cat-ao-khoac",
+    "Quần": "mkt-cat-quan",
+    "Váy": "mkt-cat-vay",
+    "Giày dép": "mkt-cat-giay-dep",
+    "Phụ kiện": "mkt-cat-phu-kien"
+  };
+
   function setMarketSort(sort) {
     state.marketSort = sort;
+    state.marketVisibleCount = 24;
     ["default", "location", "price", "condition"].forEach(s => {
       const btn = document.getElementById(`mkt-sort-${s}`);
       if (!btn) return;
@@ -1186,8 +1199,45 @@ window.DressUpApp = (function () {
     renderMarketplace();
   }
 
+  function setMarketCategory(cat) {
+    state.marketCategory = cat;
+    state.marketVisibleCount = 24;
+    Object.entries(MARKET_CAT_BTN_MAP).forEach(([key, btnId]) => {
+      const btn = document.getElementById(btnId);
+      if (!btn) return;
+      btn.className = key === cat
+        ? "px-2.5 py-1.5 rounded-xl bg-[#514B5C] text-[#FFF9F5] shadow-sm transition"
+        : "du-glass-well px-2.5 py-1.5 rounded-xl text-[#686175] hover:text-[#514B5C] transition";
+    });
+    renderMarketplace();
+  }
+
+  function onMarketSearchInput() {
+    state.marketVisibleCount = 24;
+    renderMarketplace();
+  }
+
+  function resetMarketFilters() {
+    const input = document.getElementById("market-search-input");
+    if (input) input.value = "";
+    state.marketSort = "default";
+    state.marketType = "all";
+    state.marketCategory = "all";
+    state.marketVisibleCount = 24;
+    setMarketSort("default");
+    setMarketType("all");
+    setMarketCategory("all");
+  }
+
+  function loadMoreMarketplace(showAll) {
+    const allCount = getFullMarketplace().length;
+    state.marketVisibleCount = showAll ? Math.max(allCount, state.marketVisibleCount + 200) : state.marketVisibleCount + 24;
+    renderMarketplace();
+  }
+
   function setMarketType(t) {
     state.marketType = t;
+    state.marketVisibleCount = 24;
     ["all", "thanh-ly", "trao-doi", "mien-phi"].forEach(k => {
       const btn = document.getElementById(`mkt-type-${k}`);
       if (!btn) return;
@@ -1214,6 +1264,7 @@ window.DressUpApp = (function () {
     const q = (document.getElementById("market-search-input")?.value || "").trim().toLowerCase();
     let list = allPosts.filter(item => {
       if (state.marketType !== "all" && item.type !== state.marketType) return false;
+      if (state.marketCategory !== "all" && item.category !== state.marketCategory) return false;
       if (q && !(item.title.toLowerCase().includes(q) || item.district.toLowerCase().includes(q) || item.category.toLowerCase().includes(q))) return false;
       return true;
     });
@@ -1226,12 +1277,27 @@ window.DressUpApp = (function () {
       list.sort((a, b) => b.conditionPercent - a.conditionPercent);
     }
 
+    const visibleList = list.slice(0, state.marketVisibleCount);
+    const countEl = document.getElementById("market-result-count");
+    if (countEl) {
+      countEl.textContent = list.length === allPosts.length
+        ? `Đang hiển thị ${visibleList.length} / ${allPosts.length} tin đăng`
+        : `Tìm thấy ${list.length} / ${allPosts.length} tin (đang hiện ${visibleList.length})`;
+    }
+    const resetBtn = document.getElementById("market-reset-btn");
+    if (resetBtn) {
+      const hasFilter = state.marketType !== "all" || state.marketCategory !== "all" || state.marketSort !== "default" || q.length > 0;
+      resetBtn.classList.toggle("hidden", !hasFilter);
+    }
+
+    const loadMoreWrap = document.getElementById("market-load-more-wrap");
     if (list.length === 0) {
       grid.innerHTML = `<div class="col-span-full du-card p-8 text-center text-sm text-[#686175]">${D.copy.empty.market}</div>`;
+      if (loadMoreWrap) loadMoreWrap.innerHTML = "";
       return;
     }
 
-    grid.innerHTML = list.map(post => {
+    grid.innerHTML = visibleList.map(post => {
       const badgeCls = post.type === "mien-phi"
         ? "bg-[#B9DDCE] text-[#2C5E4F] border border-[#96CAB4]"
         : post.type === "trao-doi"
@@ -1278,6 +1344,24 @@ window.DressUpApp = (function () {
         </article>
       `;
     }).join("");
+    if (loadMoreWrap) {
+      const remaining = list.length - visibleList.length;
+      if (remaining > 0) {
+        const nextBatch = Math.min(24, remaining);
+        loadMoreWrap.innerHTML = `
+          <button onclick="DressUpApp.loadMoreMarketplace(false)" class="du-btn-primary px-5 py-2.5 text-xs sm:text-sm inline-flex items-center gap-2">
+            Xem thêm ${nextBatch} tin (còn ${remaining})
+          </button>
+          <button onclick="DressUpApp.loadMoreMarketplace(true)" class="du-btn-secondary px-4 py-2.5 text-xs sm:text-sm">
+            Xem tất cả ${list.length} tin
+          </button>
+        `;
+      } else {
+        loadMoreWrap.innerHTML = list.length > 24
+          ? `<span class="text-xs text-[#686175]">Đã hiển thị đủ ${list.length} tin đăng phù hợp</span>`
+          : "";
+      }
+    }
     if (window.lucide) window.lucide.createIcons();
   }
 
@@ -2238,6 +2322,10 @@ window.DressUpApp = (function () {
     submitActivityRegistration,
     openPolicyModal,
     openFeedbackModal,
-    submitAnonymousFeedback
+    submitAnonymousFeedback,
+    setMarketCategory,
+    onMarketSearchInput,
+    resetMarketFilters,
+    loadMoreMarketplace
   };
 })();

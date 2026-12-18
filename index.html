@@ -29,7 +29,7 @@
     };
   </script>
   <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="./css/dressup.css?v=16" />
+  <link rel="stylesheet" href="./css/dressup.css?v=18" />
 </head>
 <body class="bg-[#FFF9F5] text-[#514B5C] antialiased min-h-screen flex flex-col">
 
@@ -465,7 +465,20 @@
               <label class="block text-xs font-display font-bold uppercase tracking-wider text-[#686175] mb-2">Tìm kiếm chợ đồ</label>
               <div class="relative">
                 <i data-lucide="search" class="w-4 h-4 text-[#686175] absolute left-3 top-1/2 -translate-y-1/2"></i>
-                <input id="market-search-input" type="text" placeholder="Tìm hoodie, quần jean, váy..." oninput="DressUpApp.renderMarketplace()" class="du-glass-well w-full pl-9 pr-3 py-2 rounded-xl text-xs text-[#514B5C] focus:border-[#EFA8B8] focus:outline-none" />
+                <input id="market-search-input" type="text" placeholder="Tìm hoodie, quần jean, váy..." oninput="DressUpApp.onMarketSearchInput()" class="du-glass-well w-full pl-9 pr-3 py-2 rounded-xl text-xs text-[#514B5C] focus:border-[#EFA8B8] focus:outline-none" />
+              </div>
+            </div>
+
+            <div>
+              <div class="text-xs font-display font-bold uppercase tracking-wider text-[#686175] mb-2.5">Danh mục món đồ</div>
+              <div class="flex flex-wrap gap-1.5 text-xs font-semibold">
+                <button id="mkt-cat-all" onclick="DressUpApp.setMarketCategory('all')" class="px-2.5 py-1.5 rounded-xl bg-[#514B5C] text-[#FFF9F5] shadow-sm transition">Tất cả</button>
+                <button id="mkt-cat-ao" onclick="DressUpApp.setMarketCategory('Áo')" class="du-glass-well px-2.5 py-1.5 rounded-xl text-[#686175] hover:text-[#514B5C] transition">Áo</button>
+                <button id="mkt-cat-ao-khoac" onclick="DressUpApp.setMarketCategory('Áo khoác')" class="du-glass-well px-2.5 py-1.5 rounded-xl text-[#686175] hover:text-[#514B5C] transition">Áo khoác</button>
+                <button id="mkt-cat-quan" onclick="DressUpApp.setMarketCategory('Quần')" class="du-glass-well px-2.5 py-1.5 rounded-xl text-[#686175] hover:text-[#514B5C] transition">Quần</button>
+                <button id="mkt-cat-vay" onclick="DressUpApp.setMarketCategory('Váy')" class="du-glass-well px-2.5 py-1.5 rounded-xl text-[#686175] hover:text-[#514B5C] transition">Váy</button>
+                <button id="mkt-cat-giay-dep" onclick="DressUpApp.setMarketCategory('Giày dép')" class="du-glass-well px-2.5 py-1.5 rounded-xl text-[#686175] hover:text-[#514B5C] transition">Giày dép</button>
+                <button id="mkt-cat-phu-kien" onclick="DressUpApp.setMarketCategory('Phụ kiện')" class="du-glass-well px-2.5 py-1.5 rounded-xl text-[#686175] hover:text-[#514B5C] transition">Phụ kiện</button>
               </div>
             </div>
 
@@ -492,7 +505,14 @@
 
           <!-- Right: Market Grid -->
           <div class="lg:col-span-9">
+            <div id="market-toolbar" class="mb-4 flex flex-wrap items-center justify-between gap-2 text-xs text-[#686175]">
+              <span id="market-result-count" class="font-semibold">Đang hiển thị tin đăng</span>
+              <button id="market-reset-btn" onclick="DressUpApp.resetMarketFilters()" class="hidden px-3 py-1 rounded-lg bg-white/75 border border-[#E9E4EE] text-[#514B5C] font-semibold hover:bg-white transition">
+                Đặt lại bộ lọc
+              </button>
+            </div>
             <div id="market-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5"></div>
+            <div id="market-load-more-wrap" class="mt-7 flex flex-wrap items-center justify-center gap-3"></div>
           </div>
         </div>
       </div>
@@ -1359,6 +1379,6 @@
   <!-- Core Scripts -->
   <script src="./js/dressup_data.js"></script>
   <script src="./js/dressup_engine.js"></script>
-  <script src="./js/dressup_app.js?v=16"></script>
+  <script src="./js/dressup_app.js?v=18"></script>
 </body>
 </html>
