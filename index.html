@@ -29,7 +29,7 @@
     };
   </script>
   <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="./css/dressup.css?v=15" />
+  <link rel="stylesheet" href="./css/dressup.css?v=16" />
 </head>
 <body class="bg-[#FFF9F5] text-[#514B5C] antialiased min-h-screen flex flex-col">
 
@@ -154,12 +154,104 @@
           </div>
         </div>
 
-        <!-- SECTION 2: WARDROBE WORKSPACE & MANNEQUIN STUDIO -->
-        <div id="studio-wardrobe" class="scroll-mt-24">
+        <!-- SECTION 2: OUTFIT SUGGESTIONS ENGINE -->
+        <div id="suggestions" class="scroll-mt-24">
+          <div class="max-w-3xl mb-8">
+            <p class="text-xs font-display font-bold uppercase tracking-[0.12em] text-[#2C5E4F]">Phần 2 - Động cơ phối đồ 4 bước - Quy tắc 10 màu</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#514B5C] mt-1">Outfit dành cho bạn</h2>
+            <p class="text-sm text-[#686175] mt-1.5">Hôm nay mặc gì nhỉ? Để DressUp gợi ý cho bạn nhé! Chọn thời tiết, dịp sử dụng và phong cách bên dưới để hệ thống lọc & ghép bộ đồ hài hòa nhất từ tủ đồ của bạn.</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Left: Tag Vibe Đồ Controls -->
+            <div class="lg:col-span-6 du-glass-panel p-5 sm:p-6 space-y-5">
+              <h3 class="font-display text-base font-bold text-[#514B5C] flex items-center gap-2">
+                <i data-lucide="sliders-horizontal" class="w-4 h-4 text-[#9E435E]"></i>
+                Tag vibe đồ & Hoàn cảnh thực tế
+              </h3>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#686175] mb-2">Giới tính</label>
+                <div class="flex flex-wrap gap-2" id="sug-gender-tags"></div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#686175] mb-2">Thời tiết / Mùa (Điều kiện ưu tiên 1)</label>
+                <div class="flex flex-wrap gap-2" id="sug-weather-tags"></div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#686175] mb-2">Dịp sử dụng (Điều kiện ưu tiên 2)</label>
+                <div class="flex flex-wrap gap-2" id="sug-occasion-tags"></div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#686175] mb-2">Chọn phong cách (Ma trận tương đồng)</label>
+                <div class="flex flex-wrap gap-2" id="sug-style-tags"></div>
+              </div>
+
+              <div class="du-glass-well rounded-2xl p-4 space-y-2">
+                <div class="text-xs font-bold text-[#514B5C]">Bộ lọc thông minh đang áp dụng:</div>
+                <p class="text-xs text-[#686175] leading-relaxed" id="sug-rule-explanation"></p>
+              </div>
+            </div>
+
+            <!-- Right: Live Suggested Outfit Mannequin -->
+            <div class="lg:col-span-6 space-y-4">
+              <div class="du-glass-panel p-5 sm:p-6">
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <div>
+                    <span class="text-[11px] font-display font-bold uppercase tracking-[0.1em] text-[#2C5E4F] tabular-nums" id="sug-index-label">Gợi ý 1 / 5</span>
+                    <h3 class="font-display text-lg font-bold text-[#514B5C] mt-0.5" id="sug-outfit-headline">Bộ phối gợi ý chuẩn</h3>
+                  </div>
+                  <button onclick="DressUpApp.cycleSuggestion()" class="du-btn-primary px-4 py-2 text-xs inline-flex items-center gap-1.5" title="Đổi gợi ý khác">
+                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                    Chọn lại gợi ý khác
+                  </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+                  <div class="sm:col-span-6">
+                    <div id="sug-mannequin-stage" class="mannequin-stage mannequin-hero-mini"></div>
+                  </div>
+                  <div class="sm:col-span-6 space-y-3">
+                    <div id="sug-outfit-breakdown" class="space-y-2"></div>
+                    <div id="sug-harmony-badges" class="space-y-1.5 pt-2 border-t border-[#E9E4EE]"></div>
+                    <div class="flex flex-col gap-2 pt-2">
+                      <button onclick="DressUpApp.applySuggestionToStudio()" class="du-btn-secondary w-full py-2.5 text-xs inline-flex items-center justify-center gap-1.5">
+                        <i data-lucide="edit-3" class="w-3.5 h-3.5 text-[#9E435E]"></i>
+                        Đổi món khác trong Thử đồ
+                      </button>
+                      <button onclick="DressUpApp.saveSuggestedOutfit()" class="du-btn-primary w-full py-2.5 text-xs inline-flex items-center justify-center gap-1.5">
+                        <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
+                        Lưu outfit yêu thích
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Auto Shopping Suggestions Box -->
+              <div id="sug-shopping-box" class="du-card p-5 space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <span class="text-[11px] font-display font-bold uppercase tracking-wider text-[#9E435E]">Gợi ý mua sắm bù đắp</span>
+                    <p class="text-xs text-[#686175] mt-0.5" id="sug-shopping-reason">Sản phẩm gợi ý đồng bộ màu sắc & phong cách giúp outfit hoàn hảo hơn.</p>
+                  </div>
+                  <a href="#studio-wardrobe" onclick="DressUpApp.switchWorkspaceTab('shop')" class="text-xs font-bold text-[#514B5C] hover:text-[#9E435E] shrink-0">Xem tất cả →</a>
+                </div>
+                <div id="sug-shopping-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 3: WARDROBE WORKSPACE & MANNEQUIN STUDIO -->
+        <div id="studio-wardrobe" class="scroll-mt-24 pt-12 lg:pt-14 border-t border-[#E9E4EE]/80">
           <!-- Section Header + Sub-nav Tabs (Items | Outfits | Shop) -->
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
             <div>
-              <p class="text-xs font-display font-bold uppercase tracking-[0.12em] text-[#6D5698]">Phần 2 - Không gian phối đồ tương tác</p>
+              <p class="text-xs font-display font-bold uppercase tracking-[0.12em] text-[#6D5698]">Phần 3 - Không gian phối đồ tương tác</p>
               <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#514B5C] mt-1" id="studio-main-heading">Tủ đồ của tôi</h2>
             </div>
 
@@ -177,265 +269,173 @@
             </div>
           </div>
 
-        <!-- SPLIT LAYOUT -->
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-start">
+          <!-- SPLIT LAYOUT -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-start">
 
-          <!-- LEFT PANEL -->
-          <div class="md:col-span-7 space-y-4">
+            <!-- LEFT PANEL -->
+            <div class="md:col-span-7 space-y-4">
 
-            <!-- TAB A: ITEMS (Tủ đồ của tôi) -->
-            <div id="workspace-panel-items" class="space-y-4">
-              <div class="flex flex-wrap items-center gap-1.5" id="wardrobe-category-pills">
-                <!-- Dynamically rendered icon pills -->
-              </div>
-
-              <!-- Search Bar + Filter + Shuffle Button -->
-              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-                <div class="relative flex-1">
-                  <i data-lucide="search" class="w-4 h-4 text-[#686175] absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                  <input id="wardrobe-search-input" type="text" placeholder="Tìm món đồ bạn đang muốn phối..." oninput="DressUpApp.handleWardrobeFilter()" class="du-glass-pill w-full min-h-[44px] sm:min-h-[40px] pl-10 pr-4 py-2.5 rounded-xl text-sm text-[#514B5C] placeholder:text-[#8E869B] focus:border-[#EFA8B8] focus:outline-none" />
+              <!-- TAB A: ITEMS (Tủ đồ của tôi) -->
+              <div id="workspace-panel-items" class="space-y-4">
+                <div class="flex flex-wrap items-center gap-1.5" id="wardrobe-category-pills">
+                  <!-- Dynamically rendered icon pills -->
                 </div>
 
-                <div class="flex items-center gap-2">
-                  <select id="wardrobe-gender-filter" onchange="DressUpApp.handleWardrobeFilter()" aria-label="Lọc giới tính" class="du-glass-pill flex-1 sm:flex-none min-h-[44px] sm:min-h-[40px] px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#514B5C] focus:border-[#EFA8B8] focus:outline-none">
-                    <option value="Tất cả">Tất cả giới tính</option>
-                    <option value="Nữ">Đồ Nữ</option>
-                    <option value="Nam">Đồ Nam</option>
-                    <option value="Unisex">Unisex</option>
-                  </select>
+                <!-- Search Bar + Filter + Shuffle Button -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                  <div class="relative flex-1">
+                    <i data-lucide="search" class="w-4 h-4 text-[#686175] absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input id="wardrobe-search-input" type="text" placeholder="Tìm món đồ bạn đang muốn phối..." oninput="DressUpApp.handleWardrobeFilter()" class="du-glass-pill w-full min-h-[44px] sm:min-h-[40px] pl-10 pr-4 py-2.5 rounded-xl text-sm text-[#514B5C] placeholder:text-[#8E869B] focus:border-[#EFA8B8] focus:outline-none" />
+                  </div>
 
-                  <button onclick="DressUpApp.randomizeOutfit()" title="Phối ngẫu nhiên" class="du-btn-secondary min-h-[44px] sm:min-h-[40px] px-3.5 py-2 inline-flex items-center gap-1.5 shrink-0">
-                    <i data-lucide="shuffle" class="w-4 h-4 text-[#9E435E]"></i>
-                    <span class="text-xs font-bold">Phối ngẫu nhiên</span>
-                  </button>
+                  <div class="flex items-center gap-2">
+                    <select id="wardrobe-gender-filter" onchange="DressUpApp.handleWardrobeFilter()" aria-label="Lọc giới tính" class="du-glass-pill flex-1 sm:flex-none min-h-[44px] sm:min-h-[40px] px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#514B5C] focus:border-[#EFA8B8] focus:outline-none">
+                      <option value="Tất cả">Tất cả giới tính</option>
+                      <option value="Nữ">Đồ Nữ</option>
+                      <option value="Nam">Đồ Nam</option>
+                      <option value="Unisex">Unisex</option>
+                    </select>
+
+                    <button onclick="DressUpApp.randomizeOutfit()" title="Phối ngẫu nhiên" class="du-btn-secondary min-h-[44px] sm:min-h-[40px] px-3.5 py-2 inline-flex items-center gap-1.5 shrink-0">
+                      <i data-lucide="shuffle" class="w-4 h-4 text-[#9E435E]"></i>
+                      <span class="text-xs font-bold">Phối ngẫu nhiên</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Action Bar (+ Thêm vào tủ đồ) -->
+                <div class="du-glass-pill flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-2xl">
+                  <span class="text-xs text-[#686175] font-medium tabular-nums" id="wardrobe-result-count">Đang hiển thị 65 món đồ</span>
+                  <div class="flex items-center gap-2">
+                    <button onclick="DressUpApp.openItemModal()" class="du-btn-primary min-h-[40px] px-3.5 py-2 text-xs inline-flex items-center gap-1.5">
+                      <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                      Thêm vào tủ đồ
+                    </button>
+                    <button onclick="DressUpApp.scrollToMannequin()" class="du-btn-secondary min-h-[40px] px-3.5 py-2 text-xs inline-flex items-center gap-1.5 md:hidden">
+                      <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                      Thử đồ
+                    </button>
+                  </div>
+                </div>
+
+                <div id="wardrobe-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-3.5 md:max-h-[1180px] md:overflow-y-auto md:pr-1.5 pb-1">
+                  <!-- Populated by dressup_app.js -->
+                </div>
+                <div id="wardrobe-load-more-wrap" class="md:hidden pt-1"></div>
+              </div>
+
+              <!-- TAB B: OUTFITS (Outfit yêu thích + 15 Lookbook chuẩn) -->
+              <div id="workspace-panel-outfits" class="hidden space-y-6 md:max-h-[820px] md:overflow-y-auto md:pr-1.5">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-display text-lg font-bold text-[#514B5C]">Outfit yêu thích của bạn</h3>
+                    <span class="text-xs font-semibold text-[#686175]" id="saved-outfits-count">0 bộ đã lưu</span>
+                  </div>
+                  <div id="saved-outfits-container"></div>
+                </div>
+
+                <div class="pt-4 border-t border-[#E9E4EE]">
+                  <div class="flex items-center justify-between mb-3">
+                    <div>
+                      <h3 class="font-display text-lg font-bold text-[#514B5C]">15 Lookbook chuẩn DressUp</h3>
+                      <p class="text-xs text-[#686175]">Bộ sưu tập phối đồ chuẩn theo thời tiết & dịp sử dụng từ dữ liệu Lookbook.</p>
+                    </div>
+                  </div>
+                  <div id="lookbook-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
                 </div>
               </div>
 
-              <!-- Action Bar (+ Thêm vào tủ đồ) -->
-              <div class="du-glass-pill flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-2xl">
-                <span class="text-xs text-[#686175] font-medium tabular-nums" id="wardrobe-result-count">Đang hiển thị 65 món đồ</span>
-                <div class="flex items-center gap-2">
-                  <button onclick="DressUpApp.openItemModal()" class="du-btn-primary min-h-[40px] px-3.5 py-2 text-xs inline-flex items-center gap-1.5">
-                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-                    Thêm vào tủ đồ
-                  </button>
-                  <button onclick="DressUpApp.scrollToMannequin()" class="du-btn-secondary min-h-[40px] px-3.5 py-2 text-xs inline-flex items-center gap-1.5 md:hidden">
-                    <i data-lucide="layers" class="w-3.5 h-3.5"></i>
-                    Thử đồ
-                  </button>
-                </div>
-              </div>
-
-              <div id="wardrobe-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-3.5 md:max-h-[1180px] md:overflow-y-auto md:pr-1.5 pb-1">
-                <!-- Populated by dressup_app.js -->
-              </div>
-              <div id="wardrobe-load-more-wrap" class="md:hidden pt-1"></div>
-            </div>
-
-            <!-- TAB B: OUTFITS (Outfit yêu thích + 15 Lookbook chuẩn) -->
-            <div id="workspace-panel-outfits" class="hidden space-y-6 md:max-h-[820px] md:overflow-y-auto md:pr-1.5">
-              <div>
-                <div class="flex items-center justify-between mb-3">
-                  <h3 class="font-display text-lg font-bold text-[#514B5C]">Outfit yêu thích của bạn</h3>
-                  <span class="text-xs font-semibold text-[#686175]" id="saved-outfits-count">0 bộ đã lưu</span>
-                </div>
-                <div id="saved-outfits-container"></div>
-              </div>
-
-              <div class="pt-4 border-t border-[#E9E4EE]">
-                <div class="flex items-center justify-between mb-3">
+              <!-- TAB C: SHOP (Gợi ý mua sắm 25 món đồ thật) -->
+              <div id="workspace-panel-shop" class="hidden space-y-4 md:max-h-[820px] md:overflow-y-auto md:pr-1.5">
+                <div class="du-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
-                    <h3 class="font-display text-lg font-bold text-[#514B5C]">15 Lookbook chuẩn DressUp</h3>
-                    <p class="text-xs text-[#686175]">Bộ sưu tập phối đồ chuẩn theo thời tiết & dịp sử dụng từ dữ liệu Lookbook.</p>
+                    <h3 class="font-display text-base font-bold text-[#514B5C]">Gợi ý mua sắm hoàn thiện tủ đồ</h3>
+                    <p class="text-xs text-[#686175]">25 sản phẩm chọn lọc từ Shopee, TikTok Shop, Lazada giúp lấp đầy mảnh ghép còn thiếu.</p>
                   </div>
+                  <select id="shop-category-filter" onchange="DressUpApp.renderShoppingGrid()" class="du-glass-well px-3 py-2 rounded-xl text-xs font-semibold text-[#514B5C]">
+                    <option value="Tất cả">Tất cả danh mục (25)</option>
+                    <option value="Áo">Áo (5)</option>
+                    <option value="Áo khoác">Áo khoác (5)</option>
+                    <option value="Váy">Váy / Đầm (5)</option>
+                    <option value="Giày dép">Giày dép (5)</option>
+                    <option value="Phụ kiện">Phụ kiện (5)</option>
+                  </select>
                 </div>
-                <div id="lookbook-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+                <div id="shopping-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
               </div>
+
             </div>
 
-            <!-- TAB C: SHOP (Gợi ý mua sắm 25 món đồ thật) -->
-            <div id="workspace-panel-shop" class="hidden space-y-4 md:max-h-[820px] md:overflow-y-auto md:pr-1.5">
-              <div class="du-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                  <h3 class="font-display text-base font-bold text-[#514B5C]">Gợi ý mua sắm hoàn thiện tủ đồ</h3>
-                  <p class="text-xs text-[#686175]">25 sản phẩm chọn lọc từ Shopee, TikTok Shop, Lazada giúp lấp đầy mảnh ghép còn thiếu.</p>
-                </div>
-                <select id="shop-category-filter" onchange="DressUpApp.renderShoppingGrid()" class="du-glass-well px-3 py-2 rounded-xl text-xs font-semibold text-[#514B5C]">
-                  <option value="Tất cả">Tất cả danh mục (25)</option>
-                  <option value="Áo">Áo (5)</option>
-                  <option value="Áo khoác">Áo khoác (5)</option>
-                  <option value="Váy">Váy / Đầm (5)</option>
-                  <option value="Giày dép">Giày dép (5)</option>
-                  <option value="Phụ kiện">Phụ kiện (5)</option>
-                </select>
-              </div>
-              <div id="shopping-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
-            </div>
-
-          </div>
-
-          <!-- RIGHT PANEL: STICKY 6-LAYER MANNEQUIN BUILDER -->
-          <div id="mannequin-builder-panel" class="md:col-span-5 md:sticky md:top-24">
-            <div class="du-glass-panel p-4 sm:p-5 space-y-3">
-              <div class="space-y-2.5">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <div class="flex items-baseline gap-2.5">
-                    <h3 class="font-display text-lg font-extrabold text-[#514B5C] whitespace-nowrap">Phối đồ ngay</h3>
-                    <span id="builder-formula-badge" class="text-[11px] font-semibold text-[#6D5698] whitespace-nowrap">Công thức 1</span>
+            <!-- RIGHT PANEL: STICKY 6-LAYER MANNEQUIN BUILDER -->
+            <div id="mannequin-builder-panel" class="md:col-span-5 md:sticky md:top-24">
+              <div class="du-glass-panel p-4 sm:p-5 space-y-3">
+                <div class="space-y-2.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-baseline gap-2.5">
+                      <h3 class="font-display text-lg font-extrabold text-[#514B5C] whitespace-nowrap">Phối đồ ngay</h3>
+                      <span id="builder-formula-badge" class="text-[11px] font-semibold text-[#6D5698] whitespace-nowrap">Công thức 1</span>
+                    </div>
+                    <a href="#suggestions" onclick="DressUpApp.triggerBuilderSmartSuggest()" title="Gợi ý outfits thông minh" aria-label="Gợi ý outfits thông minh" class="du-glass-pill w-10 h-10 md:w-9 md:h-9 rounded-full bg-[#C7B8E5]/35 text-[#514B5C] hover:bg-[#C7B8E5]/60 flex items-center justify-center transition shrink-0">
+                      <i data-lucide="lightbulb" class="w-4 h-4"></i>
+                    </a>
                   </div>
-                  <a href="#suggestions" onclick="DressUpApp.triggerBuilderSmartSuggest()" title="Gợi ý outfits thông minh" aria-label="Gợi ý outfits thông minh" class="du-glass-pill w-10 h-10 md:w-9 md:h-9 rounded-full bg-[#C7B8E5]/35 text-[#514B5C] hover:bg-[#C7B8E5]/60 flex items-center justify-center transition shrink-0">
-                    <i data-lucide="lightbulb" class="w-4 h-4"></i>
-                  </a>
-                </div>
 
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <p class="text-[11px] text-[#686175]">6 lớp Z-Index, đồng bộ eo</p>
-                  <div class="flex flex-wrap items-center gap-1.5">
-                    <div class="du-glass-well inline-flex rounded-xl p-0.5 text-[11px] font-semibold">
-                      <button id="mq-tuck-tucked" onclick="DressUpApp.toggleTuckMode('tucked')" class="px-2.5 py-1.5 md:py-1 rounded-lg bg-white/90 shadow-sm text-[#514B5C]" title="Sơ vin áo gọn vào cạp quần/váy">Sơ vin</button>
-                      <button id="mq-tuck-untucked" onclick="DressUpApp.toggleTuckMode('untucked')" class="px-2.5 py-1.5 md:py-1 rounded-lg text-[#686175]" title="Thả áo phủ tự nhiên ngoài cạp">Thả áo</button>
-                    </div>
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <p class="text-[11px] text-[#686175]">6 lớp Z-Index, đồng bộ eo</p>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <div class="du-glass-well inline-flex rounded-xl p-0.5 text-[11px] font-semibold">
+                        <button id="mq-tuck-tucked" onclick="DressUpApp.toggleTuckMode('tucked')" class="px-2.5 py-1.5 md:py-1 rounded-lg bg-white/90 shadow-sm text-[#514B5C]" title="Sơ vin áo gọn vào cạp quần/váy">Sơ vin</button>
+                        <button id="mq-tuck-untucked" onclick="DressUpApp.toggleTuckMode('untucked')" class="px-2.5 py-1.5 md:py-1 rounded-lg text-[#686175]" title="Thả áo phủ tự nhiên ngoài cạp">Thả áo</button>
+                      </div>
 
-                    <div class="du-glass-well inline-flex rounded-xl p-0.5 text-[11px] font-semibold">
-                      <button id="mq-mode-stand" onclick="DressUpApp.toggleDisplayMode('stand')" class="px-2.5 py-1.5 md:py-1 rounded-lg bg-white/90 shadow-sm text-[#514B5C]" title="Khung ma-nơ-canh thợ may">Khung</button>
-                      <button id="mq-mode-flatlay" onclick="DressUpApp.toggleDisplayMode('flatlay')" class="px-2.5 py-1.5 md:py-1 rounded-lg text-[#686175]" title="Xếp phẳng bộ đồ không khung">Flatlay</button>
-                    </div>
+                      <div class="du-glass-well inline-flex rounded-xl p-0.5 text-[11px] font-semibold">
+                        <button id="mq-mode-stand" onclick="DressUpApp.toggleDisplayMode('stand')" class="px-2.5 py-1.5 md:py-1 rounded-lg bg-white/90 shadow-sm text-[#514B5C]" title="Khung ma-nơ-canh thợ may">Khung</button>
+                        <button id="mq-mode-flatlay" onclick="DressUpApp.toggleDisplayMode('flatlay')" class="px-2.5 py-1.5 md:py-1 rounded-lg text-[#686175]" title="Xếp phẳng bộ đồ không khung">Flatlay</button>
+                      </div>
 
-                    <div class="du-glass-well inline-flex rounded-xl p-0.5 text-[11px] font-semibold">
-                      <button id="mq-gender-nu" onclick="DressUpApp.setMannequinGender('Nữ')" class="px-2.5 py-1.5 md:py-1 rounded-lg bg-white/90 shadow-sm text-[#514B5C]">Nữ</button>
-                      <button id="mq-gender-nam" onclick="DressUpApp.setMannequinGender('Nam')" class="px-2.5 py-1.5 md:py-1 rounded-lg text-[#686175] hover:text-[#514B5C]">Nam</button>
+                      <div class="du-glass-well inline-flex rounded-xl p-0.5 text-[11px] font-semibold">
+                        <button id="mq-gender-nu" onclick="DressUpApp.setMannequinGender('Nữ')" class="px-2.5 py-1.5 md:py-1 rounded-lg bg-white/90 shadow-sm text-[#514B5C]">Nữ</button>
+                        <button id="mq-gender-nam" onclick="DressUpApp.setMannequinGender('Nam')" class="px-2.5 py-1.5 md:py-1 rounded-lg text-[#686175] hover:text-[#514B5C]">Nam</button>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
 
-              <!-- Interactive Mannequin Canvas -->
-              <div id="studio-mannequin-stage" class="mannequin-stage" style="max-width: 260px;"></div>
+                <!-- Interactive Mannequin Canvas -->
+                <div id="studio-mannequin-stage" class="mannequin-stage" style="max-width: 260px;"></div>
 
-              <!-- Live Outfit Validation & Color/Style Rules Pill -->
-              <div id="builder-validation-box" class="du-glass-well rounded-2xl p-3 text-xs space-y-1.5"></div>
+                <!-- Live Outfit Validation & Color/Style Rules Pill -->
+                <div id="builder-validation-box" class="du-glass-well rounded-2xl p-3 text-xs space-y-1.5"></div>
 
-              <!-- "Đồ đã chọn" Tray -->
-              <div>
-                <div class="flex items-center justify-between mb-2">
-                  <span class="font-display text-xs font-bold uppercase tracking-wider text-[#514B5C]">Đồ đã chọn (<span id="selected-items-count">0</span>)</span>
-                  <div class="flex items-center gap-3">
-                    <button onclick="DressUpApp.openMissingShopModal()" class="text-xs font-semibold text-[#9E435E] hover:underline inline-flex items-center gap-1">
-                      <i data-lucide="shopping-bag" class="w-3 h-3"></i> Gợi ý mua thêm
-                    </button>
-                    <button onclick="DressUpApp.clearBuilder()" class="text-xs font-semibold text-[#686175] hover:text-[#514B5C]">Xóa hết</button>
-                  </div>
-                </div>
-                <div id="selected-items-tray" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2"></div>
-              </div>
-
-              <!-- Primary Save Outfit Bar -->
-              <div class="pt-2 border-t border-[#E9E4EE] flex items-center gap-2.5">
-                <button onclick="DressUpApp.randomizeOutfit()" class="du-btn-secondary flex-1 py-2.5 inline-flex items-center justify-center gap-1.5">
-                  <i data-lucide="shuffle" class="w-4 h-4 text-[#514B5C]"></i>
-                  Đổi ngẫu nhiên
-                </button>
-                <button onclick="DressUpApp.saveCurrentOutfit()" class="du-btn-primary flex-1 py-2.5 inline-flex items-center justify-center gap-1.5">
-                  <i data-lucide="heart" class="w-4 h-4"></i>
-                  Lưu outfit
-                </button>
-              </div>
-            </div>
-          </div>
-
-        </div>
-        </div>
-
-        <!-- SECTION 3: OUTFIT SUGGESTIONS ENGINE -->
-        <div id="suggestions" class="scroll-mt-24 pt-12 lg:pt-14 border-t border-[#E9E4EE]/80">
-          <div class="max-w-3xl mb-8">
-            <p class="text-xs font-display font-bold uppercase tracking-[0.12em] text-[#2C5E4F]">Phần 3 - Động cơ phối đồ 4 bước - Quy tắc 10 màu</p>
-            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#514B5C] mt-1">Outfit dành cho bạn</h2>
-            <p class="text-sm text-[#686175] mt-1.5">Hôm nay mặc gì nhỉ? Để DressUp gợi ý cho bạn nhé! Chọn thời tiết, dịp sử dụng và phong cách bên dưới để hệ thống lọc & ghép bộ đồ hài hòa nhất từ tủ đồ của bạn.</p>
-          </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <!-- Left: Tag Vibe Đồ Controls -->
-          <div class="lg:col-span-6 du-glass-panel p-5 sm:p-6 space-y-5">
-            <h3 class="font-display text-base font-bold text-[#514B5C] flex items-center gap-2">
-              <i data-lucide="sliders-horizontal" class="w-4 h-4 text-[#9E435E]"></i>
-              Tag vibe đồ & Hoàn cảnh thực tế
-            </h3>
-
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-[#686175] mb-2">Giới tính</label>
-              <div class="flex flex-wrap gap-2" id="sug-gender-tags"></div>
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-[#686175] mb-2">Thời tiết / Mùa (Điều kiện ưu tiên 1)</label>
-              <div class="flex flex-wrap gap-2" id="sug-weather-tags"></div>
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-[#686175] mb-2">Dịp sử dụng (Điều kiện ưu tiên 2)</label>
-              <div class="flex flex-wrap gap-2" id="sug-occasion-tags"></div>
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-[#686175] mb-2">Chọn phong cách (Ma trận tương đồng)</label>
-              <div class="flex flex-wrap gap-2" id="sug-style-tags"></div>
-            </div>
-
-            <div class="du-glass-well rounded-2xl p-4 space-y-2">
-              <div class="text-xs font-bold text-[#514B5C]">Bộ lọc thông minh đang áp dụng:</div>
-              <p class="text-xs text-[#686175] leading-relaxed" id="sug-rule-explanation"></p>
-            </div>
-          </div>
-
-          <!-- Right: Live Suggested Outfit Mannequin -->
-          <div class="lg:col-span-6 space-y-4">
-            <div class="du-glass-panel p-5 sm:p-6">
-              <div class="flex items-center justify-between gap-2 mb-4">
+                <!-- "Đồ đã chọn" Tray -->
                 <div>
-                  <span class="text-[11px] font-display font-bold uppercase tracking-[0.1em] text-[#2C5E4F] tabular-nums" id="sug-index-label">Gợi ý 1 / 5</span>
-                  <h3 class="font-display text-lg font-bold text-[#514B5C] mt-0.5" id="sug-outfit-headline">Bộ phối gợi ý chuẩn</h3>
-                </div>
-                <button onclick="DressUpApp.cycleSuggestion()" class="du-btn-primary px-4 py-2 text-xs inline-flex items-center gap-1.5" title="Đổi gợi ý khác">
-                  <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-                  Chọn lại gợi ý khác
-                </button>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
-                <div class="sm:col-span-6">
-                  <div id="sug-mannequin-stage" class="mannequin-stage mannequin-hero-mini"></div>
-                </div>
-                <div class="sm:col-span-6 space-y-3">
-                  <div id="sug-outfit-breakdown" class="space-y-2"></div>
-                  <div id="sug-harmony-badges" class="space-y-1.5 pt-2 border-t border-[#E9E4EE]"></div>
-                  <div class="flex flex-col gap-2 pt-2">
-                    <button onclick="DressUpApp.applySuggestionToStudio()" class="du-btn-secondary w-full py-2.5 text-xs inline-flex items-center justify-center gap-1.5">
-                      <i data-lucide="edit-3" class="w-3.5 h-3.5 text-[#9E435E]"></i>
-                      Đổi món khác trong Thử đồ
-                    </button>
-                    <button onclick="DressUpApp.saveSuggestedOutfit()" class="du-btn-primary w-full py-2.5 text-xs inline-flex items-center justify-center gap-1.5">
-                      <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
-                      Lưu outfit yêu thích
-                    </button>
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="font-display text-xs font-bold uppercase tracking-wider text-[#514B5C]">Đồ đã chọn (<span id="selected-items-count">0</span>)</span>
+                    <div class="flex items-center gap-3">
+                      <button onclick="DressUpApp.openMissingShopModal()" class="text-xs font-semibold text-[#9E435E] hover:underline inline-flex items-center gap-1">
+                        <i data-lucide="shopping-bag" class="w-3 h-3"></i> Gợi ý mua thêm
+                      </button>
+                      <button onclick="DressUpApp.clearBuilder()" class="text-xs font-semibold text-[#686175] hover:text-[#514B5C]">Xóa hết</button>
+                    </div>
                   </div>
+                  <div id="selected-items-tray" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2"></div>
+                </div>
+
+                <!-- Primary Save Outfit Bar -->
+                <div class="pt-2 border-t border-[#E9E4EE] flex items-center gap-2.5">
+                  <button onclick="DressUpApp.randomizeOutfit()" class="du-btn-secondary flex-1 py-2.5 inline-flex items-center justify-center gap-1.5">
+                    <i data-lucide="shuffle" class="w-4 h-4 text-[#514B5C]"></i>
+                    Đổi ngẫu nhiên
+                  </button>
+                  <button onclick="DressUpApp.saveCurrentOutfit()" class="du-btn-primary flex-1 py-2.5 inline-flex items-center justify-center gap-1.5">
+                    <i data-lucide="heart" class="w-4 h-4"></i>
+                    Lưu outfit
+                  </button>
                 </div>
               </div>
             </div>
 
-            <!-- Auto Shopping Suggestions Box -->
-            <div id="sug-shopping-box" class="du-card p-5 space-y-3">
-              <div class="flex items-start justify-between gap-2">
-                <div>
-                  <span class="text-[11px] font-display font-bold uppercase tracking-wider text-[#9E435E]">Gợi ý mua sắm bù đắp</span>
-                  <p class="text-xs text-[#686175] mt-0.5" id="sug-shopping-reason">Sản phẩm gợi ý đồng bộ màu sắc & phong cách giúp outfit hoàn hảo hơn.</p>
-                </div>
-                <a href="#studio-wardrobe" onclick="DressUpApp.switchWorkspaceTab('shop')" class="text-xs font-bold text-[#514B5C] hover:text-[#9E435E] shrink-0">Xem tất cả →</a>
-              </div>
-              <div id="sug-shopping-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-            </div>
           </div>
-        </div>
         </div>
 
       </div>
@@ -1359,6 +1359,6 @@
   <!-- Core Scripts -->
   <script src="./js/dressup_data.js"></script>
   <script src="./js/dressup_engine.js"></script>
-  <script src="./js/dressup_app.js?v=15"></script>
+  <script src="./js/dressup_app.js?v=16"></script>
 </body>
 </html>
