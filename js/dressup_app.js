@@ -1894,66 +1894,39 @@ window.DressUpApp = (function () {
 
   const POLICIES = {
     privacy: {
-      title: "Chính sách bảo mật thông tin",
+      title: "Chính sách bảo mật & Dữ liệu",
       updated: "Cập nhật lần cuối: 12/2026",
       sections: [
-        "1. Phạm vi thu thập: DressUp chỉ lưu thông tin bạn chủ động nhập (tên hiển thị, email đăng nhập mô phỏng, hình ảnh món đồ tải lên tủ đồ, bài đăng Chợ đồ và đăng ký hoạt động).",
-        "2. Lưu trữ cục bộ an toàn: Toàn bộ dữ liệu cá nhân được lưu trực tiếp trên trình duyệt của bạn (localStorage), không gửi ra máy chủ bên ngoài hay bán cho bên thứ ba.",
-        "3. Quyền kiểm soát dữ liệu: Bạn có thể xóa từng món đồ, bài đăng, outfit đã lưu hoặc xóa dữ liệu trình duyệt bất kỳ lúc nào. Mọi yêu cầu hỗ trợ xin liên hệ dressup.service.vn@gmail.com."
+        "1. Phạm vi & Lưu trữ cục bộ: DressUp chỉ lưu thông tin bạn chủ động nhập (tên hiển thị, ảnh món đồ, bài đăng Chợ đồ, đánh giá và đăng ký hoạt động) trực tiếp trên trình duyệt (localStorage), không bán dữ liệu hay cài cookie quảng cáo bên thứ ba.",
+        "2. Bảo vệ số điện thoại Chợ đồ: Số điện thoại liên hệ chỉ hiển thị để người mua/đổi đồ kết nối trực tiếp khi giao dịch.",
+        "3. Quyền kiểm soát dữ liệu: Bạn có thể xóa từng mục hoặc toàn bộ dữ liệu trình duyệt bất kỳ lúc nào. Liên hệ hỗ trợ: 0868354469 hoặc dressup.service.vn@gmail.com."
       ]
     },
     terms: {
       title: "Điều khoản sử dụng nền tảng",
       updated: "Cập nhật lần cuối: 12/2026",
       sections: [
-        "1. Mục đích sử dụng: DressUp là nền tảng hỗ trợ quản lý tủ đồ điện tử, phối đồ 6 lớp, gợi ý outfit và kết nối trao đổi quần áo phi lợi nhuận cho học sinh, sinh viên.",
-        "2. Trách nhiệm người dùng: Người dùng cam kết chỉ đăng tải hình ảnh trang phục phù hợp thuần phong mỹ tục, tự chịu trách nhiệm về tính trung thực của thông tin món đồ khi giao dịch trên Chợ đồ.",
-        "3. Bản quyền nội dung: Giao diện, dữ liệu Lookbook mẫu và hệ thống luật phối đồ thuộc quyền quản lý của dự án DressUp."
-      ]
-    },
-    data: {
-      title: "Chính sách bảo vệ dữ liệu cá nhân",
-      updated: "Cập nhật lần cuối: 12/2026",
-      sections: [
-        "1. Nguyên tắc bảo vệ: DressUp tôn trọng quyền riêng tư và xử lý dữ liệu theo nguyên tắc tối thiểu hóa - chỉ giữ những trường thật sự cần thiết cho tính năng bạn sử dụng.",
-        "2. Bảo vệ số điện thoại trên Chợ đồ: Số điện thoại liên hệ chỉ dùng để người mua/đổi đồ kết nối trực tiếp qua điện thoại hoặc hộp chat tích hợp khi giao dịch.",
-        "3. Liên hệ xử lý khiếu nại dữ liệu: Hotline 0868354469 hoặc email dressup.service.vn@gmail.com (Số 2, đường Phạm Văn Đồng, phường Cầu Giấy, Hà Nội)."
+        "1. Mục đích sử dụng: DressUp hỗ trợ quản lý tủ đồ điện tử, phối đồ 6 lớp, gợi ý outfit và kết nối trao đổi quần áo bền vững cho học sinh, sinh viên.",
+        "2. Trách nhiệm nội dung: Người dùng cam kết chỉ đăng tải hình ảnh trang phục phù hợp và chịu trách nhiệm về tính trung thực của bài đăng.",
+        "3. Liên kết mua sắm bên thứ ba: Các gợi ý sản phẩm sang Shopee, TikTok Shop, Lazada mang tính tham khảo; giá bán và tồn kho do nhà bán quyết định tại thời điểm truy cập."
       ]
     },
     market: {
-      title: "Quy tắc giao dịch Chợ đồ DressUp",
+      title: "Quy định giao dịch Chợ đồ",
       updated: "Cập nhật lần cuối: 12/2026",
       sections: [
-        "1. Minh bạch tình trạng: Tin đăng thanh lý, trao đổi hoặc tặng 0đ cần mô tả đúng độ mới (%), kích cỡ và lỗi nhỏ (nếu có) như xù lông, bạc màu hoặc sứt chỉ.",
-        "2. An toàn giao dịch: Khuyến khích kiểm tra đồ trực tiếp tại các điểm công cộng, khuôn viên trường học khu vực Cầu Giấy, Đống Đa, Hai Bà Trưng... trước khi thanh toán hoặc đổi đồ.",
-        "3. Nghiêm cấm: Không đăng hàng giả, hàng vi phạm pháp luật, không đặt cọc trước qua link lạ và không spam tin nhắn làm phiền người đăng."
+        "1. Minh bạch tình trạng: Tin thanh lý, trao đổi hoặc tặng 0đ cần mô tả đúng độ mới (%), kích cỡ và lỗi nhỏ (nếu có).",
+        "2. An toàn giao dịch: Khuyến khích kiểm tra đồ trực tiếp tại điểm công cộng hoặc khuôn viên trường học trước khi thanh toán hoặc đổi đồ.",
+        "3. Nghiêm cấm: Không đăng hàng giả, không đặt cọc qua link lạ và không spam tin nhắn làm phiền người đăng."
       ]
     },
     community: {
-      title: "Quy định cộng đồng & Nội dung",
+      title: "Quy định cộng đồng",
       updated: "Cập nhật lần cuối: 12/2026",
       sections: [
-        "1. Giao tiếp văn minh: Khi đánh giá trải nghiệm, tham gia workshop hoặc nhắn tin trao đổi trên Chợ đồ, người dùng giữ thái độ tôn trọng, lịch sự.",
-        "2. Nội dung phù hợp: Không sử dụng ngôn từ công kích, kỳ thị, quảng cáo trái phép hoặc đăng ảnh không liên quan đến thời trang và trang phục.",
-        "3. Báo cáo vi phạm: Nếu phát hiện nội dung hoặc tin đăng thiếu trung thực, vui lòng gửi phản hồi qua nút Góp ý ẩn danh hoặc gọi 0868354469."
-      ]
-    },
-    cookie: {
-      title: "Chính sách Cookie & Lưu trữ cục bộ",
-      updated: "Cập nhật lần cuối: 12/2026",
-      sections: [
-        "1. Công nghệ lưu trữ: DressUp sử dụng localStorage của trình duyệt để ghi nhớ món đồ bạn tự tải lên, các set outfit yêu thích, lịch sử chat Chợ đồ và lựa chọn hình nộm.",
-        "2. Không theo dõi quảng cáo: Nền tảng không cài cookie theo dõi hành vi bên thứ ba để chạy quảng cáo bám đuổi.",
-        "3. Xóa bộ nhớ: Bạn có thể xóa toàn bộ dữ liệu localStorage bất cứ lúc nào trong phần Cài đặt trình duyệt."
-      ]
-    },
-    disclaimer: {
-      title: "Miễn trừ trách nhiệm liên kết sàn",
-      updated: "Cập nhật lần cuối: 12/2026",
-      sections: [
-        "1. Gợi ý mua sắm bù đắp: Các sản phẩm gợi ý trong mục Shop hoặc Gợi ý đồ dẫn tới trang bên thứ ba (Shopee, TikTok Shop, Lazada) chỉ mang tính tham khảo giúp hoàn thiện tủ đồ.",
-        "2. Thay đổi giá & tồn kho: Giá bán, khuyến mãi và tình trạng còn hàng do nhà bán trên sàn thương mại điện tử quyết định tại thời điểm bạn truy cập.",
-        "3. Giao dịch độc lập: DressUp không thu phí trung gian và không chịu trách nhiệm trực tiếp cho giao dịch thanh toán trên sàn bên thứ ba hoặc thỏa thuận tự nguyện tại Chợ đồ."
+        "1. Giao tiếp văn minh: Giữ thái độ tôn trọng, lịch sự khi gửi đánh giá, đăng ký workshop hoặc nhắn tin trao đổi đồ.",
+        "2. Nội dung phù hợp: Không sử dụng ngôn từ công kích, kỳ thị, quảng cáo trái phép hoặc đăng nội dung không liên quan đến trang phục.",
+        "3. Báo cáo vi phạm: Phản hồi qua nút Góp ý ẩn danh hoặc hotline 0868354469."
       ]
     }
   };

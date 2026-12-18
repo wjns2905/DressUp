@@ -29,7 +29,7 @@
     };
   </script>
   <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="./css/dressup.css?v=12" />
+  <link rel="stylesheet" href="./css/dressup.css?v=13" />
 </head>
 <body class="bg-[#FFF9F5] text-[#514B5C] antialiased min-h-screen flex flex-col">
 
@@ -705,66 +705,45 @@
             <li>
               <a href="#studio-wardrobe" onclick="DressUpApp.switchWorkspaceTab('items')" class="inline-flex items-center gap-2 hover:text-[#EFA8B8] transition">
                 <i data-lucide="shirt" class="w-3.5 h-3.5 text-[#C7B8E5] shrink-0"></i>
-                <span>Tủ đồ điện tử & Phối đồ 6 lớp</span>
-              </a>
-            </li>
-            <li>
-              <a href="#studio-wardrobe" onclick="DressUpApp.switchWorkspaceTab('outfits')" class="inline-flex items-center gap-2 hover:text-[#EFA8B8] transition">
-                <i data-lucide="book-open" class="w-3.5 h-3.5 text-[#B9DDCE] shrink-0"></i>
-                <span>15 Set Lookbook & Bộ đã lưu</span>
+                <span>Tủ đồ & Phối đồ 6 lớp</span>
               </a>
             </li>
             <li>
               <a href="#suggestions" class="inline-flex items-center gap-2 hover:text-[#EFA8B8] transition">
                 <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#EFA8B8] shrink-0"></i>
-                <span>Gợi ý Outfit theo thời tiết</span>
-              </a>
-            </li>
-            <li>
-              <a href="#studio-wardrobe" onclick="DressUpApp.switchWorkspaceTab('shop')" class="inline-flex items-center gap-2 hover:text-[#EFA8B8] transition">
-                <i data-lucide="shopping-bag" class="w-3.5 h-3.5 text-[#C7B8E5] shrink-0"></i>
-                <span>Gợi ý mua sắm hoàn thiện</span>
+                <span>Gợi ý Outfit & Lookbook</span>
               </a>
             </li>
             <li>
               <a href="#market" class="inline-flex items-center gap-2 hover:text-[#EFA8B8] transition">
                 <i data-lucide="repeat" class="w-3.5 h-3.5 text-[#B9DDCE] shrink-0"></i>
-                <span>Chợ đồ & Trao đổi quần áo</span>
+                <span>Chợ đồ DressUp</span>
               </a>
             </li>
             <li>
               <a href="#community" class="inline-flex items-center gap-2 hover:text-[#EFA8B8] transition">
                 <i data-lucide="users" class="w-3.5 h-3.5 text-[#EFA8B8] shrink-0"></i>
-                <span>Đánh giá & Hoạt động cộng đồng</span>
+                <span>Cộng đồng & Đánh giá</span>
               </a>
             </li>
           </ul>
         </div>
 
-        <!-- Column 3: Chính sách & Quy định (Full Policy Suite) -->
+        <!-- Column 3: Chính sách & Quy định -->
         <div class="md:col-span-3 space-y-3.5">
           <h3 class="font-display text-xs font-extrabold uppercase tracking-[0.12em] text-white pb-2 border-b border-white/15">Chính sách & Quy định</h3>
-          <ul class="space-y-2 text-xs text-[#D8D1E2]">
+          <ul class="space-y-2.5 text-xs text-[#D8D1E2]">
             <li>
-              <button type="button" onclick="DressUpApp.openPolicyModal('privacy')" class="text-left hover:text-[#EFA8B8] transition">- Chính sách bảo mật thông tin</button>
+              <button type="button" onclick="DressUpApp.openPolicyModal('privacy')" class="text-left hover:text-[#EFA8B8] transition">- Chính sách bảo mật & Dữ liệu</button>
             </li>
             <li>
               <button type="button" onclick="DressUpApp.openPolicyModal('terms')" class="text-left hover:text-[#EFA8B8] transition">- Điều khoản sử dụng nền tảng</button>
             </li>
             <li>
-              <button type="button" onclick="DressUpApp.openPolicyModal('data')" class="text-left hover:text-[#EFA8B8] transition">- Chính sách bảo vệ dữ liệu cá nhân</button>
+              <button type="button" onclick="DressUpApp.openPolicyModal('market')" class="text-left hover:text-[#EFA8B8] transition">- Quy định giao dịch Chợ đồ</button>
             </li>
             <li>
-              <button type="button" onclick="DressUpApp.openPolicyModal('market')" class="text-left hover:text-[#EFA8B8] transition">- Quy tắc giao dịch Chợ đồ DressUp</button>
-            </li>
-            <li>
-              <button type="button" onclick="DressUpApp.openPolicyModal('community')" class="text-left hover:text-[#EFA8B8] transition">- Quy định cộng đồng & Nội dung</button>
-            </li>
-            <li>
-              <button type="button" onclick="DressUpApp.openPolicyModal('cookie')" class="text-left hover:text-[#EFA8B8] transition">- Chính sách Cookie & Lưu trữ cục bộ</button>
-            </li>
-            <li>
-              <button type="button" onclick="DressUpApp.openPolicyModal('disclaimer')" class="text-left hover:text-[#EFA8B8] transition">- Miễn trừ trách nhiệm liên kết sàn</button>
+              <button type="button" onclick="DressUpApp.openPolicyModal('community')" class="text-left hover:text-[#EFA8B8] transition">- Quy định cộng đồng</button>
             </li>
           </ul>
         </div>
@@ -1230,6 +1209,6 @@
   <!-- Core Scripts -->
   <script src="./js/dressup_data.js"></script>
   <script src="./js/dressup_engine.js"></script>
-  <script src="./js/dressup_app.js?v=12"></script>
+  <script src="./js/dressup_app.js?v=13"></script>
 </body>
 </html>
