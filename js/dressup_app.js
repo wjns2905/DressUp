@@ -37,7 +37,7 @@ window.DressUpApp = (function () {
     { key: "Phụ kiện", label: "Phụ kiện", full: "Phụ kiện", icon: "shopping-bag" }
   ];
 
-  const PAGE_IDS = ["home", "studio", "suggestions", "market", "community", "about-us"];
+  const PAGE_IDS = ["home", "studio", "market", "community", "about-us"];
 
   // App State
   const state = {
@@ -1149,10 +1149,13 @@ window.DressUpApp = (function () {
     const outfit = state.sugResult.outfits[state.sugIdx % state.sugResult.outfits.length];
     const mg = state.sugFilters.gender === "Tất cả" ? "Nữ" : state.sugFilters.gender;
     applyOutfitToBuilder(outfit, mg);
-    switchPageTab("studio");
-    if (window.innerWidth < 768) {
-      setTimeout(() => document.getElementById("mannequin-builder-panel")?.scrollIntoView({ behavior: "smooth" }), 60);
-    }
+    switchPageTab("studio", { skipScroll: true });
+    setTimeout(() => {
+      const target = window.innerWidth < 768
+        ? document.getElementById("mannequin-builder-panel")
+        : document.getElementById("studio-wardrobe");
+      target?.scrollIntoView({ behavior: "smooth" });
+    }, 50);
   }
 
   function saveSuggestedOutfit() {
@@ -2035,7 +2038,11 @@ window.DressUpApp = (function () {
 
   function switchPageTab(pageId, opts = {}) {
     const raw = (pageId || "home").replace(/^#/, "");
-    const targetPage = raw === "activities" ? "community" : (PAGE_IDS.includes(raw) ? raw : "home");
+    const targetPage = raw === "activities"
+      ? "community"
+      : raw === "suggestions"
+        ? "studio"
+        : (PAGE_IDS.includes(raw) ? raw : "home");
     state.activePage = targetPage;
 
     document.querySelectorAll("[data-page-section='true']").forEach(sec => {
@@ -2061,17 +2068,20 @@ window.DressUpApp = (function () {
 
     toggleMobileMenu(false);
 
-    if (opts.updateHash !== false && window.location.hash !== `#${targetPage}`) {
-      try {
-        history.pushState({ page: targetPage }, "", `#${targetPage}`);
-      } catch {
-        window.location.hash = `#${targetPage}`;
+    if (opts.updateHash !== false) {
+      const nextHash = raw === "suggestions" ? "#suggestions" : `#${targetPage}`;
+      if (window.location.hash !== nextHash) {
+        try {
+          history.pushState({ page: targetPage }, "", nextHash);
+        } catch {
+          window.location.hash = nextHash;
+        }
       }
     }
 
     if (!opts.skipScroll) {
-      if (raw === "activities") {
-        setTimeout(() => document.getElementById("activities")?.scrollIntoView({ behavior: "smooth" }), 40);
+      if (raw === "activities" || raw === "suggestions") {
+        setTimeout(() => document.getElementById(raw)?.scrollIntoView({ behavior: "smooth" }), 50);
       } else {
         window.scrollTo({ top: 0, behavior: "auto" });
       }
@@ -2100,12 +2110,12 @@ window.DressUpApp = (function () {
       });
     });
 
-    // Route all internal section links (#home, #studio, #suggestions, #market, #about, #community, #contact) as discrete tabs
+    // Route all internal section links as discrete tabs
     document.addEventListener("click", (e) => {
       const anchor = e.target.closest("a[href^='#']");
       if (!anchor) return;
       const target = (anchor.getAttribute("href") || "").replace(/^#/, "");
-      if (PAGE_IDS.includes(target) || target === "activities") {
+      if (PAGE_IDS.includes(target) || target === "activities" || target === "suggestions") {
         e.preventDefault();
         switchPageTab(target);
       }
@@ -2113,7 +2123,7 @@ window.DressUpApp = (function () {
 
     window.addEventListener("hashchange", () => {
       const hashPage = window.location.hash.replace(/^#/, "");
-      if (PAGE_IDS.includes(hashPage) || hashPage === "activities") {
+      if (PAGE_IDS.includes(hashPage) || hashPage === "activities" || hashPage === "suggestions") {
         switchPageTab(hashPage, { updateHash: false });
       }
     });
@@ -2182,9 +2192,9 @@ window.DressUpApp = (function () {
     setupModalAndNavPolish();
 
     const initialHash = window.location.hash.replace(/^#/, "");
-    switchPageTab(PAGE_IDS.includes(initialHash) || initialHash === "activities" ? initialHash : "home", {
+    switchPageTab(PAGE_IDS.includes(initialHash) || initialHash === "activities" || initialHash === "suggestions" ? initialHash : "home", {
       updateHash: false,
-      skipScroll: initialHash !== "activities"
+      skipScroll: initialHash !== "activities" && initialHash !== "suggestions"
     });
     if (window.lucide) window.lucide.createIcons();
   }

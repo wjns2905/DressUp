@@ -29,7 +29,7 @@
     };
   </script>
   <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="./css/dressup.css?v=10" />
+  <link rel="stylesheet" href="./css/dressup.css?v=11" />
 </head>
 <body class="bg-[#FFF9F5] text-[#514B5C] antialiased min-h-screen flex flex-col">
 
@@ -45,12 +45,11 @@
 
       <!-- Center: Concise Single-Line Desktop Navigation (Page Tabs) -->
       <nav class="hidden lg:flex items-center gap-0.5 xl:gap-1 text-xs xl:text-[13px] font-semibold whitespace-nowrap" aria-label="Điều hướng chính">
-        <a href="#home" data-nav-section="home" class="du-nav-link is-active px-2 xl:px-3 py-2 rounded-xl text-[#514B5C] hover:bg-white/75 hover:text-[#9E435E] transition">Trang chủ</a>
-        <a href="#studio" data-nav-section="studio" onclick="DressUpApp.switchWorkspaceTab('items')" class="du-nav-link px-2 xl:px-3 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">Tủ đồ</a>
-        <a href="#suggestions" data-nav-section="suggestions" class="du-nav-link px-2 xl:px-3 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">Gợi ý đồ</a>
-        <a href="#market" data-nav-section="market" class="du-nav-link px-2 xl:px-3 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">Chợ đồ</a>
-        <a href="#community" data-nav-section="community" class="du-nav-link px-2 xl:px-3 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">Cộng đồng</a>
-        <a href="#about-us" data-nav-section="about-us" class="du-nav-link px-2 xl:px-3 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">About us</a>
+        <a href="#home" data-nav-section="home" class="du-nav-link is-active px-2.5 xl:px-3.5 py-2 rounded-xl text-[#514B5C] hover:bg-white/75 hover:text-[#9E435E] transition">Trang chủ</a>
+        <a href="#studio" data-nav-section="studio" onclick="DressUpApp.switchWorkspaceTab('items')" class="du-nav-link px-2.5 xl:px-3.5 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">Tủ đồ</a>
+        <a href="#market" data-nav-section="market" class="du-nav-link px-2.5 xl:px-3.5 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">Chợ đồ</a>
+        <a href="#community" data-nav-section="community" class="du-nav-link px-2.5 xl:px-3.5 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">Cộng đồng</a>
+        <a href="#about-us" data-nav-section="about-us" class="du-nav-link px-2.5 xl:px-3.5 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">About us</a>
       </nav>
 
       <!-- Right: Quick Search + Account/Sign In -->
@@ -73,8 +72,7 @@
     <!-- Mobile & Tablet Navigation Dropdown -->
     <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-white/70 bg-white/85 backdrop-blur-xl px-4 py-3 space-y-1 text-sm font-semibold text-[#514B5C]">
       <a href="#home" onclick="DressUpApp.toggleMobileMenu(false)" class="du-touch-control w-full justify-start px-3 py-2.5 rounded-xl hover:bg-[#FFF9F5]">Trang chủ</a>
-      <a href="#studio" onclick="DressUpApp.switchWorkspaceTab('items'); DressUpApp.toggleMobileMenu(false)" class="du-touch-control w-full justify-start px-3 py-2.5 rounded-xl hover:bg-[#FFF9F5]">Tủ đồ của tôi</a>
-      <a href="#suggestions" onclick="DressUpApp.toggleMobileMenu(false)" class="du-touch-control w-full justify-start px-3 py-2.5 rounded-xl hover:bg-[#FFF9F5]">Outfit dành cho bạn</a>
+      <a href="#studio" onclick="DressUpApp.switchWorkspaceTab('items'); DressUpApp.toggleMobileMenu(false)" class="du-touch-control w-full justify-start px-3 py-2.5 rounded-xl hover:bg-[#FFF9F5]">Tủ đồ & Gợi ý phối đồ</a>
       <a href="#market" onclick="DressUpApp.toggleMobileMenu(false)" class="du-touch-control w-full justify-start px-3 py-2.5 rounded-xl hover:bg-[#FFF9F5]">Chợ đồ DressUp</a>
       <a href="#community" onclick="DressUpApp.toggleMobileMenu(false)" class="du-touch-control w-full justify-start px-3 py-2.5 rounded-xl hover:bg-[#FFF9F5]">Đánh giá & Hoạt động</a>
       <a href="#about-us" onclick="DressUpApp.toggleMobileMenu(false)" class="du-touch-control w-full justify-start px-3 py-2.5 rounded-xl hover:bg-[#FFF9F5]">About us</a>
@@ -157,31 +155,33 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- 2. WARDROBE WORKSPACE & MANNEQUIN STUDIO                  -->
+    <!-- 2. TỦ ĐỒ (2 SECTIONS: WORKSPACE STUDIO + OUTFIT SUGGESTS) -->
     <!-- ========================================================= -->
     <section id="studio" data-page-section="true" class="hidden py-10 lg:py-14">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-14 lg:space-y-16">
 
-        <!-- Section Header + Sub-nav Tabs (Items | Outfits | Shop) -->
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
-          <div>
-            <p class="text-xs font-display font-bold uppercase tracking-[0.12em] text-[#6D5698]">Không gian phối đồ tương tác</p>
-            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#514B5C] mt-1" id="studio-main-heading">Tủ đồ của tôi</h2>
-          </div>
+        <!-- SECTION 1: WARDROBE WORKSPACE & MANNEQUIN STUDIO -->
+        <div id="studio-wardrobe" class="scroll-mt-24">
+          <!-- Section Header + Sub-nav Tabs (Items | Outfits | Shop) -->
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
+            <div>
+              <p class="text-xs font-display font-bold uppercase tracking-[0.12em] text-[#6D5698]">Phần 1 - Không gian phối đồ tương tác</p>
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#514B5C] mt-1" id="studio-main-heading">Tủ đồ của tôi</h2>
+            </div>
 
-          <!-- Items | Outfits | Shop Tabs (3D Frosted Glass Track) -->
-          <div class="du-glass-well inline-flex p-1.5 rounded-2xl self-start md:self-auto whitespace-nowrap" role="tablist">
-            <button id="tab-btn-items" onclick="DressUpApp.switchWorkspaceTab('items')" role="tab" class="min-h-[40px] px-4 py-2 rounded-xl text-xs sm:text-sm font-display font-bold transition bg-[#514B5C] text-[#FFF9F5] shadow-sm">
-              Items <span class="hidden sm:inline font-normal opacity-80">• Tủ đồ</span>
-            </button>
-            <button id="tab-btn-outfits" onclick="DressUpApp.switchWorkspaceTab('outfits')" role="tab" class="min-h-[40px] px-4 py-2 rounded-xl text-xs sm:text-sm font-display font-bold transition text-[#686175] hover:text-[#514B5C]">
-              Outfits <span class="hidden sm:inline font-normal opacity-80">• Đã lưu & Lookbook</span>
-            </button>
-            <button id="tab-btn-shop" onclick="DressUpApp.switchWorkspaceTab('shop')" role="tab" class="min-h-[40px] px-4 py-2 rounded-xl text-xs sm:text-sm font-display font-bold transition text-[#686175] hover:text-[#514B5C]">
-              Shop <span class="hidden sm:inline font-normal opacity-80">• Mua sắm</span>
-            </button>
+            <!-- Items | Outfits | Shop Tabs (3D Frosted Glass Track) -->
+            <div class="du-glass-well inline-flex p-1.5 rounded-2xl self-start md:self-auto whitespace-nowrap" role="tablist">
+              <button id="tab-btn-items" onclick="DressUpApp.switchWorkspaceTab('items')" role="tab" class="min-h-[40px] px-4 py-2 rounded-xl text-xs sm:text-sm font-display font-bold transition bg-[#514B5C] text-[#FFF9F5] shadow-sm">
+                Items <span class="hidden sm:inline font-normal opacity-80">• Tủ đồ</span>
+              </button>
+              <button id="tab-btn-outfits" onclick="DressUpApp.switchWorkspaceTab('outfits')" role="tab" class="min-h-[40px] px-4 py-2 rounded-xl text-xs sm:text-sm font-display font-bold transition text-[#686175] hover:text-[#514B5C]">
+                Outfits <span class="hidden sm:inline font-normal opacity-80">• Đã lưu & Lookbook</span>
+              </button>
+              <button id="tab-btn-shop" onclick="DressUpApp.switchWorkspaceTab('shop')" role="tab" class="min-h-[40px] px-4 py-2 rounded-xl text-xs sm:text-sm font-display font-bold transition text-[#686175] hover:text-[#514B5C]">
+                Shop <span class="hidden sm:inline font-normal opacity-80">• Mua sắm</span>
+              </button>
+            </div>
           </div>
-        </div>
 
         <!-- SPLIT LAYOUT -->
         <div class="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-start">
@@ -350,19 +350,15 @@
           </div>
 
         </div>
-      </div>
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- 3. OUTFIT SUGGESTIONS ENGINE                              -->
-    <!-- ========================================================= -->
-    <section id="suggestions" data-page-section="true" class="hidden py-10 lg:py-14">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-        <div class="max-w-3xl mb-8">
-          <p class="text-xs font-display font-bold uppercase tracking-[0.12em] text-[#2C5E4F]">Động cơ phối đồ 4 bước - Quy tắc 10 màu</p>
-          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#514B5C] mt-1">Outfit dành cho bạn</h2>
-          <p class="text-sm text-[#686175] mt-1.5">Hôm nay mặc gì nhỉ? Để DressUp gợi ý cho bạn nhé! Chọn thời tiết, dịp sử dụng và phong cách bên dưới để hệ thống lọc & ghép bộ đồ hài hòa nhất từ tủ đồ của bạn.</p>
         </div>
+
+        <!-- SECTION 2: OUTFIT SUGGESTIONS ENGINE -->
+        <div id="suggestions" class="scroll-mt-24 pt-12 lg:pt-14 border-t border-[#E9E4EE]/80">
+          <div class="max-w-3xl mb-8">
+            <p class="text-xs font-display font-bold uppercase tracking-[0.12em] text-[#2C5E4F]">Phần 2 - Động cơ phối đồ 4 bước - Quy tắc 10 màu</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#514B5C] mt-1">Outfit dành cho bạn</h2>
+            <p class="text-sm text-[#686175] mt-1.5">Hôm nay mặc gì nhỉ? Để DressUp gợi ý cho bạn nhé! Chọn thời tiết, dịp sử dụng và phong cách bên dưới để hệ thống lọc & ghép bộ đồ hài hòa nhất từ tủ đồ của bạn.</p>
+          </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <!-- Left: Tag Vibe Đồ Controls -->
@@ -446,6 +442,8 @@
             </div>
           </div>
         </div>
+        </div>
+
       </div>
     </section>
 
@@ -1238,6 +1236,6 @@
   <!-- Core Scripts -->
   <script src="./js/dressup_data.js"></script>
   <script src="./js/dressup_engine.js"></script>
-  <script src="./js/dressup_app.js?v=10"></script>
+  <script src="./js/dressup_app.js?v=11"></script>
 </body>
 </html>
