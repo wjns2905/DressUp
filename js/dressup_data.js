@@ -39,6 +39,86 @@ window.DRESSUP_DATA = {
       "rating": 4,
       "feature": "Lookbook mẫu",
       "comment": "15 set Lookbook mẫu bám sát đồ sinh viên hay mặc hàng ngày nên dễ áp dụng lắm. Mình hay lưu lại mấy set đi thực tập để mặc xoay vòng cả tuần."
+    },
+    {
+      "id": "REV_05",
+      "name": "Đặng Minh Quân",
+      "role": "Sinh viên năm 2 - ĐH Công nghiệp, Bắc Từ Liêm",
+      "rating": 5,
+      "feature": "Phối đồ 6 lớp",
+      "comment": "Mình thường ngại chọn đồ buổi sáng vì hay phối lệch màu, nhưng dùng khung ma-nơ-canh của DressUp thử áo khoác với quần jean trước nhìn trực quan hẳn."
+    },
+    {
+      "id": "REV_06",
+      "name": "Vũ Ngọc Diệp",
+      "role": "Sinh viên năm 3 - ĐH Thương mại, Cầu Giấy",
+      "rating": 5,
+      "feature": "Chợ đồ DressUp",
+      "comment": "Chợ đồ có lọc theo danh mục và quận Hà Nội nên tìm đồ quanh Cầu Giấy cực tiện. Mình mới pass xong 2 chiếc váy hoa nhí cho một bạn cùng trường chỉ trong 1 ngày."
+    },
+    {
+      "id": "REV_07",
+      "name": "Hoàng Gia Huy",
+      "role": "Sinh viên năm 3 - ĐH Xây dựng, Hai Bà Trưng",
+      "rating": 5,
+      "feature": "Tủ đồ cá nhân",
+      "comment": "Tính năng tải ảnh đồ thật của mình lên tủ đồ điện tử giúp kiểm soát được mình đang có bao nhiêu chiếc hoodie rồi, đỡ mua trùng kiểu lúc săn sale."
+    },
+    {
+      "id": "REV_08",
+      "name": "Bùi Phương Thảo",
+      "role": "Sinh viên năm 2 - ĐH Sư phạm Hà Nội",
+      "rating": 4,
+      "feature": "Gợi ý theo thời tiết",
+      "comment": "Hôm nào Hà Nội trở gió hay mưa phùn mình bật mục Gợi ý theo thời tiết để chọn ngay set có áo khoác ngoài ấm áp, đỡ mất công nghĩ từ đầu."
+    },
+    {
+      "id": "REV_09",
+      "name": "Ngô Đức Mạnh",
+      "role": "Sinh viên năm 4 - ĐH Giao thông Vận tải",
+      "rating": 5,
+      "feature": "Chợ đồ DressUp",
+      "comment": "Tính năng nhắn tin trực tiếp với người đăng bài kèm gợi ý câu hỏi nhanh rất tiện. Mình đã xin được một chiếc balo vải vẫn còn mới ở mục Tặng miễn phí 0đ."
+    },
+    {
+      "id": "REV_10",
+      "name": "Trịnh Hải Yến",
+      "role": "Sinh viên năm 1 - ĐH KHXH & Nhân văn, Thanh Xuân",
+      "rating": 5,
+      "feature": "Lookbook mẫu",
+      "comment": "Tông màu pastel của web nhẹ nhàng, không bị rối mắt. Mình thích nhất mấy set Lookbook phong cách năng động đi học, lưu vào bộ sưu tập để mặc dần."
+    },
+    {
+      "id": "REV_11",
+      "name": "Đỗ Tuấn Kiệt",
+      "role": "Sinh viên năm 3 - Học viện Tài chính, Bắc Từ Liêm",
+      "rating": 5,
+      "feature": "Phối đồ 6 lớp",
+      "comment": "Nút Xếp đồ phẳng hay Khung ma-nơ-canh đổi qua lại rất mượt, giúp mình cân đối tỷ lệ áo thun với quần cargo trước khi ra ngoài."
+    },
+    {
+      "id": "REV_12",
+      "name": "Lương Thu Hà",
+      "role": "Sinh viên năm 2 - ĐH Dược Hà Nội, Hoàn Kiếm",
+      "rating": 5,
+      "feature": "Chợ đồ DressUp",
+      "comment": "Kho đồ hơn trăm mẫu thật xem rất đã mắt, giá pass đúng chất sinh viên từ vài chục nghìn nên tụi mình dễ tìm được đồ đẹp mà vẫn tiết kiệm."
+    },
+    {
+      "id": "REV_13",
+      "name": "Nguyễn Hoàng Nam",
+      "role": "Sinh viên năm 4 - ĐH Mở Hà Nội, Hoàng Mai",
+      "rating": 4,
+      "feature": "Gợi ý theo thời tiết",
+      "comment": "Chức năng gợi ý còn chỉ ra món còn thiếu trong tủ đồ để phối hợp hơn, nhưng mình hay dùng nhất để tận dụng lại những chiếc sơ mi cũ ít mặc."
+    },
+    {
+      "id": "REV_14",
+      "name": "Phạm Quỳnh Chi",
+      "role": "Sinh viên năm 2 - ĐH Ngoại thương, Đống Đa",
+      "rating": 5,
+      "feature": "Tủ đồ cá nhân",
+      "comment": "Cuối tuần mình hay dọn tủ rồi đăng mấy món ít dùng lên Chợ đồ kết hợp phối lại đồ cũ trên Studio. Một nền tảng rất hợp với lối sống xanh của sinh viên."
     }
   ],
   "activities": [
