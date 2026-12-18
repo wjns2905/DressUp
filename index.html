@@ -29,7 +29,7 @@
     };
   </script>
   <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="./css/dressup.css?v=18" />
+  <link rel="stylesheet" href="./css/dressup.css?v=19" />
 </head>
 <body class="bg-[#FFF9F5] text-[#514B5C] antialiased min-h-screen flex flex-col">
 
@@ -977,32 +977,71 @@
 
       <!-- Right Form Card -->
       <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-center">
-        <div class="flex gap-2 mb-5 bg-[#FFF9F5] border border-[#E9E4EE] p-1 rounded-xl w-fit">
-          <button id="auth-tab-signin" onclick="DressUpApp.switchAuthMode('signin')" class="px-4 py-1.5 rounded-lg text-xs font-display font-bold bg-white shadow-2xs text-[#514B5C]">Đăng nhập</button>
-          <button id="auth-tab-signup" onclick="DressUpApp.switchAuthMode('signup')" class="px-4 py-1.5 rounded-lg text-xs font-display font-bold text-[#686175]">Đăng ký</button>
+        <div id="auth-context-banner" class="hidden mb-4 rounded-2xl border border-[#EFA8B8] bg-[#EFA8B8]/20 px-3.5 py-2.5 text-xs text-[#514B5C] flex items-start gap-2.5">
+          <i data-lucide="lock" class="w-4 h-4 text-[#9E435E] shrink-0 mt-0.5"></i>
+          <span id="auth-context-text" class="leading-relaxed font-medium">Vui lòng đăng nhập hoặc đăng ký tài khoản để tiếp tục đăng món đồ lên Chợ DressUp.</span>
+        </div>
+
+        <div class="flex gap-2 mb-4 bg-[#FFF9F5] border border-[#E9E4EE] p-1 rounded-xl w-fit">
+          <button type="button" id="auth-tab-signin" onclick="DressUpApp.switchAuthMode('signin')" class="px-4 py-1.5 rounded-lg text-xs font-display font-bold bg-white shadow-2xs text-[#514B5C]">Đăng nhập</button>
+          <button type="button" id="auth-tab-signup" onclick="DressUpApp.switchAuthMode('signup')" class="px-4 py-1.5 rounded-lg text-xs font-display font-bold text-[#686175]">Đăng ký</button>
         </div>
 
         <h3 id="auth-heading" class="font-display text-2xl font-extrabold text-[#514B5C] mb-1">Đăng nhập</h3>
-        <p class="text-xs text-[#686175] mb-5">Khám phá tủ đồ điện tử của riêng bạn.</p>
+        <p id="auth-subtext" class="text-xs text-[#686175] mb-4">Khám phá tủ đồ điện tử và đăng bán trên Chợ đồ DressUp.</p>
 
-        <form onsubmit="DressUpApp.submitAuth(event)" class="space-y-3.5">
+        <!-- Demo Tester Account Box (Sign In mode) -->
+        <div id="auth-tester-card" class="mb-4 rounded-2xl border border-[#96CAB4]/80 bg-[#B9DDCE]/25 px-3.5 py-3 text-xs text-[#2C5E4F] space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-display font-bold inline-flex items-center gap-1.5">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              Tài khoản trải nghiệm (Tester Demo)
+            </span>
+            <button type="button" onclick="DressUpApp.fillTesterCredentials()" class="px-2.5 py-1 rounded-lg bg-white/90 border border-[#96CAB4] text-[11px] font-bold text-[#2C5E4F] hover:bg-white transition">
+              Điền nhanh
+            </button>
+          </div>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[#3E3847] font-semibold">
+            <span>Email: <code class="bg-white/80 px-1.5 py-0.5 rounded font-mono">tester@dressup.vn</code></span>
+            <span>Mật khẩu: <code class="bg-white/80 px-1.5 py-0.5 rounded font-mono">123456</code></span>
+          </div>
+          <p class="text-[11px] text-[#2C5E4F]/90">Đã điền sẵn bên dưới, bạn chỉ cần bấm <strong>Đăng nhập</strong> để trải nghiệm ngay hoặc chuyển sang tab <strong>Đăng ký</strong> để tạo tài khoản mới.</p>
+        </div>
+
+        <div id="auth-error-box" class="hidden mb-3 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700 font-medium"></div>
+
+        <form id="auth-form" onsubmit="DressUpApp.submitAuth(event)" class="space-y-3">
           <div id="auth-name-wrap" class="hidden">
-            <label class="block text-xs font-bold text-[#514B5C] mb-1">Tên hiển thị</label>
+            <label for="auth-name-input" class="block text-xs font-bold text-[#514B5C] mb-1">Tên hiển thị *</label>
             <input id="auth-name-input" type="text" placeholder="VD: Minh Anh" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E9E4EE] text-sm focus:border-[#EFA8B8] focus:outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-[#514B5C] mb-1">Email</label>
-            <input id="auth-email-input" type="email" required placeholder="sinhvien@dressup.vn" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E9E4EE] text-sm focus:border-[#EFA8B8] focus:outline-none" />
+            <label for="auth-email-input" class="block text-xs font-bold text-[#514B5C] mb-1">Email *</label>
+            <input id="auth-email-input" type="email" required value="tester@dressup.vn" placeholder="tester@dressup.vn" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E9E4EE] text-sm focus:border-[#EFA8B8] focus:outline-none" />
           </div>
           <div>
             <div class="flex items-center justify-between mb-1">
-              <label class="block text-xs font-bold text-[#514B5C]">Mật khẩu</label>
-              <button type="button" onclick="DressUpApp.showToast('Hướng dẫn đặt lại mật khẩu đã được gửi qua email của bạn.', 'success')" class="text-[11px] font-semibold text-[#9E435E] hover:underline">Quên mật khẩu?</button>
+              <label for="auth-pass-input" class="block text-xs font-bold text-[#514B5C]">Mật khẩu *</label>
+              <button id="auth-forgot-btn" type="button" onclick="DressUpApp.showToast('Chế độ demo: bạn có thể dùng tài khoản Tester (tester@dressup.vn / 123456) hoặc đăng ký tài khoản mới.', 'info')" class="text-[11px] font-semibold text-[#9E435E] hover:underline">Quên mật khẩu?</button>
             </div>
-            <input id="auth-pass-input" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E9E4EE] text-sm focus:border-[#EFA8B8] focus:outline-none" />
+            <div class="relative">
+              <input id="auth-pass-input" type="password" required minlength="6" value="123456" placeholder="Tối thiểu 6 ký tự" class="w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-[#E9E4EE] text-sm focus:border-[#EFA8B8] focus:outline-none" />
+              <button type="button" onclick="DressUpApp.toggleAuthPassVisibility()" aria-label="Hiện hoặc ẩn mật khẩu" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#686175] hover:text-[#514B5C]">
+                <i id="auth-pass-eye" data-lucide="eye" class="w-4 h-4"></i>
+              </button>
+            </div>
           </div>
-          <button type="submit" id="auth-submit-btn" class="du-btn-primary w-full py-3 mt-2">Đăng nhập</button>
+          <div id="auth-confirm-wrap" class="hidden">
+            <label for="auth-confirm-input" class="block text-xs font-bold text-[#514B5C] mb-1">Xác nhận mật khẩu *</label>
+            <input id="auth-confirm-input" type="password" placeholder="Nhập lại mật khẩu" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E9E4EE] text-sm focus:border-[#EFA8B8] focus:outline-none" />
+          </div>
+          <button type="submit" id="auth-submit-btn" class="du-btn-primary w-full py-3 mt-1">Đăng nhập</button>
         </form>
+
+        <div id="auth-footer-switch" class="mt-4 text-center text-xs text-[#686175]">
+          Chưa có tài khoản?
+          <button type="button" onclick="DressUpApp.switchAuthMode('signup')" class="font-bold text-[#9E435E] hover:underline">Đăng ký tài khoản mới</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1065,11 +1104,11 @@
         <form onsubmit="DressUpApp.submitPasswordChange(event)" class="space-y-3 max-w-md">
           <div>
             <label class="block text-xs font-bold text-[#514B5C] mb-1">Mật khẩu hiện tại</label>
-            <input type="password" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#E9E4EE] text-sm" />
+            <input id="prof-old-pass-input" type="password" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#E9E4EE] text-sm" />
           </div>
           <div>
             <label class="block text-xs font-bold text-[#514B5C] mb-1">Mật khẩu mới</label>
-            <input type="password" required minlength="6" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E9E4EE] text-sm" />
+            <input id="prof-new-pass-input" type="password" required minlength="6" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E9E4EE] text-sm" />
           </div>
           <button type="submit" class="du-btn-primary px-5 py-2.5">Xác nhận đổi mật khẩu</button>
         </form>
@@ -1379,6 +1418,6 @@
   <!-- Core Scripts -->
   <script src="./js/dressup_data.js"></script>
   <script src="./js/dressup_engine.js"></script>
-  <script src="./js/dressup_app.js?v=18"></script>
+  <script src="./js/dressup_app.js?v=19"></script>
 </body>
 </html>

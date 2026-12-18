@@ -10,6 +10,7 @@ window.DressUpApp = (function () {
     SAVED_OUTFITS: "dressup_saved_outfits_v1",
     MARKET_POSTS: "dressup_custom_market_v1",
     USER_AUTH: "dressup_user_auth_v1",
+    USER_ACCOUNTS: "dressup_user_accounts_v1",
     MANNEQUIN_PREFS: "dressup_mannequin_prefs_v1",
     REVIEWS: "dressup_customer_reviews_v1",
     ACTIVITIES: "dressup_activity_regs_v1",
@@ -75,6 +76,7 @@ window.DressUpApp = (function () {
     activeChatPostId: null,
     user: null,
     authMode: "signin",
+    pendingAfterAuth: null,
     pendingConfirmCb: null,
     uploadedItemDataUrl: null,
     uploadedMarketDataUrl: null
@@ -1620,13 +1622,25 @@ window.DressUpApp = (function () {
     });
   }
 
-  function openMarketPostModal() {
+  function _openMarketPostModalDirect() {
     state.uploadedMarketDataUrl = null;
     document.getElementById("mkt-title-input").value = "";
     const phoneInput = document.getElementById("mkt-phone-input");
     if (phoneInput) phoneInput.value = "";
     document.getElementById("mkt-file-input").value = "";
     document.getElementById("market-post-modal").classList.remove("hidden");
+  }
+
+  function openMarketPostModal() {
+    if (!state.user) {
+      openAuthModal("signin", {
+        nextAction: "openMarketPost",
+        reason: "Bạn chưa đăng nhập! Vui lòng đăng nhập (hoặc đăng ký tài khoản mới) để đăng bán, trao đổi hoặc tặng món đồ trên Chợ DressUp."
+      });
+      showToast("Vui lòng đăng nhập hoặc đăng ký trước khi đăng món đồ.", "info");
+      return;
+    }
+    _openMarketPostModalDirect();
   }
 
   function toggleMarketPriceField() {
@@ -1698,39 +1712,204 @@ window.DressUpApp = (function () {
   }
 
   // Auth & Account
+  const TESTER_ACCOUNT = {
+    name: "Tester DressUp",
+    email: "tester@dressup.vn",
+    password: "123456",
+    isTester: true
+  };
+
+  function getStoredAccounts() {
+    return loadJSON(STORAGE_KEYS.USER_ACCOUNTS, []);
+  }
+
+  function setAuthError(msg) {
+    const box = document.getElementById("auth-error-box");
+    if (!box) return;
+    if (msg) {
+      box.textContent = msg;
+      box.classList.remove("hidden");
+    } else {
+      box.textContent = "";
+      box.classList.add("hidden");
+    }
+  }
+
+  function fillTesterCredentials() {
+    const emailEl = document.getElementById("auth-email-input");
+    const passEl = document.getElementById("auth-pass-input");
+    if (emailEl) emailEl.value = TESTER_ACCOUNT.email;
+    if (passEl) {
+      passEl.value = TESTER_ACCOUNT.password;
+      passEl.type = "password";
+    }
+    const eyeEl = document.getElementById("auth-pass-eye");
+    if (eyeEl) eyeEl.setAttribute("data-lucide", "eye");
+    setAuthError("");
+    if (window.lucide) window.lucide.createIcons();
+  }
+
+  function toggleAuthPassVisibility() {
+    const passEl = document.getElementById("auth-pass-input");
+    const confirmEl = document.getElementById("auth-confirm-input");
+    const eyeEl = document.getElementById("auth-pass-eye");
+    if (!passEl) return;
+    const nextType = passEl.type === "password" ? "text" : "password";
+    passEl.type = nextType;
+    if (confirmEl) confirmEl.type = nextType;
+    if (eyeEl) eyeEl.setAttribute("data-lucide", nextType === "text" ? "eye-off" : "eye");
+    if (window.lucide) window.lucide.createIcons();
+  }
+
+  function openAuthModal(mode = "signin", opts = {}) {
+    state.pendingAfterAuth = opts.nextAction || null;
+    const banner = document.getElementById("auth-context-banner");
+    const bannerText = document.getElementById("auth-context-text");
+    if (banner && bannerText) {
+      if (opts.reason) {
+        bannerText.textContent = opts.reason;
+        banner.classList.remove("hidden");
+      } else {
+        banner.classList.add("hidden");
+      }
+    }
+    switchAuthMode(mode);
+    document.getElementById("auth-modal")?.classList.remove("hidden");
+    if (window.lucide) window.lucide.createIcons();
+  }
+
   function openAccountOrAuth() {
     if (state.user) {
-      document.getElementById("profile-user-name").textContent = state.user.name;
+      document.getElementById("profile-user-name").textContent = state.user.name + (state.user.isTester ? " (Demo)" : "");
       document.getElementById("profile-user-email").textContent = state.user.email;
       document.getElementById("profile-avatar-initial").textContent = (state.user.name[0] || "D").toUpperCase();
       renderOutfitOnStage("profile-mannequin-preview", state.builder, state.mannequin.gender);
       renderProfilePosts();
       document.getElementById("profile-modal").classList.remove("hidden");
     } else {
-      document.getElementById("auth-modal").classList.remove("hidden");
+      openAuthModal("signin");
     }
   }
 
   function switchAuthMode(mode) {
     state.authMode = mode;
     const isUp = mode === "signup";
-    document.getElementById("auth-name-wrap").classList.toggle("hidden", !isUp);
-    document.getElementById("auth-heading").textContent = isUp ? "Đăng ký" : "Đăng nhập";
-    document.getElementById("auth-submit-btn").textContent = isUp ? "Đăng ký" : "Đăng nhập";
-    document.getElementById("auth-tab-signin").className = !isUp ? "px-4 py-1.5 rounded-lg text-xs font-display font-bold bg-white shadow-2xs text-[#514B5C]" : "px-4 py-1.5 rounded-lg text-xs font-display font-bold text-[#686175]";
-    document.getElementById("auth-tab-signup").className = isUp ? "px-4 py-1.5 rounded-lg text-xs font-display font-bold bg-white shadow-2xs text-[#514B5C]" : "px-4 py-1.5 rounded-lg text-xs font-display font-bold text-[#686175]";
+    setAuthError("");
+
+    document.getElementById("auth-name-wrap")?.classList.toggle("hidden", !isUp);
+    document.getElementById("auth-confirm-wrap")?.classList.toggle("hidden", !isUp);
+    document.getElementById("auth-tester-card")?.classList.toggle("hidden", isUp);
+    document.getElementById("auth-forgot-btn")?.classList.toggle("hidden", isUp);
+
+    const nameEl = document.getElementById("auth-name-input");
+    const emailEl = document.getElementById("auth-email-input");
+    const passEl = document.getElementById("auth-pass-input");
+    const confirmEl = document.getElementById("auth-confirm-input");
+
+    if (nameEl) nameEl.required = isUp;
+    if (confirmEl) confirmEl.required = isUp;
+
+    if (isUp) {
+      if (nameEl) nameEl.value = "";
+      if (emailEl) emailEl.value = "";
+      if (passEl) {
+        passEl.value = "";
+        passEl.type = "password";
+      }
+      if (confirmEl) {
+        confirmEl.value = "";
+        confirmEl.type = "password";
+      }
+    } else {
+      fillTesterCredentials();
+    }
+
+    const headingEl = document.getElementById("auth-heading");
+    const subEl = document.getElementById("auth-subtext");
+    const submitEl = document.getElementById("auth-submit-btn");
+    const footerEl = document.getElementById("auth-footer-switch");
+    if (headingEl) headingEl.textContent = isUp ? "Đăng ký tài khoản" : "Đăng nhập";
+    if (subEl) {
+      subEl.textContent = isUp
+        ? "Tạo tài khoản cá nhân để lưu tủ đồ và đăng món đồ lên Chợ DressUp."
+        : "Khám phá tủ đồ điện tử và đăng bán trên Chợ đồ DressUp.";
+    }
+    if (submitEl) submitEl.textContent = isUp ? "Đăng ký ngay" : "Đăng nhập";
+    if (footerEl) {
+      footerEl.innerHTML = isUp
+        ? `Đã có tài khoản? <button type="button" onclick="DressUpApp.switchAuthMode('signin')" class="font-bold text-[#9E435E] hover:underline">Đăng nhập ngay</button>`
+        : `Chưa có tài khoản? <button type="button" onclick="DressUpApp.switchAuthMode('signup')" class="font-bold text-[#9E435E] hover:underline">Đăng ký tài khoản mới</button>`;
+    }
+
+    const tabIn = document.getElementById("auth-tab-signin");
+    const tabUp = document.getElementById("auth-tab-signup");
+    if (tabIn) tabIn.className = !isUp ? "px-4 py-1.5 rounded-lg text-xs font-display font-bold bg-white shadow-2xs text-[#514B5C]" : "px-4 py-1.5 rounded-lg text-xs font-display font-bold text-[#686175]";
+    if (tabUp) tabUp.className = isUp ? "px-4 py-1.5 rounded-lg text-xs font-display font-bold bg-white shadow-2xs text-[#514B5C]" : "px-4 py-1.5 rounded-lg text-xs font-display font-bold text-[#686175]";
+    if (window.lucide) window.lucide.createIcons();
   }
 
   function submitAuth(e) {
     e.preventDefault();
-    const email = document.getElementById("auth-email-input").value.trim();
-    const nameInput = document.getElementById("auth-name-input").value.trim();
-    const name = nameInput || email.split("@")[0];
-    state.user = { name, email };
+    setAuthError("");
+
+    const email = (document.getElementById("auth-email-input")?.value || "").trim().toLowerCase();
+    const password = document.getElementById("auth-pass-input")?.value || "";
+    const isSignup = state.authMode === "signup";
+    const accounts = getStoredAccounts();
+
+    if (!email || !password) {
+      setAuthError("Vui lòng nhập đầy đủ email và mật khẩu.");
+      return;
+    }
+
+    if (isSignup) {
+      const nameInput = (document.getElementById("auth-name-input")?.value || "").trim();
+      const confirmPass = document.getElementById("auth-confirm-input")?.value || "";
+      if (!nameInput) {
+        setAuthError("Vui lòng nhập tên hiển thị của bạn.");
+        return;
+      }
+      if (password.length < 6) {
+        setAuthError("Mật khẩu cần tối thiểu 6 ký tự.");
+        return;
+      }
+      if (password !== confirmPass) {
+        setAuthError("Mật khẩu xác nhận chưa khớp. Vui lòng kiểm tra lại.");
+        return;
+      }
+      const duplicate = email === TESTER_ACCOUNT.email || accounts.some(a => a.email.toLowerCase() === email);
+      if (duplicate) {
+        setAuthError("Email này đã tồn tại trên hệ thống. Vui lòng chuyển sang tab Đăng nhập.");
+        return;
+      }
+      const created = { name: nameInput, email, password, createdAt: Date.now() };
+      accounts.push(created);
+      saveJSON(STORAGE_KEYS.USER_ACCOUNTS, accounts);
+      state.user = { name: created.name, email: created.email, isTester: false };
+    } else {
+      const pool = [TESTER_ACCOUNT, ...accounts];
+      const matched = pool.find(a => a.email.toLowerCase() === email);
+      if (!matched) {
+        setAuthError("Tài khoản chưa được đăng ký. Hãy chuyển sang tab Đăng ký hoặc bấm Điền nhanh Tester.");
+        return;
+      }
+      if (matched.password !== password) {
+        setAuthError("Mật khẩu chưa chính xác. Bạn có thể bấm Điền nhanh để dùng tài khoản Tester.");
+        return;
+      }
+      state.user = { name: matched.name, email: matched.email, isTester: !!matched.isTester };
+    }
+
     saveJSON(STORAGE_KEYS.USER_AUTH, state.user);
     syncHeaderAccount();
+    const resumeAction = state.pendingAfterAuth;
+    state.pendingAfterAuth = null;
     closeModal("auth-modal");
-    showToast(state.authMode === "signup" ? D.copy.success.register : D.copy.success.login, "success");
+    showToast(isSignup ? D.copy.success.register : D.copy.success.login, "success");
+
+    if (resumeAction === "openMarketPost") {
+      setTimeout(() => _openMarketPostModalDirect(), 120);
+    }
   }
 
   function logoutUser() {
@@ -1777,6 +1956,26 @@ window.DressUpApp = (function () {
 
   function submitPasswordChange(e) {
     e.preventDefault();
+    if (!state.user) return;
+    if (state.user.isTester) {
+      showToast("Tài khoản Tester Demo giữ nguyên mật khẩu mặc định (123456).", "info");
+      return;
+    }
+    const oldPass = document.getElementById("prof-old-pass-input")?.value || "";
+    const newPass = document.getElementById("prof-new-pass-input")?.value || "";
+    const accounts = getStoredAccounts();
+    const idx = accounts.findIndex(a => a.email.toLowerCase() === state.user.email.toLowerCase());
+    if (idx === -1) {
+      showToast("Không tìm thấy thông tin tài khoản lưu cục bộ.", "error");
+      return;
+    }
+    if (accounts[idx].password !== oldPass) {
+      showToast("Mật khẩu hiện tại chưa chính xác.", "error");
+      return;
+    }
+    accounts[idx].password = newPass;
+    saveJSON(STORAGE_KEYS.USER_ACCOUNTS, accounts);
+    e.target.reset();
     showToast("Mật khẩu đã được cập nhật thành công!", "success");
     closeModal("profile-modal");
   }
@@ -2060,6 +2259,11 @@ window.DressUpApp = (function () {
 
   function closeModal(id) {
     document.getElementById(id)?.classList.add("hidden");
+    if (id === "auth-modal") {
+      state.pendingAfterAuth = null;
+      document.getElementById("auth-context-banner")?.classList.add("hidden");
+      setAuthError("");
+    }
   }
 
   function closeTopmostModal() {
@@ -2306,6 +2510,9 @@ window.DressUpApp = (function () {
     submitWardrobeItem,
     deleteCustomItem,
     openAccountOrAuth,
+    openAuthModal,
+    fillTesterCredentials,
+    toggleAuthPassVisibility,
     switchAuthMode,
     submitAuth,
     logoutUser,
