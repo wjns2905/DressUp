@@ -37,11 +37,11 @@ window.DressUpApp = (function () {
     { key: "Phụ kiện", label: "Phụ kiện", full: "Phụ kiện", icon: "shopping-bag" }
   ];
 
-  const PAGE_IDS = ["home", "studio", "market", "community", "about-us"];
+  const PAGE_IDS = ["studio", "market", "community", "about-us"];
 
   // App State
   const state = {
-    activePage: "home",
+    activePage: "studio",
     activeTab: "items", // items | outfits | shop
     wardrobeCategory: "ALL",
     mobileWardrobeExpanded: false,
@@ -462,7 +462,7 @@ window.DressUpApp = (function () {
     const lb = D.lookbook[state.heroLookbookIdx % D.lookbook.length];
     applyOutfitToBuilder(resolveLookbookRow(lb), lb.gender);
     switchWorkspaceTab("items");
-    switchPageTab("studio");
+    switchPageTab("studio-wardrobe");
   }
 
   // =========================================================
@@ -2037,12 +2037,13 @@ window.DressUpApp = (function () {
   }
 
   function switchPageTab(pageId, opts = {}) {
-    const raw = (pageId || "home").replace(/^#/, "");
+    const raw = (pageId || "studio").replace(/^#/, "");
+    const studioAnchors = ["home", "studio-wardrobe", "suggestions"];
     const targetPage = raw === "activities"
       ? "community"
-      : raw === "suggestions"
+      : studioAnchors.includes(raw)
         ? "studio"
-        : (PAGE_IDS.includes(raw) ? raw : "home");
+        : (PAGE_IDS.includes(raw) ? raw : "studio");
     state.activePage = targetPage;
 
     document.querySelectorAll("[data-page-section='true']").forEach(sec => {
@@ -2069,7 +2070,7 @@ window.DressUpApp = (function () {
     toggleMobileMenu(false);
 
     if (opts.updateHash !== false) {
-      const nextHash = raw === "suggestions" ? "#suggestions" : `#${targetPage}`;
+      const nextHash = (raw === "suggestions" || raw === "studio-wardrobe") ? `#${raw}` : `#${targetPage}`;
       if (window.location.hash !== nextHash) {
         try {
           history.pushState({ page: targetPage }, "", nextHash);
@@ -2080,7 +2081,7 @@ window.DressUpApp = (function () {
     }
 
     if (!opts.skipScroll) {
-      if (raw === "activities" || raw === "suggestions") {
+      if (raw === "activities" || raw === "suggestions" || raw === "studio-wardrobe") {
         setTimeout(() => document.getElementById(raw)?.scrollIntoView({ behavior: "smooth" }), 50);
       } else {
         window.scrollTo({ top: 0, behavior: "auto" });
@@ -2111,11 +2112,12 @@ window.DressUpApp = (function () {
     });
 
     // Route all internal section links as discrete tabs
+    const subAnchors = ["home", "activities", "suggestions", "studio-wardrobe"];
     document.addEventListener("click", (e) => {
       const anchor = e.target.closest("a[href^='#']");
       if (!anchor) return;
       const target = (anchor.getAttribute("href") || "").replace(/^#/, "");
-      if (PAGE_IDS.includes(target) || target === "activities" || target === "suggestions") {
+      if (PAGE_IDS.includes(target) || subAnchors.includes(target)) {
         e.preventDefault();
         switchPageTab(target);
       }
@@ -2123,13 +2125,13 @@ window.DressUpApp = (function () {
 
     window.addEventListener("hashchange", () => {
       const hashPage = window.location.hash.replace(/^#/, "");
-      if (PAGE_IDS.includes(hashPage) || hashPage === "activities" || hashPage === "suggestions") {
+      if (PAGE_IDS.includes(hashPage) || subAnchors.includes(hashPage)) {
         switchPageTab(hashPage, { updateHash: false });
       }
     });
 
     window.addEventListener("popstate", () => {
-      const hashPage = window.location.hash.replace(/^#/, "") || "home";
+      const hashPage = window.location.hash.replace(/^#/, "") || "studio";
       switchPageTab(hashPage, { updateHash: false });
     });
 
@@ -2154,8 +2156,8 @@ window.DressUpApp = (function () {
 
   function focusSearch() {
     switchWorkspaceTab("items");
-    switchPageTab("studio");
-    setTimeout(() => document.getElementById("wardrobe-search-input")?.focus(), 80);
+    switchPageTab("studio-wardrobe");
+    setTimeout(() => document.getElementById("wardrobe-search-input")?.focus(), 220);
   }
 
   function scrollToMannequin() {
@@ -2192,9 +2194,10 @@ window.DressUpApp = (function () {
     setupModalAndNavPolish();
 
     const initialHash = window.location.hash.replace(/^#/, "");
-    switchPageTab(PAGE_IDS.includes(initialHash) || initialHash === "activities" || initialHash === "suggestions" ? initialHash : "home", {
+    const scrollAnchors = ["activities", "suggestions", "studio-wardrobe"];
+    switchPageTab(PAGE_IDS.includes(initialHash) || scrollAnchors.includes(initialHash) ? initialHash : "studio", {
       updateHash: false,
-      skipScroll: initialHash !== "activities" && initialHash !== "suggestions"
+      skipScroll: !scrollAnchors.includes(initialHash)
     });
     if (window.lucide) window.lucide.createIcons();
   }

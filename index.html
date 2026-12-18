@@ -29,7 +29,7 @@
     };
   </script>
   <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="./css/dressup.css?v=11" />
+  <link rel="stylesheet" href="./css/dressup.css?v=12" />
 </head>
 <body class="bg-[#FFF9F5] text-[#514B5C] antialiased min-h-screen flex flex-col">
 
@@ -39,17 +39,16 @@
   <header class="du-glass-header sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[76px] sm:h-20 flex items-center justify-between gap-2.5">
       <!-- Left: Official DressUp Horizontal Logo -->
-      <a href="#home" class="flex items-center shrink-0 group focus:outline-none" aria-label="DressUp Trang chủ">
+      <a href="#studio" class="flex items-center shrink-0 group focus:outline-none" aria-label="DressUp Tủ đồ">
         <img src="./assets/dressup/logo.png" alt="DressUp Logo" class="h-12 sm:h-14 lg:h-[60px] w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]" />
       </a>
 
       <!-- Center: Concise Single-Line Desktop Navigation (Page Tabs) -->
-      <nav class="hidden lg:flex items-center gap-0.5 xl:gap-1 text-xs xl:text-[13px] font-semibold whitespace-nowrap" aria-label="Điều hướng chính">
-        <a href="#home" data-nav-section="home" class="du-nav-link is-active px-2.5 xl:px-3.5 py-2 rounded-xl text-[#514B5C] hover:bg-white/75 hover:text-[#9E435E] transition">Trang chủ</a>
-        <a href="#studio" data-nav-section="studio" onclick="DressUpApp.switchWorkspaceTab('items')" class="du-nav-link px-2.5 xl:px-3.5 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">Tủ đồ</a>
-        <a href="#market" data-nav-section="market" class="du-nav-link px-2.5 xl:px-3.5 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">Chợ đồ</a>
-        <a href="#community" data-nav-section="community" class="du-nav-link px-2.5 xl:px-3.5 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">Cộng đồng</a>
-        <a href="#about-us" data-nav-section="about-us" class="du-nav-link px-2.5 xl:px-3.5 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">About us</a>
+      <nav class="hidden lg:flex items-center gap-0.5 xl:gap-1.5 text-xs xl:text-sm font-semibold whitespace-nowrap" aria-label="Điều hướng chính">
+        <a href="#studio" data-nav-section="studio" onclick="DressUpApp.switchWorkspaceTab('items')" class="du-nav-link is-active px-3 xl:px-4 py-2 rounded-xl text-[#514B5C] hover:bg-white/75 hover:text-[#9E435E] transition">Tủ đồ</a>
+        <a href="#market" data-nav-section="market" class="du-nav-link px-3 xl:px-4 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">Chợ đồ</a>
+        <a href="#community" data-nav-section="community" class="du-nav-link px-3 xl:px-4 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">Cộng đồng</a>
+        <a href="#about-us" data-nav-section="about-us" class="du-nav-link px-3 xl:px-4 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">About us</a>
       </nav>
 
       <!-- Right: Quick Search + Account/Sign In -->
@@ -71,8 +70,7 @@
 
     <!-- Mobile & Tablet Navigation Dropdown -->
     <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-white/70 bg-white/85 backdrop-blur-xl px-4 py-3 space-y-1 text-sm font-semibold text-[#514B5C]">
-      <a href="#home" onclick="DressUpApp.toggleMobileMenu(false)" class="du-touch-control w-full justify-start px-3 py-2.5 rounded-xl hover:bg-[#FFF9F5]">Trang chủ</a>
-      <a href="#studio" onclick="DressUpApp.switchWorkspaceTab('items'); DressUpApp.toggleMobileMenu(false)" class="du-touch-control w-full justify-start px-3 py-2.5 rounded-xl hover:bg-[#FFF9F5]">Tủ đồ & Gợi ý phối đồ</a>
+      <a href="#studio" onclick="DressUpApp.switchWorkspaceTab('items'); DressUpApp.toggleMobileMenu(false)" class="du-touch-control w-full justify-start px-3 py-2.5 rounded-xl hover:bg-[#FFF9F5]">Tủ đồ</a>
       <a href="#market" onclick="DressUpApp.toggleMobileMenu(false)" class="du-touch-control w-full justify-start px-3 py-2.5 rounded-xl hover:bg-[#FFF9F5]">Chợ đồ DressUp</a>
       <a href="#community" onclick="DressUpApp.toggleMobileMenu(false)" class="du-touch-control w-full justify-start px-3 py-2.5 rounded-xl hover:bg-[#FFF9F5]">Đánh giá & Hoạt động</a>
       <a href="#about-us" onclick="DressUpApp.toggleMobileMenu(false)" class="du-touch-control w-full justify-start px-3 py-2.5 rounded-xl hover:bg-[#FFF9F5]">About us</a>
@@ -82,90 +80,86 @@
   <main class="flex-1">
 
     <!-- ========================================================= -->
-    <!-- 1. LANDING HERO (Fits crisp within 100dvh, DOCX Copy)     -->
+    <!-- 1. TỦ ĐỒ (3 SECTIONS: HERO + WORKSPACE + SUGGESTIONS)     -->
     <!-- ========================================================= -->
-    <section id="home" data-page-section="true" class="relative pt-8 pb-12 lg:pt-12 lg:pb-16">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <!-- Left Editorial Copy -->
-          <div class="lg:col-span-7 space-y-5">
-            <p class="text-xs font-display font-bold tracking-[0.14em] uppercase text-[#9E435E]">
-              Your Digital Wardrobe
-            </p>
+    <section id="studio" data-page-section="true" class="pt-8 pb-12 lg:pt-10 lg:pb-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-14 lg:space-y-16">
 
-            <h1 class="font-display text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-[#514B5C] leading-[1.12]">
-              Your clothes, <span class="text-[#9E435E] decoration-[#EFA8B8] underline decoration-4 underline-offset-8">your style</span>
-            </h1>
+        <!-- SECTION 1: HERO & LIVE LOOKBOOK PREVIEW -->
+        <div id="home" class="scroll-mt-24 pb-10 lg:pb-12 border-b border-[#E9E4EE]/80">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <!-- Left Editorial Copy -->
+            <div class="lg:col-span-7 space-y-5">
+              <p class="text-xs font-display font-bold tracking-[0.14em] uppercase text-[#9E435E]">
+                Your Digital Wardrobe
+              </p>
 
-            <p class="text-[15px] sm:text-base text-[#686175] leading-relaxed max-w-2xl">
-              Tủ đồ đã đầy nhưng sáng nào cũng không biết mặc gì? DressUp giúp bạn kết hợp những món đồ sẵn có thành outfit phù hợp chỉ trong vài thao tác. Tiết kiệm thời gian chọn đồ, hạn chế mua sắm không cần thiết và thoải mái khám phá phong cách của riêng mình.
-            </p>
+              <h1 class="font-display text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-[#514B5C] leading-[1.12]">
+                Your clothes, <span class="text-[#9E435E] decoration-[#EFA8B8] underline decoration-4 underline-offset-8">your style</span>
+              </h1>
 
-            <!-- Hero CTAs -->
-            <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-stretch sm:items-center gap-3 pt-2">
-              <a href="#studio" onclick="DressUpApp.switchWorkspaceTab('items')" class="du-btn-primary px-6 py-3.5 min-h-[46px] inline-flex items-center justify-center gap-2">
-                <i data-lucide="sparkles" class="w-4 h-4"></i>
-                Bắt đầu phối đồ
-              </a>
-              <a href="#studio" onclick="DressUpApp.switchWorkspaceTab('outfits')" class="du-btn-secondary px-5 py-3.5 min-h-[46px] inline-flex items-center justify-center gap-2">
-                <i data-lucide="book-open" class="w-4 h-4 text-[#6D5698]"></i>
-                Xem 15 Lookbook mẫu
-              </a>
-              <a href="#market" class="du-glass-pill px-4 py-3 min-h-[46px] rounded-xl bg-[#B9DDCE]/50 hover:bg-[#B9DDCE]/75 border-[#B9DDCE]/90 text-sm font-semibold text-[#2C5E4F] inline-flex items-center justify-center gap-1.5 transition">
-                <i data-lucide="repeat" class="w-4 h-4"></i>
-                Chợ đồ DressUp
-              </a>
+              <p class="text-[15px] sm:text-base text-[#686175] leading-relaxed max-w-2xl">
+                Tủ đồ đã đầy nhưng sáng nào cũng không biết mặc gì? DressUp giúp bạn kết hợp những món đồ sẵn có thành outfit phù hợp chỉ trong vài thao tác. Tiết kiệm thời gian chọn đồ, hạn chế mua sắm không cần thiết và thoải mái khám phá phong cách của riêng mình.
+              </p>
+
+              <!-- Hero CTAs -->
+              <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-stretch sm:items-center gap-3 pt-2">
+                <a href="#studio-wardrobe" onclick="DressUpApp.switchWorkspaceTab('items')" class="du-btn-primary px-6 py-3.5 min-h-[46px] inline-flex items-center justify-center gap-2">
+                  <i data-lucide="sparkles" class="w-4 h-4"></i>
+                  Bắt đầu phối đồ
+                </a>
+                <a href="#studio-wardrobe" onclick="DressUpApp.switchWorkspaceTab('outfits')" class="du-btn-secondary px-5 py-3.5 min-h-[46px] inline-flex items-center justify-center gap-2">
+                  <i data-lucide="book-open" class="w-4 h-4 text-[#6D5698]"></i>
+                  Xem 15 Lookbook mẫu
+                </a>
+                <a href="#market" class="du-glass-pill px-4 py-3 min-h-[46px] rounded-xl bg-[#B9DDCE]/50 hover:bg-[#B9DDCE]/75 border-[#B9DDCE]/90 text-sm font-semibold text-[#2C5E4F] inline-flex items-center justify-center gap-1.5 transition">
+                  <i data-lucide="repeat" class="w-4 h-4"></i>
+                  Chợ đồ DressUp
+                </a>
+              </div>
             </div>
-          </div>
 
-          <!-- Right Interactive Live Lookbook Preview (Seamless Frameless Editorial Integration) -->
-          <div class="lg:col-span-5 relative flex flex-col items-center">
-            <!-- Soft pastel ambient radial backdrop (no boxy borders) -->
-            <div class="pointer-events-none absolute inset-x-4 top-8 bottom-8 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(239,168,184,0.20)_0%,rgba(199,184,229,0.16)_46%,transparent_74%)] blur-2xl" aria-hidden="true"></div>
+            <!-- Right Interactive Live Lookbook Preview (Seamless Frameless Editorial Integration) -->
+            <div class="lg:col-span-5 relative flex flex-col items-center">
+              <!-- Soft pastel ambient radial backdrop (no boxy borders) -->
+              <div class="pointer-events-none absolute inset-x-4 top-8 bottom-8 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(239,168,184,0.20)_0%,rgba(199,184,229,0.16)_46%,transparent_74%)] blur-2xl" aria-hidden="true"></div>
 
-            <div class="relative z-10 w-full max-w-[420px] flex flex-col items-center">
-              <!-- Floating Top Controls -->
-              <div class="w-full flex items-center justify-between gap-3 mb-1.5 px-1">
-                <div class="min-w-0">
-                  <div class="text-[11px] font-display font-semibold uppercase tracking-[0.12em] text-[#686175] tabular-nums" id="hero-lookbook-badge">Lookbook 01 / 15</div>
-                  <h2 class="font-display text-xs sm:text-sm font-bold text-[#514B5C] mt-0.5 truncate" id="hero-lookbook-title">Nữ - Đi học, trời nóng (Năng động)</h2>
+              <div class="relative z-10 w-full max-w-[420px] flex flex-col items-center">
+                <!-- Floating Top Controls -->
+                <div class="w-full flex items-center justify-between gap-3 mb-1.5 px-1">
+                  <div class="min-w-0">
+                    <div class="text-[11px] font-display font-semibold uppercase tracking-[0.12em] text-[#686175] tabular-nums" id="hero-lookbook-badge">Lookbook 01 / 15</div>
+                    <h2 class="font-display text-xs sm:text-sm font-bold text-[#514B5C] mt-0.5 truncate" id="hero-lookbook-title">Nữ - Đi học, trời nóng (Năng động)</h2>
+                  </div>
+                  <button onclick="DressUpApp.cycleHeroLookbook()" class="du-btn-secondary px-3.5 py-2 min-h-[40px] text-xs inline-flex items-center gap-1.5 shadow-sm shrink-0" title="Đổi set Lookbook">
+                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-[#9E435E]"></i>
+                    Đổi bộ
+                  </button>
                 </div>
-                <button onclick="DressUpApp.cycleHeroLookbook()" class="du-btn-secondary px-3.5 py-2 min-h-[40px] text-xs inline-flex items-center gap-1.5 shadow-sm shrink-0" title="Đổi set Lookbook">
-                  <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-[#9E435E]"></i>
-                  Đổi bộ
-                </button>
-              </div>
 
-              <!-- Seamless Transparent Mannequin Stage Directly on Hero Canvas -->
-              <div id="hero-mannequin-stage" class="mannequin-stage mannequin-hero-mini is-hero-frameless" style="max-width: 265px;">
-                <!-- Populated dynamically with SVG base + layered transparent cutouts -->
-              </div>
+                <!-- Seamless Transparent Mannequin Stage Directly on Hero Canvas -->
+                <div id="hero-mannequin-stage" class="mannequin-stage mannequin-hero-mini is-hero-frameless" style="max-width: 265px;">
+                  <!-- Populated dynamically with SVG base + layered transparent cutouts -->
+                </div>
 
-              <!-- Floating Bottom Action Pill -->
-              <div class="du-glass-pill w-full mt-2 flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-3 gap-y-1 px-4 py-2.5 rounded-2xl sm:rounded-full">
-                <div class="text-xs text-[#686175] min-w-0 flex-1 line-clamp-1" id="hero-lookbook-items" title="">Áo thun + Quần ống suông + Sneaker</div>
-                <button onclick="DressUpApp.loadHeroLookbookIntoStudio()" class="du-touch-control text-xs font-display font-bold text-[#9E435E] hover:underline shrink-0 inline-flex items-center gap-1 px-1">
-                  Thử lên tủ đồ <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-                </button>
+                <!-- Floating Bottom Action Pill -->
+                <div class="du-glass-pill w-full mt-2 flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-3 gap-y-1 px-4 py-2.5 rounded-2xl sm:rounded-full">
+                  <div class="text-xs text-[#686175] min-w-0 flex-1 line-clamp-1" id="hero-lookbook-items" title="">Áo thun + Quần ống suông + Sneaker</div>
+                  <button onclick="DressUpApp.loadHeroLookbookIntoStudio()" class="du-touch-control text-xs font-display font-bold text-[#9E435E] hover:underline shrink-0 inline-flex items-center gap-1 px-1">
+                    Thử lên tủ đồ <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- ========================================================= -->
-    <!-- 2. TỦ ĐỒ (2 SECTIONS: WORKSPACE STUDIO + OUTFIT SUGGESTS) -->
-    <!-- ========================================================= -->
-    <section id="studio" data-page-section="true" class="hidden py-10 lg:py-14">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-14 lg:space-y-16">
-
-        <!-- SECTION 1: WARDROBE WORKSPACE & MANNEQUIN STUDIO -->
+        <!-- SECTION 2: WARDROBE WORKSPACE & MANNEQUIN STUDIO -->
         <div id="studio-wardrobe" class="scroll-mt-24">
           <!-- Section Header + Sub-nav Tabs (Items | Outfits | Shop) -->
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
             <div>
-              <p class="text-xs font-display font-bold uppercase tracking-[0.12em] text-[#6D5698]">Phần 1 - Không gian phối đồ tương tác</p>
+              <p class="text-xs font-display font-bold uppercase tracking-[0.12em] text-[#6D5698]">Phần 2 - Không gian phối đồ tương tác</p>
               <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#514B5C] mt-1" id="studio-main-heading">Tủ đồ của tôi</h2>
             </div>
 
@@ -352,10 +346,10 @@
         </div>
         </div>
 
-        <!-- SECTION 2: OUTFIT SUGGESTIONS ENGINE -->
+        <!-- SECTION 3: OUTFIT SUGGESTIONS ENGINE -->
         <div id="suggestions" class="scroll-mt-24 pt-12 lg:pt-14 border-t border-[#E9E4EE]/80">
           <div class="max-w-3xl mb-8">
-            <p class="text-xs font-display font-bold uppercase tracking-[0.12em] text-[#2C5E4F]">Phần 2 - Động cơ phối đồ 4 bước - Quy tắc 10 màu</p>
+            <p class="text-xs font-display font-bold uppercase tracking-[0.12em] text-[#2C5E4F]">Phần 3 - Động cơ phối đồ 4 bước - Quy tắc 10 màu</p>
             <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#514B5C] mt-1">Outfit dành cho bạn</h2>
             <p class="text-sm text-[#686175] mt-1.5">Hôm nay mặc gì nhỉ? Để DressUp gợi ý cho bạn nhé! Chọn thời tiết, dịp sử dụng và phong cách bên dưới để hệ thống lọc & ghép bộ đồ hài hòa nhất từ tủ đồ của bạn.</p>
           </div>
@@ -436,7 +430,7 @@
                   <span class="text-[11px] font-display font-bold uppercase tracking-wider text-[#9E435E]">Gợi ý mua sắm bù đắp</span>
                   <p class="text-xs text-[#686175] mt-0.5" id="sug-shopping-reason">Sản phẩm gợi ý đồng bộ màu sắc & phong cách giúp outfit hoàn hảo hơn.</p>
                 </div>
-                <a href="#studio" onclick="DressUpApp.switchWorkspaceTab('shop')" class="text-xs font-bold text-[#514B5C] hover:text-[#9E435E] shrink-0">Xem tất cả →</a>
+                <a href="#studio-wardrobe" onclick="DressUpApp.switchWorkspaceTab('shop')" class="text-xs font-bold text-[#514B5C] hover:text-[#9E435E] shrink-0">Xem tất cả →</a>
               </div>
               <div id="sug-shopping-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
             </div>
@@ -672,7 +666,7 @@
 
         <!-- Column 1: Brand Summary & Contact Info -->
         <div class="md:col-span-4 space-y-4">
-          <a href="#home" class="inline-flex items-center gap-3 group focus:outline-none">
+          <a href="#studio" class="inline-flex items-center gap-3 group focus:outline-none">
             <span class="inline-flex items-center justify-center bg-[#FFF9F5] rounded-2xl px-3.5 py-2 shadow-sm">
               <img src="./assets/dressup/logo.png" alt="DressUp Logo" class="h-10 sm:h-11 w-auto object-contain" />
             </span>
@@ -709,13 +703,13 @@
           <h3 class="font-display text-xs font-extrabold uppercase tracking-[0.12em] text-white pb-2 border-b border-white/15">Hệ thống tiện ích</h3>
           <ul class="space-y-2.5 text-xs text-[#D8D1E2]">
             <li>
-              <a href="#studio" onclick="DressUpApp.switchWorkspaceTab('items')" class="inline-flex items-center gap-2 hover:text-[#EFA8B8] transition">
+              <a href="#studio-wardrobe" onclick="DressUpApp.switchWorkspaceTab('items')" class="inline-flex items-center gap-2 hover:text-[#EFA8B8] transition">
                 <i data-lucide="shirt" class="w-3.5 h-3.5 text-[#C7B8E5] shrink-0"></i>
                 <span>Tủ đồ điện tử & Phối đồ 6 lớp</span>
               </a>
             </li>
             <li>
-              <a href="#studio" onclick="DressUpApp.switchWorkspaceTab('outfits')" class="inline-flex items-center gap-2 hover:text-[#EFA8B8] transition">
+              <a href="#studio-wardrobe" onclick="DressUpApp.switchWorkspaceTab('outfits')" class="inline-flex items-center gap-2 hover:text-[#EFA8B8] transition">
                 <i data-lucide="book-open" class="w-3.5 h-3.5 text-[#B9DDCE] shrink-0"></i>
                 <span>15 Set Lookbook & Bộ đã lưu</span>
               </a>
@@ -727,7 +721,7 @@
               </a>
             </li>
             <li>
-              <a href="#studio" onclick="DressUpApp.switchWorkspaceTab('shop')" class="inline-flex items-center gap-2 hover:text-[#EFA8B8] transition">
+              <a href="#studio-wardrobe" onclick="DressUpApp.switchWorkspaceTab('shop')" class="inline-flex items-center gap-2 hover:text-[#EFA8B8] transition">
                 <i data-lucide="shopping-bag" class="w-3.5 h-3.5 text-[#C7B8E5] shrink-0"></i>
                 <span>Gợi ý mua sắm hoàn thiện</span>
               </a>
@@ -1236,6 +1230,6 @@
   <!-- Core Scripts -->
   <script src="./js/dressup_data.js"></script>
   <script src="./js/dressup_engine.js"></script>
-  <script src="./js/dressup_app.js?v=11"></script>
+  <script src="./js/dressup_app.js?v=12"></script>
 </body>
 </html>
